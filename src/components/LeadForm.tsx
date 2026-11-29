@@ -334,10 +334,24 @@ const LeadForm = ({
         recaptcha_v3_score: verifyResult.score,
         recaptcha_v2_token: v2Token
       };
+      // Lifecycle capture, added Nov 28, 2026. Additive only: every
+      // existing payload key above keeps its current behavior. The new
+      // fields record where the lead came from so follow up and outcomes
+      // can be tracked per page and per campaign.
+      try {
+        const params = new URLSearchParams(window.location.search);
+        leadData.source_page = window.location.pathname;
+        leadData.utm_source = params.get('utm_source') || undefined;
+        leadData.utm_medium = params.get('utm_medium') || undefined;
+        leadData.utm_campaign = params.get('utm_campaign') || undefined;
+      } catch {
+        // Lifecycle capture is best effort. It never blocks a submission.
+      }
       if (isResidential && fenceDetails && fenceDetails.estimatedCost) {
         leadData.linear_feet = Number(fenceDetails.linear_feet);
         leadData.fence_material = fenceDetails.fence_material;
         leadData["Estimated Cost Quote"] = `${formatPrice(fenceDetails.estimatedCost.min)} - ${formatPrice(fenceDetails.estimatedCost.max)}`;
+        leadData.estimate_shown = leadData["Estimated Cost Quote"];
       }
       console.log('Submitting lead to Supabase...');
       const {
