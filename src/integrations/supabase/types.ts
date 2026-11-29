@@ -50,6 +50,20 @@ export type Database = {
           recaptcha_v3_token: string | null
           service_type: string
           zip_code: string | null
+          source_page: string | null
+          utm_source: string | null
+          utm_medium: string | null
+          utm_campaign: string | null
+          estimate_shown: string | null
+          survey_uploaded: boolean | null
+          contractor_routed: string | null
+          first_contact_at: string | null
+          quote_amount: number | null
+          quote_issued_at: string | null
+          outcome: string | null
+          lost_reason: string | null
+          job_value: number | null
+          closed_at: string | null
         }
         Insert: {
           address: string
@@ -70,6 +84,20 @@ export type Database = {
           recaptcha_v3_token?: string | null
           service_type: string
           zip_code?: string | null
+          source_page?: string | null
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          estimate_shown?: string | null
+          survey_uploaded?: boolean | null
+          contractor_routed?: string | null
+          first_contact_at?: string | null
+          quote_amount?: number | null
+          quote_issued_at?: string | null
+          outcome?: string | null
+          lost_reason?: string | null
+          job_value?: number | null
+          closed_at?: string | null
         }
         Update: {
           address?: string
@@ -90,6 +118,20 @@ export type Database = {
           recaptcha_v3_token?: string | null
           service_type?: string
           zip_code?: string | null
+          source_page?: string | null
+          utm_source?: string | null
+          utm_medium?: string | null
+          utm_campaign?: string | null
+          estimate_shown?: string | null
+          survey_uploaded?: boolean | null
+          contractor_routed?: string | null
+          first_contact_at?: string | null
+          quote_amount?: number | null
+          quote_issued_at?: string | null
+          outcome?: string | null
+          lost_reason?: string | null
+          job_value?: number | null
+          closed_at?: string | null
         }
         Relationships: []
       }

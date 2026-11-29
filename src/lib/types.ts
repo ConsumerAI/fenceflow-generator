@@ -18,6 +18,22 @@ export interface Lead {
   recaptcha_v2_token?: string;
   client_ip?: string;
   created_at?: string;
+  // Lifecycle tracking fields, added Nov 28, 2026. All optional and
+  // additive. Submissions that predate them simply leave them empty.
+  source_page?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  estimate_shown?: string;
+  survey_uploaded?: boolean;
+  contractor_routed?: string;
+  first_contact_at?: string;
+  quote_amount?: number;
+  quote_issued_at?: string;
+  outcome?: 'open' | 'quoted' | 'closed' | 'lost';
+  lost_reason?: string;
+  job_value?: number;
+  closed_at?: string;
 }
 
 export enum ServiceType {
