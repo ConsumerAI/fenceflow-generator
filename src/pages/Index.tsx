@@ -20,6 +20,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { CalendarDays, ClipboardList, Fence, PartyPopper } from 'lucide-react';
 import SocialProof from '@/components/SocialProof';
+import PartnerProof from '@/components/PartnerProof';
 
 // Service data
 const services: ServiceInfo[] = [{
@@ -360,6 +361,10 @@ const Index = () => {
             </div>
           </section>
           
+          {/* Partner proof: real Fence Fanatics reviews, after the main
+              content sections and before the final call to action */}
+          <PartnerProof />
+
           {/* Call to Action Section */}
           <section className="py-16 md:py-24 bg-texas-terracotta/10" id="quote">
             <div className="container mx-auto px-4 md:px-8">
