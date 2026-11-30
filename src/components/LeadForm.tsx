@@ -609,7 +609,7 @@ const LeadForm = ({
                           <Input placeholder="Your phone number" autoComplete="tel" {...field} />
                         </FormControl>
                         <div className="mt-1 text-sm text-muted-foreground">
-                          Your contractor calls this number to schedule the measurement. No robocalls, and we never sell your number.
+                          Your contractor calls this number within one business day to schedule your free measurement. It goes to that one contractor only.
                         </div>
                         <FormMessage />
                       </FormItem>} />
