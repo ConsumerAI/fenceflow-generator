@@ -429,7 +429,7 @@ const CityPage = () => {
                   </ul>
                 </div>
                 <div className="lg:ml-auto w-full max-w-lg">
-                  <LeadForm city={formattedCity} />
+                  <LeadForm city={formattedCity} variant="cta" />
                 </div>
               </div>
             </div>

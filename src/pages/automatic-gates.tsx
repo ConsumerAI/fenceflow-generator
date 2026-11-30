@@ -319,7 +319,7 @@ const AutomaticGatesPage = () => {
               <div className="lg:ml-auto w-full max-w-lg">
                 <LeadForm 
                   city="" 
-                  variant="minimal" 
+                  variant="cta" 
                   className="shadow-xl border border-white/30" 
                 />
               </div>

@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { toast } from '@/hooks/use-toast';
 import { Lead, ServiceType } from '@/lib/types';
 import { supabase, supabaseInstance } from '@/lib/supabase';
-import FenceCalculator, { CalculatorFormData, CalculatorResult } from './FenceCalculator';
+import FenceCalculator, { CalculatorFormData, CalculatorResult, CalculatorValues } from './FenceCalculator';
 import AddressAutocomplete from './AddressAutocomplete';
 import { MapPin, Lock, ArrowRight, ArrowLeft, ChevronDown } from 'lucide-react';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '@/components/ui/collapsible';
@@ -22,15 +22,18 @@ import { trackEvent } from '@/lib/analytics';
 
 // Conversion pass (Nov 25, 2026): the estimate is step 1, not a reward for
 // finishing the form. Conversion round 3 (Nov 25, 2026) collapsed the old
-// steps 2 and 3 into one final step. Flow is now:
-//   Step 1: "What do you need?" chips + the calculator (residential) + ZIP.
+// steps 2 and 3 into one final step.
+// Form fix pack (Nov 30, 2026), from the fresh visitor audit:
+//   Step 1: "What do you need?" chips + the calculator (residential) +
+//           ZIP + the timeline as visible choice buttons.
 //   Step 2: estimate pin, then name, phone, email, address (ZIP first,
-//           address last, per the form addendum), then a project-details
-//           accordion (service type, timeline, details), then submit.
+//           address last, per the form addendum), then an optional
+//           project-details accordion (service type, details), then submit.
 // Owner ruling (Nov 25, 2026): the timeline is always the visitor's own
 // choice. It is never preselected or defaulted, and it stays a required
-// field. If a visitor tries to submit without picking one, the accordion
-// opens to the timeline control and its error shows there, in place.
+// field. It used to hide inside the step 2 accordion, where a visitor
+// could fail submit for a field they never saw; it now sits in step 1
+// where they can pick it, and step 1 will not advance without a choice.
 // The submission payload keys and the Supabase path are unchanged. The
 // project-need answer rides in the existing message field as a labeled
 // first line, so the lead record needs no new column.
@@ -64,9 +67,21 @@ const formSchema = z.object({
 const PROJECT_NEEDS = ['New fence', 'Full replacement', 'Partial replacement', 'Not sure'] as const;
 type ProjectNeed = typeof PROJECT_NEEDS[number];
 
+// Timeline choices, values matching the preferred_timeline schema enum.
+// Rendered as visible buttons in step 1 (form fix pack, Nov 30, 2026).
+const TIMELINE_OPTIONS = [
+  { value: 'ASAP', label: 'ASAP' },
+  { value: 'Within 1 Month', label: 'Within 1 Month' },
+  { value: 'Within 3 Months', label: 'Within 3 Months' },
+  { value: 'Just Researching', label: 'Just Researching' }
+] as const;
+
 interface LeadFormProps {
   city?: string;
-  variant?: 'default' | 'minimal';
+  // 'cta' renders a compact card that scrolls to the page's primary form
+  // instead of a second independent form (form fix pack, Nov 30, 2026).
+  // Pages mount one real form; every bottom slot uses 'cta'.
+  variant?: 'default' | 'minimal' | 'cta';
   className?: string;
   service_type?: ServiceType;
   // Wave pages pass their kind so courts pages get builder wording.
@@ -107,16 +122,25 @@ const LeadForm = ({
     };
     num_gates?: number;
   }>({});
+  // The calculator's field values live here, not inside the calculator
+  // (form fix pack, Nov 30, 2026). The calculator unmounts at step 2, so
+  // its internal state died there and Back returned blank footage with
+  // no estimate. Owning the values here means Back restores everything.
+  const [calculatorValues, setCalculatorValues] = useState<CalculatorValues>({
+    linear_feet: '',
+    fence_material: 'Cedar (Most Common)',
+    num_gates: '2'
+  });
   // Mirrors the calculator's "Not sure" footage toggle, so the contact
   // step can pin the honest deferral line when there is no estimate.
   const [feetUnknown, setFeetUnknown] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
   const trackedEstimateRef = useRef(false);
   const trackedStartRef = useRef(false);
-  // Conversion round 3: the project-details accordion on the final step.
-  // It starts closed so the contact fields lead, and it opens on demand or
-  // programmatically when a submit attempt is missing a required choice
-  // inside it (timeline or service type), so the error is never hidden.
+  // The project-details accordion on the final step. Since the form fix
+  // pack (Nov 30, 2026) it holds only optional material (service type,
+  // which arrives preset or defaulted, and free-text details), so it
+  // starts closed and nothing required can hide inside it.
   const [detailsOpen, setDetailsOpen] = useState(false);
   const detailsRef = useRef<HTMLDivElement>(null);
 
@@ -207,6 +231,11 @@ const LeadForm = ({
     setFenceDetails(calculatorData);
   }, [city]);
 
+  // Used by the 'cta' variant: scroll to the page's one real form.
+  const scrollToPrimaryForm = () => {
+    document.querySelector('[data-lead-form="true"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const goToStep = (step: number) => {
     if (step > 1 && !trackedStartRef.current) {
       trackedStartRef.current = true;
@@ -228,17 +257,34 @@ const LeadForm = ({
       setNeedError(true);
       ok = false;
     }
+    // The timeline is picked in step 1 now (form fix pack, Nov 30, 2026).
+    // It is never preselected or filled in for the visitor (owner ruling,
+    // Nov 25, 2026); without a choice the form asks plainly, in place.
+    if (!values.preferred_timeline) {
+      form.setError('preferred_timeline', {
+        message: 'Please select your preferred timeline'
+      });
+      ok = false;
+    }
     return ok;
   };
 
-  // Conversion round 3: there is no step 2 gate anymore. Timeline and
-  // service type validate at submit through the zod schema, exactly as
-  // every other field does. If either is missing, open the accordion to
-  // the control so the visitor sees the prompt where the choice lives.
-  // The timeline is never filled in for them (owner ruling, Nov 25, 2026).
+  // The timeline validates at step 1, so by the final submit it is set.
+  // If it somehow is not (defensive), send the visitor back to step 1
+  // where the choice lives rather than opening the details accordion,
+  // which no longer holds it. Service type keeps its accordion behavior
+  // from conversion round 3. The timeline is never filled in for them.
   const handleFinalSubmit = async () => {
     const values = form.getValues();
-    if (!values.service_type || !values.preferred_timeline) {
+    if (!values.preferred_timeline) {
+      form.setError('preferred_timeline', {
+        message: 'Please select your preferred timeline'
+      });
+      setCurrentStep(1);
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    } else if (!values.service_type) {
       handleDetailsOpenChange(true);
       setTimeout(() => {
         detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -435,6 +481,28 @@ const LeadForm = ({
       </div>;
   }
 
+  // Bottom-of-page slot (form fix pack, Nov 30, 2026): not a second form.
+  // Pages used to mount a full independent LeadForm here, with its own
+  // blank state, so a visitor who had already earned an estimate up top
+  // scrolled down to an empty form that looked like their work was gone.
+  // Now the slot is a compact card in the same dress that scrolls back
+  // to the page's one real form, wherever it stands in the flow.
+  if (variant === 'cta') {
+    return (
+      <div className={`glass-card p-6 md:p-8 bg-white bg-opacity-95 backdrop-blur-sm shadow-xl ${className}`}>
+        <h2 className="text-2xl font-bold mb-2">{formTitle}</h2>
+        <p className="text-muted-foreground mb-6">{formSubtitle}</p>
+        <Button type="button" onClick={scrollToPrimaryForm} className={buttonBaseClasses}>
+          {quoteCta}
+          <ArrowRight className="ml-2 h-4 w-4" />
+        </Button>
+        <p className="text-center text-sm text-muted-foreground mt-4">
+          Free. No obligation. {callLine}
+        </p>
+      </div>
+    );
+  }
+
   // Courts pages have no calculator, so their locked quote bridge copy
   // renders in step 1 where the estimate would sit.
   const renderCourtsBridge = () => {
@@ -479,7 +547,10 @@ const LeadForm = ({
   const showPin = isResidential && (Boolean(fenceDetails.estimatedCost) || feetUnknown);
 
   return <>
-      <div className={formClasses} id="quote" ref={formRef} data-lead-form="true">
+      {/* scroll-mt clears the sticky header on anchor jumps to #quote
+          (form fix pack, Nov 30, 2026): the card used to land clipped
+          underneath the nav. */}
+      <div className={`${formClasses} scroll-mt-28`} id="quote" ref={formRef} data-lead-form="true">
         <div className="rounded-t-xl bg-texas-terracotta text-white p-6 -mx-6 -mt-6 md:-mx-8 md:-mt-8">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">{formTitle}</h2>
           <p className="text-white/90">{formSubtitle}</p>
@@ -531,6 +602,9 @@ const LeadForm = ({
 
                   <FenceCalculator
                     onCalculate={handleCalculate}
+                    initialValues={calculatorValues}
+                    onValuesChange={setCalculatorValues}
+                    feetUnknown={feetUnknown}
                     bridgeParas={screenParas}
                     onBridgeCta={() => { if (validateStep1()) goToStep(2); }}
                     projectNeed={projectNeed ?? undefined}
@@ -550,6 +624,29 @@ const LeadForm = ({
                       <div className="flex items-center gap-2 mt-2 text-sm text-muted-foreground">
                         <span>Your ZIP routes your request to the contractor who covers your area</span>
                         <MapPin className="h-4 w-4 shrink-0" />
+                      </div>
+                      <FormMessage />
+                    </FormItem>} />
+                <FormField control={form.control} name="preferred_timeline" render={({
+              field
+            }) => <FormItem>
+                      <FormLabel>Preferred Timeline</FormLabel>
+                      <div className="grid grid-cols-2 gap-2">
+                        {TIMELINE_OPTIONS.map(option => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            aria-pressed={field.value === option.value}
+                            onClick={() => { field.onChange(option.value); form.clearErrors('preferred_timeline'); }}
+                            className={`h-[48px] px-3 rounded-md border text-sm font-medium transition-colors ${
+                              field.value === option.value
+                                ? 'bg-texas-terracotta text-white border-texas-terracotta'
+                                : 'bg-white text-foreground border-input hover:border-texas-terracotta'
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
                       </div>
                       <FormMessage />
                     </FormItem>} />
@@ -646,8 +743,8 @@ const LeadForm = ({
                     <CollapsibleTrigger asChild>
                       <button type="button" className="w-full flex items-center justify-between rounded-md border border-input bg-white px-4 py-3 text-left hover:border-texas-terracotta transition-colors" aria-expanded={detailsOpen}>
                         <span>
-                          <span className="block text-sm font-medium">Project details and timeline</span>
-                          <span className="block text-xs text-muted-foreground mt-0.5">Your timeline is required. The rest helps your contractor prepare.</span>
+                          <span className="block text-sm font-medium">Project details</span>
+                          <span className="block text-xs text-muted-foreground mt-0.5">Optional. Anything here helps your contractor prepare.</span>
                         </span>
                         <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${detailsOpen ? 'rotate-180' : ''}`} />
                       </button>
@@ -670,29 +767,6 @@ const LeadForm = ({
                                 {Object.values(ServiceType).map(type => <SelectItem key={type} value={type}>
                                     {type}
                                   </SelectItem>)}
-                              </SelectContent>
-                            </Select>
-                            <FormMessage />
-                          </FormItem>} />
-
-                      <FormField control={form.control} name="preferred_timeline" render={({
-                    field
-                  }) => <FormItem>
-                            <FormLabel>Preferred Timeline</FormLabel>
-                            <Select onValueChange={value => {
-                      field.onChange(value);
-                      form.clearErrors('preferred_timeline');
-                    }} defaultValue={field.value}>
-                              <FormControl>
-                                <SelectTrigger>
-                                  <SelectValue placeholder="Select timeline" />
-                                </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                <SelectItem value="ASAP">ASAP</SelectItem>
-                                <SelectItem value="Within 1 Month">Within 1 Month</SelectItem>
-                                <SelectItem value="Within 3 Months">Within 3 Months</SelectItem>
-                                <SelectItem value="Just Researching">Just Researching</SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
