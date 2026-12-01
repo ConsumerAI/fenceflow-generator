@@ -28,8 +28,8 @@ export const SITE_URL = 'https://fencestexas.com';
 export const BUSINESS_ID = 'https://fencestexas.com/#business';
 
 /**
- * The 50 cities with rebuilt pages live on Nov 25, 2026 (wave 1 plus
- * wave 2). Register item 17 (coverage by ZIP and job type) is still open,
+ * The 100 cities with rebuilt pages live on Nov 30, 2026 (waves 1, 2 and
+ * 3). Register item 17 (coverage by ZIP and job type) is still open,
  * so the business areaServed claims only these cities, stated as a list,
  * never as a count. Do not add the other sitemap cities until their pages
  * are rebuilt and live.
@@ -47,7 +47,33 @@ export const AREA_SERVED_CITIES = [
   'Midlothian', 'Murphy', 'North Richland Hills', 'Prosper', 'Rockwall',
   'Rowlett', 'Sachse', 'Southlake', 'Terrell', 'The Colony', 'Watauga',
   'Waxahachie', 'Wylie',
+  // Wave 3
+  'Trophy Club', 'Highland Village', 'Argyle', 'Fairview', 'Melissa',
+  'Heath', 'Lucas', 'Corinth', 'Lake Dallas', 'Roanoke', 'Saginaw',
+  'Benbrook', 'Aledo', 'Granbury', 'Sunnyvale', 'Richland Hills', 'Fate',
+  'Princeton', 'Lavon', 'Royse City', 'Red Oak', 'Glenn Heights', 'Ennis',
+  'Kaufman', 'Greenville', 'Denison', 'Gainesville', 'Decatur', 'Azle',
+  'Crowley', 'Everman', 'Forest Hill', 'White Settlement', 'Lake Worth',
+  'Aubrey', 'Pilot Point', 'Ponder', 'Justin', 'Sanger', 'Bridgeport',
+  'Rhome', 'Springtown', 'Alvarado', 'Joshua', 'Keene', 'Kennedale',
+  'Hutchins', 'Seagoville', 'Venus', 'River Oaks',
 ];
+
+/**
+ * The Fences Texas Facebook Page, created Nov 30, 2026 and owned by the
+ * Consumer AI business portfolio. A real owned profile, so it passes the
+ * sameAs gate in the header rules.
+ */
+export const FACEBOOK_PAGE_URL =
+  'https://www.facebook.com/profile.php?id=61597183166646';
+
+/**
+ * The public contact email, published in visible copy sitewide (navbar
+ * and footer Email Us buttons, live Nov 30, 2026) and a monitored inbox.
+ * That is the header rule for putting an email in schema, and it is now
+ * met. No telephone is published anywhere, so none is marked up.
+ */
+export const PUBLIC_EMAIL = 'team@fencestexas.com';
 
 export interface SchemaNode {
   '@type': string;
@@ -82,6 +108,15 @@ export function businessNode(description: string): SchemaNode {
     name: 'Fences Texas',
     url: `${SITE_URL}/`,
     description,
+    email: PUBLIC_EMAIL,
+    sameAs: [FACEBOOK_PAGE_URL],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: PUBLIC_EMAIL,
+      contactType: 'customer service',
+      areaServed: 'US-TX',
+      availableLanguage: 'English',
+    },
     areaServed: areaServedCities(),
   };
 }
@@ -92,6 +127,7 @@ export function webSiteNode(): SchemaNode {
     '@id': `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: 'Fences Texas',
+    publisher: { '@id': BUSINESS_ID },
   };
 }
 

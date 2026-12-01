@@ -35,6 +35,7 @@ Each guide covers what drives the cost of that fence type in Dallas Fort Worth a
 - [Cedar fence cost guide](https://fencestexas.com/guides/cedar-fence-cost): Cedar cost factors, grades, and staining and upkeep notes.
 - [Iron fence cost guide](https://fencestexas.com/guides/iron-fence-cost): Wrought iron and ornamental iron cost factors and style options.
 - [Fence repair cost guide](https://fencestexas.com/guides/fence-repair-cost): How to diagnose the five common fence failures, what the fixes involve, what drives repair cost, and how to decide between repair and replacement.
+- [DFW fence permit guide](https://fencestexas.com/guides/fence-permits-dfw): Fence permit triggers, height limits, repair thresholds, and inspection rules for Dallas Fort Worth cities, compiled from the cities own ordinances and permit handouts.
 - [How to stain a fence](https://fencestexas.com/guides/how-to-stain-a-fence): A complete guide to staining a wood fence, from prep and product choice to application and upkeep.
 
 ## Fence repair by city
@@ -43,6 +44,10 @@ Each guide covers what drives the cost of that fence type in Dallas Fort Worth a
 - [Lewisville fence repair](https://fencestexas.com/lewisville/fence-repair): Fence repair in Lewisville, including the city replacement threshold and inspection rules.
 - [Keller fence repair](https://fencestexas.com/keller/fence-repair): Fence repair in Keller, with local rules and common failure patterns.
 - [Allen fence repair](https://fencestexas.com/allen/fence-repair): Fence repair in Allen, with local rules and common failure patterns.
+
+## Full texts
+
+- [Complete guide texts](https://fencestexas.com/llms-full.txt): The full text of every Fences Texas cost guide, the fence repair cost guide, the master fence installation cost guide, and the DFW fence permit guide, in one file.
 
 ## Contact
 
