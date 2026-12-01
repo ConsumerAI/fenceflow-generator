@@ -1732,7 +1732,7 @@ export const stainGuide: SeoPage = {
         },
         {
           type: "p",
-          text: "Then wait. Wood has to dry fully after washing, not just feel dry on the surface. For certainty, a moisture meter reading under the level printed in most stain instructions settles it. Without a meter, give the fence several dry days and run the bead test again in the shadiest section. Sand rough spots once dry. Replace boards rotted through rather than staining over rot. Our fence repair cost guide at /guides/fence-repair-cost covers telling surface damage from structural failure.",
+          text: "Then wait. Wood has to dry fully after washing, not just feel dry on the surface. For certainty, a moisture meter reading under the level printed in most stain instructions settles it. Without a meter, give the fence several dry days and run the bead test again in the shadiest section. Sand rough spots once dry. Replace boards rotted through rather than staining over rot. Our fence repair cost guide covers telling surface damage from structural failure.",
         }
       ],
     },
