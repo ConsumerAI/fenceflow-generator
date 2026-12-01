@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as z from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -75,12 +74,6 @@ interface FenceCalculatorProps {
   // Controlled "Not sure" footage toggle, owned by the parent for the
   // same unmount reason as the field values.
   feetUnknown?: boolean;
-  // The page's own locked v5 estimate-results copy (screenBlock paras from
-  // the wave data). When absent, the Dallas v5 block below is the fallback.
-  bridgeParas?: string[] | null;
-  // Advances the lead form when the bridge CTA is clicked. Falls back to
-  // scrolling to the form when the calculator is used standalone.
-  onBridgeCta?: () => void;
   // "Partial replacement" changes the footage question to the failing run.
   projectNeed?: string;
   // Reports the "Not sure" footage toggle so the lead form can show the
@@ -88,31 +81,7 @@ interface FenceCalculatorProps {
   onFeetUnknownChange?: (unknown: boolean) => void;
 }
 
-// Minimal inline renderer for the locked screen copy: **bold** segments,
-// matching the wave content renderer's convention.
-function renderInline(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
-  return parts.map((part, i) => {
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={i}>{part.slice(2, -2)}</strong>;
-    }
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
-      return <em key={i}>{part.slice(1, -1)}</em>;
-    }
-    return <React.Fragment key={i}>{part}</React.Fragment>;
-  });
-}
-
-const FALLBACK_BRIDGE_PARAS = [
-  '**That range is a planning number. Here is what it cannot see.**',
-  'Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.',
-  '**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.',
-  '**[Get my free fence quote]**',
-  '*Your contractor will call within one business day to schedule your free measurement. No obligation.*',
-];
-
-const FenceCalculator = ({ onCalculate, initialValues, onValuesChange, feetUnknown = false, bridgeParas, onBridgeCta, projectNeed, onFeetUnknownChange }: FenceCalculatorProps) => {
-  const [estimatedCost, setEstimatedCost] = useState<{ min: number; max: number } | null>(null);
+const FenceCalculator = ({ onCalculate, initialValues, onValuesChange, feetUnknown = false, projectNeed, onFeetUnknownChange }: FenceCalculatorProps) => {
   const onCalculateRef = useRef(onCalculate);
   const onValuesChangeRef = useRef(onValuesChange);
   const hasEstimateRef = useRef(false);
@@ -168,7 +137,6 @@ const FenceCalculator = ({ onCalculate, initialValues, onValuesChange, feetUnkno
       const minCost = (feetValue * materialPricing.min) + (gates * GATE_PRICE);
       const maxCost = (feetValue * materialPricing.max) + (gates * GATE_PRICE);
 
-      setEstimatedCost({ min: minCost, max: maxCost });
       hasEstimateRef.current = true;
 
       // Use the ref to get the latest onCalculate function
@@ -179,69 +147,12 @@ const FenceCalculator = ({ onCalculate, initialValues, onValuesChange, feetUnkno
         num_gates: gates
       });
     } else {
-      setEstimatedCost(null);
       if (hasEstimateRef.current) {
         hasEstimateRef.current = false;
         onCalculateRef.current(null);
       }
     }
   }, [linearFeetString, fenceMaterial, numGatesString, feetUnknown, materialNotSure]); // Removed onCalculate from dependencies
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
-
-  const handleBridgeCta = () => {
-    if (onBridgeCta) {
-      onBridgeCta();
-    } else {
-      document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
-  const paras = bridgeParas && bridgeParas.length > 0 ? bridgeParas : FALLBACK_BRIDGE_PARAS;
-
-  const renderBridge = () => (
-    <div className="mb-6 p-4 bg-white border border-secondary rounded-md">
-      {paras.map((para, i) => {
-        const buttonMatch = para.match(/^\*\*\[(.+)\]\*\*$/);
-        if (buttonMatch) {
-          return (
-            <Button
-              key={i}
-              type="button"
-              className="w-full sm:w-auto h-[48px] px-8 mt-4 bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
-              onClick={handleBridgeCta}
-            >
-              {buttonMatch[1]}
-            </Button>
-          );
-        }
-        if (para.startsWith('*') && para.endsWith('*') && !para.startsWith('**')) {
-          return (
-            <p key={i} className="text-xs text-muted-foreground mt-3 italic">
-              {para.slice(1, -1)}
-            </p>
-          );
-        }
-        const isFirst = i === 0;
-        return (
-          <p
-            key={i}
-            className={isFirst
-              ? 'font-semibold text-foreground'
-              : 'text-sm text-muted-foreground mt-3 leading-relaxed'}
-          >
-            {renderInline(para)}
-          </p>
-        );
-      })}
-    </div>
-  );
 
   const isPartial = projectNeed === 'Partial replacement';
 
@@ -337,46 +248,16 @@ const FenceCalculator = ({ onCalculate, initialValues, onValuesChange, feetUnkno
         </form>
       </Form>
 
-      {/* Estimate results render below every input (form fix pack,
-          Nov 30, 2026). The panel used to insert above the material
-          and footage fields, so the moment a visitor typed footage
-          the fields below jumped and the page scrolled. Below the
-          inputs, nothing the visitor is touching ever moves. */}
-      {estimatedCost && (
-        <>
-          <div className="mb-6 p-4 bg-green-50 border border-green-100 rounded-md">
-            <p className="font-medium text-lg text-green-800">
-              Estimated Cost: {formatPrice(estimatedCost.min)} – {formatPrice(estimatedCost.max)}
-            </p>
-            {materialNotSure ? (
-              <p className="text-sm text-green-800 mt-1">
-                Ballpark range for planning only, across the usual materials, pine to cedar, built from the footage and gate count you entered. Your contractor prices the exact material when he measures.
-              </p>
-            ) : (
-              <p className="text-sm text-green-800 mt-1">
-                Ballpark range for planning only, built from the footage, material, and gate count you entered.
-              </p>
-            )}
-            <p className="text-xs text-muted-foreground mt-2">
-              Includes your footage and material, plus the gates you entered at $500 each. Does not include tear-out or haul-off of an old fence, or any required permit.
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">
-              Estimate not final. Exact pricing requires an on-site appointment and measurements.
-            </p>
-          </div>
-
-          {/* Estimate results bridge (locked v5 copy, claims item 3) */}
-          {renderBridge()}
-        </>
-      )}
-
-      {feetUnknown && (
-        <div className="mb-6 p-4 bg-white border border-secondary rounded-md">
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            No problem. Your contractor measures the fence line at the free visit, and your written quote is built from the real number, not a guess.
-          </p>
-        </div>
-      )}
+      {/* Inputs only (estimate layout fix, Nov 30, 2026). The estimate
+          panel, the results bridge, and the "Not sure" footage notice
+          used to render here, below the inputs but still inside this
+          card, which sits BEFORE the ZIP field, the timeline buttons,
+          and the submit button in the lead form's flow. When footage
+          produced an estimate, the panel inserted at this spot and
+          pushed all three down the page. They now render in a slot at
+          the very end of step 1 in LeadForm, after the submit button,
+          driven by the same result this calculator reports through
+          onCalculate, so nothing in the form can ever move. */}
     </div>
   );
 };
