@@ -163,7 +163,7 @@ const ServiceCard = ({
           className="w-full bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
           onClick={handleQuoteClick}
         >
-          Get Your Perfect Fence Match™
+          Get My Free Estimate
         </Button>
       </div>
     </div>
