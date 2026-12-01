@@ -35,13 +35,13 @@ export const HUB_SERVICES = [
 // published: home, near-me, 5 hubs, 100 cities, 500 city x service),
 // plus the guides added by the SEO queue (batch 1, Nov 30, 2026;
 // batch 2, Dec 1, 2026).
-const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '/guides/wood-fence-cost', '/guides/chain-link-fence-cost', '/guides/aluminum-fence-cost', '/guides/metal-fence-cost'];
+const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '/guides/wood-fence-cost', '/guides/chain-link-fence-cost', '/guides/aluminum-fence-cost', '/guides/metal-fence-cost', '/guides/privacy-fence-cost', '/guides/cedar-fence-cost', '/guides/iron-fence-cost', '/guides/fence-installation-cost', '/guides/how-to-stain-a-fence'];
 
 // City x service pages that are not part of the 5 hub services cross
 // product: the repair city pages from the SEO queue (batch 2, Dec 1,
 // 2026). Each is an explicit app route; listing it here is what gets it
 // prerendered and into the sitemap.
-const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair'];
+const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair', '/keller/fence-repair', '/allen/fence-repair'];
 
 export function getSitemapRoutes() {
   const cities = getCitySlugs();
