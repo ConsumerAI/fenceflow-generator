@@ -15,6 +15,13 @@ import ChainLinkFenceCostGuidePage from './pages/chain-link-fence-cost-guide';
 import LewisvilleFenceRepairPage from './pages/lewisville-fence-repair';
 import AluminumFenceCostGuidePage from './pages/aluminum-fence-cost-guide';
 import MetalFenceCostGuidePage from './pages/metal-fence-cost-guide';
+import KellerFenceRepairPage from './pages/keller-fence-repair';
+import AllenFenceRepairPage from './pages/allen-fence-repair';
+import PrivacyFenceCostGuidePage from './pages/privacy-fence-cost-guide';
+import CedarFenceCostGuidePage from './pages/cedar-fence-cost-guide';
+import IronFenceCostGuidePage from './pages/iron-fence-cost-guide';
+import FenceInstallationCostGuidePage from './pages/fence-installation-cost-guide';
+import HowToStainAFenceGuidePage from './pages/how-to-stain-a-fence-guide';
 import ServicePage from './pages/[service]';
 import CityServicePage from './components/CityServicePage';
 import NotFound from './pages/NotFound';
@@ -94,6 +101,13 @@ function AppRoutes() {
         <Route path={logRoute("/lewisville/fence-repair", "LewisvilleFenceRepairPage")} element={<LewisvilleFenceRepairPage />} />
         <Route path={logRoute("/guides/aluminum-fence-cost", "AluminumFenceCostGuidePage")} element={<AluminumFenceCostGuidePage />} />
         <Route path={logRoute("/guides/metal-fence-cost", "MetalFenceCostGuidePage")} element={<MetalFenceCostGuidePage />} />
+        <Route path={logRoute("/keller/fence-repair", "KellerFenceRepairPage")} element={<KellerFenceRepairPage />} />
+        <Route path={logRoute("/allen/fence-repair", "AllenFenceRepairPage")} element={<AllenFenceRepairPage />} />
+        <Route path={logRoute("/guides/privacy-fence-cost", "PrivacyFenceCostGuidePage")} element={<PrivacyFenceCostGuidePage />} />
+        <Route path={logRoute("/guides/cedar-fence-cost", "CedarFenceCostGuidePage")} element={<CedarFenceCostGuidePage />} />
+        <Route path={logRoute("/guides/iron-fence-cost", "IronFenceCostGuidePage")} element={<IronFenceCostGuidePage />} />
+        <Route path={logRoute("/guides/fence-installation-cost", "FenceInstallationCostGuidePage")} element={<FenceInstallationCostGuidePage />} />
+        <Route path={logRoute("/guides/how-to-stain-a-fence", "HowToStainAFenceGuidePage")} element={<HowToStainAFenceGuidePage />} />
         <Route path={logRoute("/privacy-policy", "PrivacyPolicyPage")} element={<PrivacyPolicyPage />} />
         <Route path={logRoute("/terms-and-conditions", "TermsAndConditionsPage")} element={<TermsAndConditionsPage />} />
 
