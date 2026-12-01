@@ -33,8 +33,15 @@ export const HUB_SERVICES = [
 
 // The sitemap route set (matches the URL inventory the site has always
 // published: home, near-me, 5 hubs, 100 cities, 500 city x service),
-// plus the guides added by the SEO queue (batch 1, Nov 30, 2026).
-const GUIDE_ROUTES = ['/guides/fence-repair-cost'];
+// plus the guides added by the SEO queue (batch 1, Nov 30, 2026;
+// batch 2, Dec 1, 2026).
+const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '/guides/wood-fence-cost'];
+
+// City x service pages that are not part of the 5 hub services cross
+// product: the repair city pages from the SEO queue (batch 2, Dec 1,
+// 2026). Each is an explicit app route; listing it here is what gets it
+// prerendered and into the sitemap.
+const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair'];
 
 export function getSitemapRoutes() {
   const cities = getCitySlugs();
@@ -44,6 +51,9 @@ export function getSitemapRoutes() {
   ];
   for (const guide of GUIDE_ROUTES) {
     routes.push({ path: guide, changefreq: 'monthly', priority: '0.8' });
+  }
+  for (const extra of EXTRA_CITY_SERVICE_ROUTES) {
+    routes.push({ path: extra, changefreq: 'monthly', priority: '0.8' });
   }
   for (const service of HUB_SERVICES) {
     routes.push({ path: `/${service}`, changefreq: 'monthly', priority: '0.8' });
