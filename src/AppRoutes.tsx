@@ -36,6 +36,8 @@ import NotFound from './pages/NotFound';
 import ScrollToTop from './components/ScrollToTop';
 import PrivacyPolicyPage from './pages/privacy-policy';
 import TermsAndConditionsPage from './pages/terms-and-conditions';
+import EmbedPage from './pages/embed';
+import EmbedEstimatePage from './pages/embed-estimate';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -92,6 +94,12 @@ function AppRoutes() {
       <Routes>
         {/* Home Page */}
         <Route path={logRoute("/", "Index")} element={<Index />} />
+
+        {/* Embeddable estimate widget: webmaster page and the chromeless
+            iframe endpoint (Nov 30, 2026). Static routes, registered
+            ahead of the dynamic city routes they could otherwise shadow. */}
+        <Route path={logRoute("/embed", "EmbedPage")} element={<EmbedPage />} />
+        <Route path={logRoute("/embed/estimate", "EmbedEstimatePage")} element={<EmbedEstimatePage />} />
 
         {/* City-specific Pages */}
         <Route path={logRoute("/:city", "CityPage")} element={<CityPage />} />
