@@ -92,6 +92,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Dallas",
               "href": "/dallas",
               "text": "Fence installation and replacement in Dallas, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Dallas fence permit page",
+              "href": "/dallas/fence-permits",
+              "text": "The full Dallas permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -115,6 +120,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Allen",
               "href": "/allen",
               "text": "Fences in Allen: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Allen fence permit page",
+              "href": "/allen/fence-permits",
+              "text": "The full Allen permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -138,6 +148,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Alvarado",
               "href": "/alvarado",
               "text": "Planning a fence in Alvarado? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Alvarado fence permit page",
+              "href": "/alvarado/fence-permits",
+              "text": "The full Alvarado permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -161,6 +176,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Anna",
               "href": "/anna",
               "text": "Fence work in Anna of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Anna fence permit page",
+              "href": "/anna/fence-permits",
+              "text": "The full Anna permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -184,6 +204,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Arlington",
               "href": "/arlington",
               "text": "Fence installation and replacement in Arlington, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Arlington fence permit page",
+              "href": "/arlington/fence-permits",
+              "text": "The full Arlington permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -207,6 +232,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Aubrey",
               "href": "/aubrey",
               "text": "Fences in Aubrey: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Aubrey fence permit page",
+              "href": "/aubrey/fence-permits",
+              "text": "The full Aubrey permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -230,6 +260,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Azle",
               "href": "/azle",
               "text": "Planning a fence in Azle? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Azle fence permit page",
+              "href": "/azle/fence-permits",
+              "text": "The full Azle permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -253,6 +288,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Bedford",
               "href": "/bedford",
               "text": "Fence work in Bedford of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Bedford fence permit page",
+              "href": "/bedford/fence-permits",
+              "text": "The full Bedford permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -276,6 +316,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Benbrook",
               "href": "/benbrook",
               "text": "Fence installation and replacement in Benbrook, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Benbrook fence permit page",
+              "href": "/benbrook/fence-permits",
+              "text": "The full Benbrook permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -299,6 +344,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Carrollton",
               "href": "/carrollton",
               "text": "Fences in Carrollton: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Carrollton fence permit page",
+              "href": "/carrollton/fence-permits",
+              "text": "The full Carrollton permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -322,6 +372,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Cedar Hill",
               "href": "/cedar-hill",
               "text": "Planning a fence in Cedar Hill? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Cedar Hill fence permit page",
+              "href": "/cedar-hill/fence-permits",
+              "text": "The full Cedar Hill permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -345,6 +400,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Celina",
               "href": "/celina",
               "text": "Fence work in Celina of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Celina fence permit page",
+              "href": "/celina/fence-permits",
+              "text": "The full Celina permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -368,6 +428,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Cleburne",
               "href": "/cleburne",
               "text": "Fence installation and replacement in Cleburne, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Cleburne fence permit page",
+              "href": "/cleburne/fence-permits",
+              "text": "The full Cleburne permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -391,6 +456,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Colleyville",
               "href": "/colleyville",
               "text": "Fences in Colleyville: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Colleyville fence permit page",
+              "href": "/colleyville/fence-permits",
+              "text": "The full Colleyville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -414,6 +484,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Coppell",
               "href": "/coppell",
               "text": "Planning a fence in Coppell? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Coppell fence permit page",
+              "href": "/coppell/fence-permits",
+              "text": "The full Coppell permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -437,6 +512,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Crowley",
               "href": "/crowley",
               "text": "Fence work in Crowley of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Crowley fence permit page",
+              "href": "/crowley/fence-permits",
+              "text": "The full Crowley permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -460,6 +540,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Decatur",
               "href": "/decatur",
               "text": "Fence installation and replacement in Decatur, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Decatur fence permit page",
+              "href": "/decatur/fence-permits",
+              "text": "The full Decatur permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -483,6 +568,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Denton",
               "href": "/denton",
               "text": "Fences in Denton: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Denton fence permit page",
+              "href": "/denton/fence-permits",
+              "text": "The full Denton permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -506,6 +596,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in DeSoto",
               "href": "/desoto",
               "text": "Planning a fence in DeSoto? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "DeSoto fence permit page",
+              "href": "/desoto/fence-permits",
+              "text": "The full DeSoto permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -529,6 +624,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Duncanville",
               "href": "/duncanville",
               "text": "Fence work in Duncanville of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Duncanville fence permit page",
+              "href": "/duncanville/fence-permits",
+              "text": "The full Duncanville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -552,6 +652,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Ennis",
               "href": "/ennis",
               "text": "Fence installation and replacement in Ennis, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Ennis fence permit page",
+              "href": "/ennis/fence-permits",
+              "text": "The full Ennis permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -575,6 +680,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Euless",
               "href": "/euless",
               "text": "Fences in Euless: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Euless fence permit page",
+              "href": "/euless/fence-permits",
+              "text": "The full Euless permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -598,6 +708,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Everman",
               "href": "/everman",
               "text": "Planning a fence in Everman? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Everman fence permit page",
+              "href": "/everman/fence-permits",
+              "text": "The full Everman permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -621,6 +736,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Fairview",
               "href": "/fairview",
               "text": "Fence work in Fairview of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Fairview fence permit page",
+              "href": "/fairview/fence-permits",
+              "text": "The full Fairview permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -644,6 +764,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Farmers Branch",
               "href": "/farmers-branch",
               "text": "Fence installation and replacement in Farmers Branch, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Farmers Branch fence permit page",
+              "href": "/farmers-branch/fence-permits",
+              "text": "The full Farmers Branch permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -667,6 +792,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Flower Mound",
               "href": "/flower-mound",
               "text": "Fences in Flower Mound: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Flower Mound fence permit page",
+              "href": "/flower-mound/fence-permits",
+              "text": "The full Flower Mound permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -690,6 +820,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Forest Hill",
               "href": "/forest-hill",
               "text": "Planning a fence in Forest Hill? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Forest Hill fence permit page",
+              "href": "/forest-hill/fence-permits",
+              "text": "The full Forest Hill permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -713,6 +848,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Forney",
               "href": "/forney",
               "text": "Fence work in Forney of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Forney fence permit page",
+              "href": "/forney/fence-permits",
+              "text": "The full Forney permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -736,6 +876,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Frisco",
               "href": "/frisco",
               "text": "Fence installation and replacement in Frisco, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Frisco fence permit page",
+              "href": "/frisco/fence-permits",
+              "text": "The full Frisco permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -759,6 +904,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Garland",
               "href": "/garland",
               "text": "Fences in Garland: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Garland fence permit page",
+              "href": "/garland/fence-permits",
+              "text": "The full Garland permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -782,6 +932,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Glenn Heights",
               "href": "/glenn-heights",
               "text": "Planning a fence in Glenn Heights? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Glenn Heights fence permit page",
+              "href": "/glenn-heights/fence-permits",
+              "text": "The full Glenn Heights permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -805,6 +960,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Grand Prairie",
               "href": "/grand-prairie",
               "text": "Fence work in Grand Prairie of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Grand Prairie fence permit page",
+              "href": "/grand-prairie/fence-permits",
+              "text": "The full Grand Prairie permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -828,6 +988,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Granbury",
               "href": "/granbury",
               "text": "Fence installation and replacement in Granbury, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Granbury fence permit page",
+              "href": "/granbury/fence-permits",
+              "text": "The full Granbury permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -851,6 +1016,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Grapevine",
               "href": "/grapevine",
               "text": "Fences in Grapevine: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Grapevine fence permit page",
+              "href": "/grapevine/fence-permits",
+              "text": "The full Grapevine permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -874,6 +1044,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Greenville",
               "href": "/greenville",
               "text": "Planning a fence in Greenville? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Greenville fence permit page",
+              "href": "/greenville/fence-permits",
+              "text": "The full Greenville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -897,6 +1072,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Haltom City",
               "href": "/haltom-city",
               "text": "Fence work in Haltom City of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Haltom City fence permit page",
+              "href": "/haltom-city/fence-permits",
+              "text": "The full Haltom City permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -920,6 +1100,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Heath",
               "href": "/heath",
               "text": "Fence installation and replacement in Heath, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Heath fence permit page",
+              "href": "/heath/fence-permits",
+              "text": "The full Heath permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -943,6 +1128,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Hurst",
               "href": "/hurst",
               "text": "Fences in Hurst: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Hurst fence permit page",
+              "href": "/hurst/fence-permits",
+              "text": "The full Hurst permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -966,6 +1156,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Hutchins",
               "href": "/hutchins",
               "text": "Planning a fence in Hutchins? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Hutchins fence permit page",
+              "href": "/hutchins/fence-permits",
+              "text": "The full Hutchins permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -989,6 +1184,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Irving",
               "href": "/irving",
               "text": "Fence work in Irving of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Irving fence permit page",
+              "href": "/irving/fence-permits",
+              "text": "The full Irving permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1012,6 +1212,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Joshua",
               "href": "/joshua",
               "text": "Fence installation and replacement in Joshua, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Joshua fence permit page",
+              "href": "/joshua/fence-permits",
+              "text": "The full Joshua permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1035,6 +1240,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Justin",
               "href": "/justin",
               "text": "Fences in Justin: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Justin fence permit page",
+              "href": "/justin/fence-permits",
+              "text": "The full Justin permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1058,6 +1268,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Kaufman",
               "href": "/kaufman",
               "text": "Planning a fence in Kaufman? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Kaufman fence permit page",
+              "href": "/kaufman/fence-permits",
+              "text": "The full Kaufman permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1081,6 +1296,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Keller",
               "href": "/keller",
               "text": "Fence work in Keller of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Keller fence permit page",
+              "href": "/keller/fence-permits",
+              "text": "The full Keller permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1104,6 +1324,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Lake Dallas",
               "href": "/lake-dallas",
               "text": "Fence installation and replacement in Lake Dallas, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Lake Dallas fence permit page",
+              "href": "/lake-dallas/fence-permits",
+              "text": "The full Lake Dallas permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1127,6 +1352,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Lake Worth",
               "href": "/lake-worth",
               "text": "Fences in Lake Worth: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Lake Worth fence permit page",
+              "href": "/lake-worth/fence-permits",
+              "text": "The full Lake Worth permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1150,6 +1380,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Lancaster",
               "href": "/lancaster",
               "text": "Planning a fence in Lancaster? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Lancaster fence permit page",
+              "href": "/lancaster/fence-permits",
+              "text": "The full Lancaster permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1173,6 +1408,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Lavon",
               "href": "/lavon",
               "text": "Fence work in Lavon of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Lavon fence permit page",
+              "href": "/lavon/fence-permits",
+              "text": "The full Lavon permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1196,6 +1436,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Lewisville",
               "href": "/lewisville",
               "text": "Fence installation and replacement in Lewisville, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Lewisville fence permit page",
+              "href": "/lewisville/fence-permits",
+              "text": "The full Lewisville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1219,6 +1464,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Mansfield",
               "href": "/mansfield",
               "text": "Fences in Mansfield: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Mansfield fence permit page",
+              "href": "/mansfield/fence-permits",
+              "text": "The full Mansfield permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1242,6 +1492,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Mesquite",
               "href": "/mesquite",
               "text": "Planning a fence in Mesquite? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Mesquite fence permit page",
+              "href": "/mesquite/fence-permits",
+              "text": "The full Mesquite permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1265,6 +1520,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Midlothian",
               "href": "/midlothian",
               "text": "Fence work in Midlothian of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Midlothian fence permit page",
+              "href": "/midlothian/fence-permits",
+              "text": "The full Midlothian permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1288,6 +1548,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Murphy",
               "href": "/murphy",
               "text": "Fence installation and replacement in Murphy, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Murphy fence permit page",
+              "href": "/murphy/fence-permits",
+              "text": "The full Murphy permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1311,6 +1576,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in North Richland Hills",
               "href": "/north-richland-hills",
               "text": "Fences in North Richland Hills: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "North Richland Hills fence permit page",
+              "href": "/north-richland-hills/fence-permits",
+              "text": "The full North Richland Hills permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1334,6 +1604,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Pilot Point",
               "href": "/pilot-point",
               "text": "Planning a fence in Pilot Point? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Pilot Point fence permit page",
+              "href": "/pilot-point/fence-permits",
+              "text": "The full Pilot Point permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1357,6 +1632,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Plano",
               "href": "/plano",
               "text": "Fence work in Plano of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Plano fence permit page",
+              "href": "/plano/fence-permits",
+              "text": "The full Plano permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1380,6 +1660,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Princeton",
               "href": "/princeton",
               "text": "Fence installation and replacement in Princeton, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Princeton fence permit page",
+              "href": "/princeton/fence-permits",
+              "text": "The full Princeton permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1403,6 +1688,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Prosper",
               "href": "/prosper",
               "text": "Fences in Prosper: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Prosper fence permit page",
+              "href": "/prosper/fence-permits",
+              "text": "The full Prosper permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1426,6 +1716,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Richardson",
               "href": "/richardson",
               "text": "Planning a fence in Richardson? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Richardson fence permit page",
+              "href": "/richardson/fence-permits",
+              "text": "The full Richardson permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1449,6 +1744,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Richland Hills",
               "href": "/richland-hills",
               "text": "Fence work in Richland Hills of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Richland Hills fence permit page",
+              "href": "/richland-hills/fence-permits",
+              "text": "The full Richland Hills permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1472,6 +1772,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Roanoke",
               "href": "/roanoke",
               "text": "Fence installation and replacement in Roanoke, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Roanoke fence permit page",
+              "href": "/roanoke/fence-permits",
+              "text": "The full Roanoke permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1495,6 +1800,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Rockwall",
               "href": "/rockwall",
               "text": "Fences in Rockwall: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Rockwall fence permit page",
+              "href": "/rockwall/fence-permits",
+              "text": "The full Rockwall permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1518,6 +1828,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Rowlett",
               "href": "/rowlett",
               "text": "Planning a fence in Rowlett? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Rowlett fence permit page",
+              "href": "/rowlett/fence-permits",
+              "text": "The full Rowlett permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1541,6 +1856,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Royse City",
               "href": "/royse-city",
               "text": "Fence work in Royse City of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Royse City fence permit page",
+              "href": "/royse-city/fence-permits",
+              "text": "The full Royse City permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1564,6 +1884,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Saginaw",
               "href": "/saginaw",
               "text": "Fence installation and replacement in Saginaw, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Saginaw fence permit page",
+              "href": "/saginaw/fence-permits",
+              "text": "The full Saginaw permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1587,6 +1912,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Sanger",
               "href": "/sanger",
               "text": "Fences in Sanger: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Sanger fence permit page",
+              "href": "/sanger/fence-permits",
+              "text": "The full Sanger permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1610,6 +1940,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Sherman",
               "href": "/sherman",
               "text": "Planning a fence in Sherman? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Sherman fence permit page",
+              "href": "/sherman/fence-permits",
+              "text": "The full Sherman permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1633,6 +1968,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Southlake",
               "href": "/southlake",
               "text": "Fence work in Southlake of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Southlake fence permit page",
+              "href": "/southlake/fence-permits",
+              "text": "The full Southlake permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1656,6 +1996,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Springtown",
               "href": "/springtown",
               "text": "Fence installation and replacement in Springtown, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Springtown fence permit page",
+              "href": "/springtown/fence-permits",
+              "text": "The full Springtown permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1679,6 +2024,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Sunnyvale",
               "href": "/sunnyvale",
               "text": "Fences in Sunnyvale: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Sunnyvale fence permit page",
+              "href": "/sunnyvale/fence-permits",
+              "text": "The full Sunnyvale permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1702,6 +2052,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Terrell",
               "href": "/terrell",
               "text": "Planning a fence in Terrell? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "Terrell fence permit page",
+              "href": "/terrell/fence-permits",
+              "text": "The full Terrell permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1725,6 +2080,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in The Colony",
               "href": "/the-colony",
               "text": "Fence work in The Colony of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "The Colony fence permit page",
+              "href": "/the-colony/fence-permits",
+              "text": "The full The Colony permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1748,6 +2108,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Venus",
               "href": "/venus",
               "text": "Fence installation and replacement in Venus, with the free online estimate and a written quote after a free measurement."
+            },
+            {
+              "label": "Venus fence permit page",
+              "href": "/venus/fence-permits",
+              "text": "The full Venus permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1771,6 +2136,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Watauga",
               "href": "/watauga",
               "text": "Fences in Watauga: new builds, replacements, and repairs, quoted in writing after a free measurement."
+            },
+            {
+              "label": "Watauga fence permit page",
+              "href": "/watauga/fence-permits",
+              "text": "The full Watauga permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1794,6 +2164,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in White Settlement",
               "href": "/white-settlement",
               "text": "Planning a fence in White Settlement? Start with the free estimate, then a free measurement and an itemized written quote."
+            },
+            {
+              "label": "White Settlement fence permit page",
+              "href": "/white-settlement/fence-permits",
+              "text": "The full White Settlement permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }
@@ -1817,6 +2192,11 @@ export const permitGuide: SeoPage = {
               "label": "Fences in Wylie",
               "href": "/wylie",
               "text": "Fence work in Wylie of every size, from one side to a full perimeter, with permits handled as part of the job."
+            },
+            {
+              "label": "Wylie fence permit page",
+              "href": "/wylie/fence-permits",
+              "text": "The full Wylie permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job."
             }
           ]
         }

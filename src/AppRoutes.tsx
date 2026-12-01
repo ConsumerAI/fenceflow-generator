@@ -23,6 +23,7 @@ import IronFenceCostGuidePage from './pages/iron-fence-cost-guide';
 import FenceInstallationCostGuidePage from './pages/fence-installation-cost-guide';
 import HowToStainAFenceGuidePage from './pages/how-to-stain-a-fence-guide';
 import FencePermitsDfwGuidePage from './pages/fence-permits-dfw-guide';
+import CityFencePermitsPage from './pages/city-fence-permits';
 import DallasAutomaticGatesPage from './pages/dallas-automatic-gates';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
 import HowOftenStainCedarFenceGuidePage from './pages/how-often-stain-cedar-fence-guide';
@@ -161,6 +162,9 @@ function AppRoutes() {
         <Route path={logRoute("/fence-types", "ServicePage:Residential")} element={<ServicePage service={ServiceType.ResidentialFencing} cityName="" />} />
         <Route path={logRoute("/commercial-security-fencing", "ServicePage:Commercial")} element={<ServicePage service={ServiceType.CommercialFencing} cityName="" />} />
         <Route path={logRoute("/residential-fence-styles", "ServicePage:Residential")} element={<ServicePage service={ServiceType.ResidentialFencing} cityName="" />} />
+
+        {/* Per city fence permit pages: the static second segment wins over the dynamic route below */}
+        <Route path={logRoute("/:city/fence-permits", "CityFencePermitsPage")} element={<CityFencePermitsPage />} />
 
         {/* City-specific Service Pages using dynamic routing pattern */}
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
