@@ -76,6 +76,35 @@ const TIMELINE_OPTIONS = [
   { value: 'Just Researching', label: 'Just Researching' }
 ] as const;
 
+// Minimal inline renderer for the locked screen copy: **bold** segments,
+// matching the wave content renderer's convention. Moved here from
+// FenceCalculator with the estimate results rendering (estimate layout
+// fix, Nov 30, 2026).
+function renderInline(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
+// The page's own locked v5 estimate-results copy arrives as the
+// screenParas prop. When absent, this Dallas v5 block is the fallback.
+// Moved here from FenceCalculator with the rendering (estimate layout
+// fix, Nov 30, 2026).
+const FALLBACK_BRIDGE_PARAS = [
+  '**That range is a planning number. Here is what it cannot see.**',
+  'Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.',
+  '**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.',
+  '**[Get my free fence quote]**',
+  '*Your contractor will call within one business day to schedule your free measurement. No obligation.*',
+];
+
 interface LeadFormProps {
   city?: string;
   // 'cta' renders a compact card that scrolls to the page's primary form
@@ -503,6 +532,95 @@ const LeadForm = ({
     );
   }
 
+  // Estimate region (estimate layout fix, Nov 30, 2026): the estimate
+  // panel, the results bridge, and the "Not sure" footage notice render
+  // HERE, at the very end of step 1 after the submit button, driven by
+  // the fenceDetails state this form already owns. They used to render
+  // inside the calculator card, which sits before the ZIP field, the
+  // timeline buttons, and the submit button in flow, so the moment an
+  // estimate appeared it pushed all three down the page. As the last
+  // element of step 1, the region appearing, updating, or clearing can
+  // only extend the card downward; no form field can move. When there
+  // is no estimate and footage is not unknown, it renders nothing: no
+  // placeholder, no reserved space, no empty hole.
+  const renderEstimateRegion = () => {
+    if (fenceDetails.estimatedCost) {
+      const materialNotSure = fenceDetails.fence_material === 'Not sure yet';
+      const paras = screenParas && screenParas.length > 0 ? screenParas : FALLBACK_BRIDGE_PARAS;
+      return (
+        <div>
+          <div className="mb-6 p-4 bg-green-50 border border-green-100 rounded-md">
+            <p className="font-medium text-lg text-green-800">
+              Estimated Cost: {formatPrice(fenceDetails.estimatedCost.min)} – {formatPrice(fenceDetails.estimatedCost.max)}
+            </p>
+            {materialNotSure ? (
+              <p className="text-sm text-green-800 mt-1">
+                Ballpark range for planning only, across the usual materials, pine to cedar, built from the footage and gate count you entered. Your contractor prices the exact material when he measures.
+              </p>
+            ) : (
+              <p className="text-sm text-green-800 mt-1">
+                Ballpark range for planning only, built from the footage, material, and gate count you entered.
+              </p>
+            )}
+            <p className="text-xs text-muted-foreground mt-2">
+              Includes your footage and material, plus the gates you entered at $500 each. Does not include tear-out or haul-off of an old fence, or any required permit.
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Estimate not final. Exact pricing requires an on-site appointment and measurements.
+            </p>
+          </div>
+
+          {/* Estimate results bridge (locked v5 copy, claims item 3) */}
+          <div className="mb-6 p-4 bg-white border border-secondary rounded-md">
+            {paras.map((para, i) => {
+              const buttonMatch = para.match(/^\*\*\[(.+)\]\*\*$/);
+              if (buttonMatch) {
+                return (
+                  <Button
+                    key={i}
+                    type="button"
+                    className="w-full sm:w-auto h-[48px] px-8 mt-4 bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
+                    onClick={() => { if (validateStep1()) goToStep(2); }}
+                  >
+                    {buttonMatch[1]}
+                  </Button>
+                );
+              }
+              if (para.startsWith('*') && para.endsWith('*') && !para.startsWith('**')) {
+                return (
+                  <p key={i} className="text-xs text-muted-foreground mt-3 italic">
+                    {para.slice(1, -1)}
+                  </p>
+                );
+              }
+              const isFirst = i === 0;
+              return (
+                <p
+                  key={i}
+                  className={isFirst
+                    ? 'font-semibold text-foreground'
+                    : 'text-sm text-muted-foreground mt-3 leading-relaxed'}
+                >
+                  {renderInline(para)}
+                </p>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+    if (feetUnknown) {
+      return (
+        <div className="mb-6 p-4 bg-white border border-secondary rounded-md">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            No problem. Your contractor measures the fence line at the free visit, and your written quote is built from the real number, not a guess.
+          </p>
+        </div>
+      );
+    }
+    return null;
+  };
+
   // Courts pages have no calculator, so their locked quote bridge copy
   // renders in step 1 where the estimate would sit.
   const renderCourtsBridge = () => {
@@ -605,8 +723,6 @@ const LeadForm = ({
                     initialValues={calculatorValues}
                     onValuesChange={setCalculatorValues}
                     feetUnknown={feetUnknown}
-                    bridgeParas={screenParas}
-                    onBridgeCta={() => { if (validateStep1()) goToStep(2); }}
                     projectNeed={projectNeed ?? undefined}
                     onFeetUnknownChange={setFeetUnknown}
                   />
@@ -657,6 +773,7 @@ const LeadForm = ({
                 <p className="text-center text-sm text-muted-foreground mt-4">
                   🔒 100% Secure & Confidential
                 </p>
+                {showResidentialTools && renderEstimateRegion()}
               </>}
 
             {currentStep === 2 && <>
