@@ -44,6 +44,10 @@ Each guide covers what drives the cost of that fence type in Dallas Fort Worth a
 - [Keller fence repair](https://fencestexas.com/keller/fence-repair): Fence repair in Keller, with local rules and common failure patterns.
 - [Allen fence repair](https://fencestexas.com/allen/fence-repair): Fence repair in Allen, with local rules and common failure patterns.
 
+## Full texts
+
+- [Complete guide texts](https://fencestexas.com/llms-full.txt): The full text of every Fences Texas cost guide, the fence repair cost guide, and the master fence installation cost guide, in one file.
+
 ## Contact
 
 - Email: team@fencestexas.com
