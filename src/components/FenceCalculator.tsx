@@ -51,11 +51,30 @@ export interface CalculatorResult {
   num_gates: number;
 }
 
+// The calculator's raw field values, as strings exactly as typed. The
+// lead form owns a copy of these (form fix pack, Nov 30, 2026): the
+// calculator unmounts when the visitor advances to the contact step, so
+// any state kept only inside the calculator was destroyed and Back
+// returned a blank footage field with no estimate. Values now live in
+// the parent and are handed back in as initialValues on remount.
+export interface CalculatorValues {
+  linear_feet: string;
+  fence_material: CalculatorFormData['fence_material'];
+  num_gates: string;
+}
+
 interface FenceCalculatorProps {
   // null clears a previously reported estimate (footage removed, or the
   // visitor picked "Not sure" for footage), so a stale number can never
   // ride into a lead.
   onCalculate: (data: CalculatorResult | null) => void;
+  // The visitor's entered values from the parent, restored on remount.
+  initialValues?: CalculatorValues;
+  // Reports every field change up to the parent so it can restore them.
+  onValuesChange?: (values: CalculatorValues) => void;
+  // Controlled "Not sure" footage toggle, owned by the parent for the
+  // same unmount reason as the field values.
+  feetUnknown?: boolean;
   // The page's own locked v5 estimate-results copy (screenBlock paras from
   // the wave data). When absent, the Dallas v5 block below is the fallback.
   bridgeParas?: string[] | null;
@@ -92,15 +111,19 @@ const FALLBACK_BRIDGE_PARAS = [
   '*Your contractor will call within one business day to schedule your free measurement. No obligation.*',
 ];
 
-const FenceCalculator = ({ onCalculate, bridgeParas, onBridgeCta, projectNeed, onFeetUnknownChange }: FenceCalculatorProps) => {
+const FenceCalculator = ({ onCalculate, initialValues, onValuesChange, feetUnknown = false, bridgeParas, onBridgeCta, projectNeed, onFeetUnknownChange }: FenceCalculatorProps) => {
   const [estimatedCost, setEstimatedCost] = useState<{ min: number; max: number } | null>(null);
-  const [feetUnknown, setFeetUnknown] = useState(false);
   const onCalculateRef = useRef(onCalculate);
+  const onValuesChangeRef = useRef(onValuesChange);
   const hasEstimateRef = useRef(false);
 
   useEffect(() => {
     onCalculateRef.current = onCalculate;
   }, [onCalculate]);
+
+  useEffect(() => {
+    onValuesChangeRef.current = onValuesChange;
+  }, [onValuesChange]);
 
   // Ensure the form uses string type for linear_feet as input
   const form = useForm<{
@@ -110,11 +133,24 @@ const FenceCalculator = ({ onCalculate, bridgeParas, onBridgeCta, projectNeed, o
   }>({
     resolver: zodResolver(calculatorSchema),
     defaultValues: {
-      linear_feet: '',
-      fence_material: 'Cedar (Most Common)',
-      num_gates: String(DEFAULT_NUM_GATES),
+      linear_feet: initialValues?.linear_feet ?? '',
+      fence_material: initialValues?.fence_material ?? 'Cedar (Most Common)',
+      num_gates: initialValues?.num_gates ?? String(DEFAULT_NUM_GATES),
     },
   });
+
+  // Mirror every keystroke and choice up to the parent, which owns the
+  // values across this component's unmount/remount cycle between steps.
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      onValuesChangeRef.current?.({
+        linear_feet: values.linear_feet ?? '',
+        fence_material: (values.fence_material ?? 'Cedar (Most Common)') as CalculatorFormData['fence_material'],
+        num_gates: values.num_gates ?? '',
+      });
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
 
   const linearFeetString = form.watch('linear_feet');
   const fenceMaterial = form.watch('fence_material');
@@ -216,42 +252,6 @@ const FenceCalculator = ({ onCalculate, bridgeParas, onBridgeCta, projectNeed, o
         Rough footage is fine. No phone number needed for the estimate.
       </p>
 
-      {estimatedCost && (
-        <>
-          <div className="mb-6 p-4 bg-green-50 border border-green-100 rounded-md">
-            <p className="font-medium text-lg text-green-800">
-              Estimated Cost: {formatPrice(estimatedCost.min)} – {formatPrice(estimatedCost.max)}
-            </p>
-            {materialNotSure ? (
-              <p className="text-sm text-green-800 mt-1">
-                Ballpark range for planning only, across the usual materials, pine to cedar, built from the footage and gate count you entered. Your contractor prices the exact material when he measures.
-              </p>
-            ) : (
-              <p className="text-sm text-green-800 mt-1">
-                Ballpark range for planning only, built from the footage, material, and gate count you entered.
-              </p>
-            )}
-            <p className="text-xs text-muted-foreground mt-2">
-              Includes your footage and material, plus the gates you entered at $500 each. Does not include tear-out or haul-off of an old fence, or any required permit.
-            </p>
-            <p className="text-xs text-muted-foreground mt-1">
-              Estimate not final. Exact pricing requires an on-site appointment and measurements.
-            </p>
-          </div>
-
-          {/* Estimate results bridge (locked v5 copy, claims item 3) */}
-          {renderBridge()}
-        </>
-      )}
-
-      {feetUnknown && (
-        <div className="mb-6 p-4 bg-white border border-secondary rounded-md">
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            No problem. Your contractor measures the fence line at the free visit, and your written quote is built from the real number, not a guess.
-          </p>
-        </div>
-      )}
-
       <Form {...form}>
         <form onSubmit={(e) => e.preventDefault()} className="space-y-4">
           <FormField
@@ -300,9 +300,7 @@ const FenceCalculator = ({ onCalculate, bridgeParas, onBridgeCta, projectNeed, o
                 <button
                   type="button"
                   onClick={() => {
-                    const next = !feetUnknown;
-                    setFeetUnknown(next);
-                    onFeetUnknownChange?.(next);
+                    onFeetUnknownChange?.(!feetUnknown);
                   }}
                   aria-pressed={feetUnknown}
                   className={`mt-2 text-sm underline underline-offset-2 ${feetUnknown ? 'text-texas-terracotta font-medium' : 'text-muted-foreground'}`}
@@ -338,6 +336,47 @@ const FenceCalculator = ({ onCalculate, bridgeParas, onBridgeCta, projectNeed, o
           />
         </form>
       </Form>
+
+      {/* Estimate results render below every input (form fix pack,
+          Nov 30, 2026). The panel used to insert above the material
+          and footage fields, so the moment a visitor typed footage
+          the fields below jumped and the page scrolled. Below the
+          inputs, nothing the visitor is touching ever moves. */}
+      {estimatedCost && (
+        <>
+          <div className="mb-6 p-4 bg-green-50 border border-green-100 rounded-md">
+            <p className="font-medium text-lg text-green-800">
+              Estimated Cost: {formatPrice(estimatedCost.min)} – {formatPrice(estimatedCost.max)}
+            </p>
+            {materialNotSure ? (
+              <p className="text-sm text-green-800 mt-1">
+                Ballpark range for planning only, across the usual materials, pine to cedar, built from the footage and gate count you entered. Your contractor prices the exact material when he measures.
+              </p>
+            ) : (
+              <p className="text-sm text-green-800 mt-1">
+                Ballpark range for planning only, built from the footage, material, and gate count you entered.
+              </p>
+            )}
+            <p className="text-xs text-muted-foreground mt-2">
+              Includes your footage and material, plus the gates you entered at $500 each. Does not include tear-out or haul-off of an old fence, or any required permit.
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Estimate not final. Exact pricing requires an on-site appointment and measurements.
+            </p>
+          </div>
+
+          {/* Estimate results bridge (locked v5 copy, claims item 3) */}
+          {renderBridge()}
+        </>
+      )}
+
+      {feetUnknown && (
+        <div className="mb-6 p-4 bg-white border border-secondary rounded-md">
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            No problem. Your contractor measures the fence line at the free visit, and your written quote is built from the real number, not a guess.
+          </p>
+        </div>
+      )}
     </div>
   );
 };

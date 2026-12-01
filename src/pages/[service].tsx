@@ -485,7 +485,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
               </div>
               
               <div className="lg:ml-auto w-full max-w-lg">
-                <LeadForm city="DFW" variant="minimal" className="shadow-xl border border-white/30" />
+                <LeadForm city="DFW" variant="cta" className="shadow-xl border border-white/30" />
               </div>
             </div>
           </div>

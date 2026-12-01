@@ -125,7 +125,7 @@ const AthleticCourtsContent: React.FC<AthleticCourtsContentProps> = ({ cityName 
           <div className="mt-16">
             <h2 className="text-3xl font-bold mb-8">Get Your Free Design Quote</h2>
             <p className="mb-8">Due to the variety of options available for pickleball court installations, including surface materials, site preparation requirements, additional features like fencing, lighting, seating, and shade structures, we provide custom quotes tailored to your specific needs. Contact us for a detailed estimate specific to your property and requirements.</p>
-            <LeadForm />
+            <LeadForm variant="cta" />
           </div>
         </div>
       </section>
