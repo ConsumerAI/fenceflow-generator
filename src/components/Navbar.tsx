@@ -102,7 +102,7 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
               className="bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
               onClick={scrollToQuote}
             >
-              Get Your Perfect Fence Match™
+              Get My Free Estimate
             </Button>
           </div>
           
@@ -133,7 +133,7 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
                     onClick={scrollToQuote}
                     className="w-full bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
                   >
-                    Get Your Perfect Fence Match™
+                    Get My Free Estimate
                   </Button>
                   <a
                     href="mailto:team@fencestexas.com"
