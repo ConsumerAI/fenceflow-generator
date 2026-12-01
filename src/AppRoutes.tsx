@@ -5,6 +5,10 @@ import CityPage from './pages/[city]';
 import NearMePage from './pages/fence-companies-near-me';
 import CommercialHubPage from './pages/commercial-hub';
 import FenceRepairCostGuidePage from './pages/fence-repair-cost-guide';
+import VinylFenceCostGuidePage from './pages/vinyl-fence-cost-guide';
+import WoodFenceCostGuidePage from './pages/wood-fence-cost-guide';
+import ShermanAutomaticGatesPage from './pages/sherman-automatic-gates';
+import NorthRichlandHillsFenceRepairPage from './pages/north-richland-hills-fence-repair';
 import AutomaticGatesPage from './pages/automatic-gates';
 import ServicePage from './pages/[service]';
 import CityServicePage from './components/CityServicePage';
@@ -75,6 +79,10 @@ function AppRoutes() {
         {/* Special Pages with explicit paths */}
         <Route path={logRoute("/fence-companies-near-me", "NearMePage")} element={<NearMePage />} />
         <Route path={logRoute("/guides/fence-repair-cost", "FenceRepairCostGuidePage")} element={<FenceRepairCostGuidePage />} />
+        <Route path={logRoute("/guides/vinyl-fence-cost", "VinylFenceCostGuidePage")} element={<VinylFenceCostGuidePage />} />
+        <Route path={logRoute("/guides/wood-fence-cost", "WoodFenceCostGuidePage")} element={<WoodFenceCostGuidePage />} />
+        <Route path={logRoute("/sherman/automatic-gates", "ShermanAutomaticGatesPage")} element={<ShermanAutomaticGatesPage />} />
+        <Route path={logRoute("/north-richland-hills/fence-repair", "NorthRichlandHillsFenceRepairPage")} element={<NorthRichlandHillsFenceRepairPage />} />
         <Route path={logRoute("/automatic-gates", "AutomaticGatesPage")} element={<AutomaticGatesPage />} />
         <Route path={logRoute("/privacy-policy", "PrivacyPolicyPage")} element={<PrivacyPolicyPage />} />
         <Route path={logRoute("/terms-and-conditions", "TermsAndConditionsPage")} element={<TermsAndConditionsPage />} />
