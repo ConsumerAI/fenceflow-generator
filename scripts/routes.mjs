@@ -41,7 +41,7 @@ const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '
 // product: the repair city pages from the SEO queue (batch 2, Dec 1,
 // 2026). Each is an explicit app route; listing it here is what gets it
 // prerendered and into the sitemap.
-const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair', '/keller/fence-repair', '/allen/fence-repair'];
+const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair', '/keller/fence-repair', '/allen/fence-repair', '/red-oak/fence-repair', '/princeton/fence-repair'];
 
 // Per city fence permit pages (Dec 1, 2026): one page per city on the
 // permit guide hub, served by the single parameterized route
