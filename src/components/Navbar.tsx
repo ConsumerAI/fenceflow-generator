@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { services, getServiceUrl } from '@/lib/routes';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -91,6 +91,13 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
                 {service}
               </Link>
             ))}
+            <a
+              href="mailto:team@fencestexas.com"
+              className="inline-flex items-center justify-center gap-2 rounded-md border border-texas-terracotta px-4 py-2 text-sm font-medium text-texas-terracotta hover:bg-texas-terracotta hover:text-white transition-colors"
+            >
+              <Mail size={16} />
+              Email Us
+            </a>
             <Button
               className="bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
               onClick={scrollToQuote}
@@ -128,6 +135,14 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
                   >
                     Get Your Perfect Fence Match™
                   </Button>
+                  <a
+                    href="mailto:team@fencestexas.com"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-texas-terracotta px-4 py-2 text-sm font-medium text-texas-terracotta hover:bg-texas-terracotta hover:text-white transition-colors"
+                    onClick={closeMenu}
+                  >
+                    <Mail size={16} />
+                    Email Us: team@fencestexas.com
+                  </a>
                 </div>
               </SheetContent>
             </Sheet>
