@@ -48,6 +48,7 @@ export function getSitemapRoutes() {
   const routes = [
     { path: '/', changefreq: 'monthly', priority: '1.0' },
     { path: '/fence-companies-near-me', changefreq: 'monthly', priority: '0.9' },
+    { path: '/embed', changefreq: 'monthly', priority: '0.6' },
   ];
   for (const guide of GUIDE_ROUTES) {
     routes.push({ path: guide, changefreq: 'monthly', priority: '0.8' });
@@ -71,9 +72,10 @@ export function getSitemapRoutes() {
 
 // Everything the prerenderer renders: the sitemap routes plus the two legal
 // pages (real routes in the app, linked from the footer, historically not in
-// the sitemap).
+// the sitemap) plus the chromeless embed endpoint (in the sitemap only as
+// its webmaster page /embed; the iframe target itself stays out).
 export function getPrerenderRoutes() {
   const paths = getSitemapRoutes().map((r) => r.path);
-  paths.push('/privacy-policy', '/terms-and-conditions');
+  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate');
   return paths;
 }
