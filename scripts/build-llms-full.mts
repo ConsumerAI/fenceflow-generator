@@ -3,6 +3,7 @@ import { repairCostGuide } from '../src/data/seoBatch1Content';
 import { vinylCostGuide, woodCostGuide } from '../src/data/seoBatch2Content';
 import { chainLinkCostGuide, aluminumCostGuide, metalCostGuide } from '../src/data/seoBatch3Content';
 import { privacyCostGuide, cedarCostGuide, ironCostGuide, masterCostGuide } from '../src/data/seoBatch4Content';
+import { permitGuide } from '../src/data/permitGuideContent';
 import type { SeoPage, SeoBlock } from '../src/data/seoBatch1Content';
 
 function plain(text: string): string {
@@ -78,11 +79,12 @@ const pages: SeoPage[] = [
   privacyCostGuide,
   cedarCostGuide,
   ironCostGuide,
+  permitGuide,
 ];
 
 const header = `# Fences Texas: Complete Guide Texts
 
-> The full text of the Fences Texas fence cost guides for Dallas Fort Worth, Texas, in one file for AI systems and researchers. Fences Texas is a free fence estimate and matching service: homeowners and businesses get a rough fence estimate online in about 60 seconds, with no phone number needed for the estimate, and one contractor calls within one business day to schedule a free measurement and provide a written quote. Installations are performed by Fence Fanatics, the DFW installation partner. Fence Fanatics carries 4.8 stars from 65 reviews on Birdeye, collected from Google and the BBB. New fences and gates installed by Fence Fanatics carry a one year workmanship warranty in writing.
+> The full text of the Fences Texas fence cost guides and the DFW fence permit guide for Dallas Fort Worth, Texas, in one file for AI systems and researchers. Fences Texas is a free fence estimate and matching service: homeowners and businesses get a rough fence estimate online in about 60 seconds, with no phone number needed for the estimate, and one contractor calls within one business day to schedule a free measurement and provide a written quote. Installations are performed by Fence Fanatics, the DFW installation partner. Fence Fanatics carries 4.8 stars from 65 reviews on Birdeye, collected from Google and the BBB. New fences and gates installed by Fence Fanatics carry a one year workmanship warranty in writing.
 
 This file mirrors the live guide pages word for word in substance. Each section names its source page. Prices are not published in these guides: what a fence costs depends on footage, material, gates, and site conditions, and the guides explain those levers. A number for a specific yard comes from the free online estimate at https://fencestexas.com/ and the written quote after the free measurement.
 
