@@ -10,6 +10,11 @@ import WoodFenceCostGuidePage from './pages/wood-fence-cost-guide';
 import ShermanAutomaticGatesPage from './pages/sherman-automatic-gates';
 import NorthRichlandHillsFenceRepairPage from './pages/north-richland-hills-fence-repair';
 import AutomaticGatesPage from './pages/automatic-gates';
+import AccessControlHubPage from './pages/access-control-hub';
+import ChainLinkFenceCostGuidePage from './pages/chain-link-fence-cost-guide';
+import LewisvilleFenceRepairPage from './pages/lewisville-fence-repair';
+import AluminumFenceCostGuidePage from './pages/aluminum-fence-cost-guide';
+import MetalFenceCostGuidePage from './pages/metal-fence-cost-guide';
 import ServicePage from './pages/[service]';
 import CityServicePage from './components/CityServicePage';
 import NotFound from './pages/NotFound';
@@ -84,6 +89,11 @@ function AppRoutes() {
         <Route path={logRoute("/sherman/automatic-gates", "ShermanAutomaticGatesPage")} element={<ShermanAutomaticGatesPage />} />
         <Route path={logRoute("/north-richland-hills/fence-repair", "NorthRichlandHillsFenceRepairPage")} element={<NorthRichlandHillsFenceRepairPage />} />
         <Route path={logRoute("/automatic-gates", "AutomaticGatesPage")} element={<AutomaticGatesPage />} />
+        <Route path={logRoute("/access-control", "AccessControlHubPage")} element={<AccessControlHubPage />} />
+        <Route path={logRoute("/guides/chain-link-fence-cost", "ChainLinkFenceCostGuidePage")} element={<ChainLinkFenceCostGuidePage />} />
+        <Route path={logRoute("/lewisville/fence-repair", "LewisvilleFenceRepairPage")} element={<LewisvilleFenceRepairPage />} />
+        <Route path={logRoute("/guides/aluminum-fence-cost", "AluminumFenceCostGuidePage")} element={<AluminumFenceCostGuidePage />} />
+        <Route path={logRoute("/guides/metal-fence-cost", "MetalFenceCostGuidePage")} element={<MetalFenceCostGuidePage />} />
         <Route path={logRoute("/privacy-policy", "PrivacyPolicyPage")} element={<PrivacyPolicyPage />} />
         <Route path={logRoute("/terms-and-conditions", "TermsAndConditionsPage")} element={<TermsAndConditionsPage />} />
 
@@ -92,7 +102,6 @@ function AppRoutes() {
         <Route path={logRoute("/commercial-fencing", "CommercialHubPage")} element={<CommercialHubPage />} />
         <Route path={logRoute("/athletic-courts-and-sports-facilities", "ServicePage:Athletic")} element={<ServicePage service={ServiceType.AthleticCourts} cityName="" />} />
         <Route path={logRoute("/sports-courts", "ServicePage:Athletic")} element={<ServicePage service={ServiceType.AthleticCourts} cityName="" />} />
-        <Route path={logRoute("/access-control", "ServicePage:Access")} element={<ServicePage service={ServiceType.AccessControl} cityName="" />} />
 
         {/* Additional Service-related Routes (for deeper content linking) */}
         <Route path={logRoute("/fence-types", "ServicePage:Residential")} element={<ServicePage service={ServiceType.ResidentialFencing} cityName="" />} />
