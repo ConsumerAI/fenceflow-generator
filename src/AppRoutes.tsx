@@ -38,6 +38,11 @@ import PrivacyPolicyPage from './pages/privacy-policy';
 import TermsAndConditionsPage from './pages/terms-and-conditions';
 import EmbedPage from './pages/embed';
 import EmbedEstimatePage from './pages/embed-estimate';
+import EmbedPermitCheckerPage from './pages/embed-permit-checker';
+import EmbedRepairReplacePage from './pages/embed-repair-or-replace';
+import ToolsPermitCheckerPage from './pages/tools-permit-checker';
+import ToolsRepairReplacePage from './pages/tools-repair-or-replace';
+import EmbedsDirectoryPage from './pages/embeds';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -100,6 +105,17 @@ function AppRoutes() {
             ahead of the dynamic city routes they could otherwise shadow. */}
         <Route path={logRoute("/embed", "EmbedPage")} element={<EmbedPage />} />
         <Route path={logRoute("/embed/estimate", "EmbedEstimatePage")} element={<EmbedEstimatePage />} />
+
+        {/* Embeddable tools wave 1 (Dec 1, 2026): the permit checker and
+            the repair or replace checker, each with a chromeless iframe
+            endpoint and a full landing page, plus the tools directory.
+            Static routes, registered ahead of the dynamic routes for the
+            same reason as the estimate widget. */}
+        <Route path={logRoute("/embed/permit-checker", "EmbedPermitCheckerPage")} element={<EmbedPermitCheckerPage />} />
+        <Route path={logRoute("/embed/repair-or-replace", "EmbedRepairReplacePage")} element={<EmbedRepairReplacePage />} />
+        <Route path={logRoute("/tools/permit-checker", "ToolsPermitCheckerPage")} element={<ToolsPermitCheckerPage />} />
+        <Route path={logRoute("/tools/repair-or-replace", "ToolsRepairReplacePage")} element={<ToolsRepairReplacePage />} />
+        <Route path={logRoute("/embeds", "EmbedsDirectoryPage")} element={<EmbedsDirectoryPage />} />
 
         {/* City-specific Pages */}
         <Route path={logRoute("/:city", "CityPage")} element={<CityPage />} />
