@@ -32,13 +32,19 @@ export const HUB_SERVICES = [
 ];
 
 // The sitemap route set (matches the URL inventory the site has always
-// published: home, near-me, 5 hubs, 100 cities, 500 city x service).
+// published: home, near-me, 5 hubs, 100 cities, 500 city x service),
+// plus the guides added by the SEO queue (batch 1, Nov 30, 2026).
+const GUIDE_ROUTES = ['/guides/fence-repair-cost'];
+
 export function getSitemapRoutes() {
   const cities = getCitySlugs();
   const routes = [
     { path: '/', changefreq: 'monthly', priority: '1.0' },
     { path: '/fence-companies-near-me', changefreq: 'monthly', priority: '0.9' },
   ];
+  for (const guide of GUIDE_ROUTES) {
+    routes.push({ path: guide, changefreq: 'monthly', priority: '0.8' });
+  }
   for (const service of HUB_SERVICES) {
     routes.push({ path: `/${service}`, changefreq: 'monthly', priority: '0.8' });
   }

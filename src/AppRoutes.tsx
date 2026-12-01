@@ -3,6 +3,8 @@ import { Helmet } from 'react-helmet-async';
 import Index from './pages/Index';
 import CityPage from './pages/[city]';
 import NearMePage from './pages/fence-companies-near-me';
+import CommercialHubPage from './pages/commercial-hub';
+import FenceRepairCostGuidePage from './pages/fence-repair-cost-guide';
 import AutomaticGatesPage from './pages/automatic-gates';
 import ServicePage from './pages/[service]';
 import CityServicePage from './components/CityServicePage';
@@ -72,13 +74,14 @@ function AppRoutes() {
 
         {/* Special Pages with explicit paths */}
         <Route path={logRoute("/fence-companies-near-me", "NearMePage")} element={<NearMePage />} />
+        <Route path={logRoute("/guides/fence-repair-cost", "FenceRepairCostGuidePage")} element={<FenceRepairCostGuidePage />} />
         <Route path={logRoute("/automatic-gates", "AutomaticGatesPage")} element={<AutomaticGatesPage />} />
         <Route path={logRoute("/privacy-policy", "PrivacyPolicyPage")} element={<PrivacyPolicyPage />} />
         <Route path={logRoute("/terms-and-conditions", "TermsAndConditionsPage")} element={<TermsAndConditionsPage />} />
 
         {/* General Service Pages - Using explicit path matching for clarity */}
         <Route path={logRoute("/residential-fencing", "ServicePage:Residential")} element={<ServicePage service={ServiceType.ResidentialFencing} cityName="" />} />
-        <Route path={logRoute("/commercial-fencing", "ServicePage:Commercial")} element={<ServicePage service={ServiceType.CommercialFencing} cityName="" />} />
+        <Route path={logRoute("/commercial-fencing", "CommercialHubPage")} element={<CommercialHubPage />} />
         <Route path={logRoute("/athletic-courts-and-sports-facilities", "ServicePage:Athletic")} element={<ServicePage service={ServiceType.AthleticCourts} cityName="" />} />
         <Route path={logRoute("/sports-courts", "ServicePage:Athletic")} element={<ServicePage service={ServiceType.AthleticCourts} cityName="" />} />
         <Route path={logRoute("/access-control", "ServicePage:Access")} element={<ServicePage service={ServiceType.AccessControl} cityName="" />} />
