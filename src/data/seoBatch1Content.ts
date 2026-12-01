@@ -494,6 +494,10 @@ export const commercialHub: SeoPage = {
       blocks: [
         {
           type: 'p',
+          text: 'From schools to stadiums, and every fence line in between, we handle it all.',
+        },
+        {
+          type: 'p',
           text: 'Commercial fencing is not a side line for the installation partner behind this network. It is core work, and it runs to full scale: the completed commercial work includes large scale projects, up to and including a stadium project. A single dumpster enclosure and a full facility perimeter get the same treatment here. You describe the job once, the site walk is free, and the quote comes back itemized in writing.',
         },
         {
