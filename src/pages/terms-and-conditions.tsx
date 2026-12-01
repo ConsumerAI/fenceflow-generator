@@ -118,7 +118,7 @@ export default function TermsAndConditions() {
           <p>To the extent that anything in or associated with the Site Offerings is in conflict or inconsistent with the Agreement, the Agreement shall take precedence. Company's failure to enforce any provision of the Agreement shall not be deemed a waiver of such provision nor of the right to enforce such provision. The parties do not intend that any agency or partnership relationship be created through operation of the Agreement. Should any part of the Agreement be held invalid or unenforceable, that portion shall be construed consistent with applicable law and the remaining portions shall remain in full force and effect. Company may assign its rights and obligations under the Agreement, in whole or in part, to any party at any time without notice to you. The Agreement may not, however, be assigned by you, and you may not delegate your duties under it. Headings are for reference purposes only and in no way define, limit, construe or describe the scope or extent of such section.</p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4">Contact Us</h2>
-          <p>If you have any questions about the Agreement, Site Offerings or the practices of Company, you may email us as at: team@consumerai.com; or send us mail to: FencesTexas, 30 N Gould St. Ste. R, Sheridan, WY 82801.</p>
+          <p>If you have any questions about the Agreement, Site Offerings or the practices of Company, you may email us as at: team@fencestexas.com; or send us mail to: FencesTexas, 30 N Gould St. Ste. R, Sheridan, WY 82801.</p>
         </div>
       </main>
       
