@@ -43,6 +43,12 @@ const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '
 // prerendered and into the sitemap.
 const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair', '/keller/fence-repair', '/allen/fence-repair'];
 
+// Per city fence permit pages (Dec 1, 2026): one page per city on the
+// permit guide hub, served by the single parameterized route
+// /:city/fence-permits. Listing each path here is what gets it
+// prerendered and into the sitemap.
+const CITY_PERMIT_ROUTES = ['/allen/fence-permits', '/alvarado/fence-permits', '/anna/fence-permits', '/arlington/fence-permits', '/aubrey/fence-permits', '/azle/fence-permits', '/bedford/fence-permits', '/benbrook/fence-permits', '/carrollton/fence-permits', '/cedar-hill/fence-permits', '/celina/fence-permits', '/cleburne/fence-permits', '/colleyville/fence-permits', '/coppell/fence-permits', '/crowley/fence-permits', '/dallas/fence-permits', '/decatur/fence-permits', '/denton/fence-permits', '/desoto/fence-permits', '/duncanville/fence-permits', '/ennis/fence-permits', '/euless/fence-permits', '/everman/fence-permits', '/fairview/fence-permits', '/farmers-branch/fence-permits', '/flower-mound/fence-permits', '/forest-hill/fence-permits', '/forney/fence-permits', '/frisco/fence-permits', '/garland/fence-permits', '/glenn-heights/fence-permits', '/granbury/fence-permits', '/grand-prairie/fence-permits', '/grapevine/fence-permits', '/greenville/fence-permits', '/haltom-city/fence-permits', '/heath/fence-permits', '/hurst/fence-permits', '/hutchins/fence-permits', '/irving/fence-permits', '/joshua/fence-permits', '/justin/fence-permits', '/kaufman/fence-permits', '/keller/fence-permits', '/lake-dallas/fence-permits', '/lake-worth/fence-permits', '/lancaster/fence-permits', '/lavon/fence-permits', '/lewisville/fence-permits', '/mansfield/fence-permits', '/mesquite/fence-permits', '/midlothian/fence-permits', '/murphy/fence-permits', '/north-richland-hills/fence-permits', '/pilot-point/fence-permits', '/plano/fence-permits', '/princeton/fence-permits', '/prosper/fence-permits', '/richardson/fence-permits', '/richland-hills/fence-permits', '/roanoke/fence-permits', '/rockwall/fence-permits', '/rowlett/fence-permits', '/royse-city/fence-permits', '/saginaw/fence-permits', '/sanger/fence-permits', '/sherman/fence-permits', '/southlake/fence-permits', '/springtown/fence-permits', '/sunnyvale/fence-permits', '/terrell/fence-permits', '/the-colony/fence-permits', '/venus/fence-permits', '/watauga/fence-permits', '/white-settlement/fence-permits', '/wylie/fence-permits'];
+
 export function getSitemapRoutes() {
   const cities = getCitySlugs();
   const routes = [
@@ -58,6 +64,9 @@ export function getSitemapRoutes() {
   }
   for (const extra of EXTRA_CITY_SERVICE_ROUTES) {
     routes.push({ path: extra, changefreq: 'monthly', priority: '0.8' });
+  }
+  for (const permit of CITY_PERMIT_ROUTES) {
+    routes.push({ path: permit, changefreq: 'monthly', priority: '0.8' });
   }
   for (const service of HUB_SERVICES) {
     routes.push({ path: `/${service}`, changefreq: 'monthly', priority: '0.8' });
