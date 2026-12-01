@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LeadForm from '@/components/LeadForm';
+import PartnerProof from '@/components/PartnerProof';
 import { CityBreadcrumbs, CityLinkBlocks } from '@/components/CityLinkBlocks';
 import {
   buildGraph,
@@ -262,6 +263,9 @@ function Wave1Layout({ page, canonicalPath }: { page: Wave1Page; canonicalPath: 
             <BodySection key={i} section={section} tinted={i % 2 === 1} />
           ))}
           <CityLinkBlocks page={page} />
+          {/* Partner proof: real Fence Fanatics reviews, after the main
+              content sections and before the final form section */}
+          <PartnerProof />
           <section className="py-16 md:py-20 bg-texas-terracotta/10">
             <div className="container mx-auto px-4">
               <div className="max-w-lg mx-auto">
