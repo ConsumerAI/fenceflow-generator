@@ -87,9 +87,11 @@ export function getSitemapRoutes() {
 // Everything the prerenderer renders: the sitemap routes plus the two legal
 // pages (real routes in the app, linked from the footer, historically not in
 // the sitemap) plus the chromeless embed endpoints (in the sitemap only as
-// their webmaster and landing pages; the iframe targets themselves stay out).
+// their webmaster and landing pages; the iframe targets themselves stay out)
+// plus the cold traffic landing page /lp/estimate (prerendered so it serves
+// as fast static HTML, but noindex and never in the sitemap).
 export function getPrerenderRoutes() {
   const paths = getSitemapRoutes().map((r) => r.path);
-  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate', '/embed/permit-checker', '/embed/repair-or-replace', '/embed/pool-compliance', '/embed/stain-schedule');
+  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate', '/embed/permit-checker', '/embed/repair-or-replace', '/embed/pool-compliance', '/embed/stain-schedule', '/lp/estimate');
   return paths;
 }
