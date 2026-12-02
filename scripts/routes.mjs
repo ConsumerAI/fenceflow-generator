@@ -58,6 +58,8 @@ export function getSitemapRoutes() {
     { path: '/embeds', changefreq: 'monthly', priority: '0.6' },
     { path: '/tools/permit-checker', changefreq: 'monthly', priority: '0.7' },
     { path: '/tools/repair-or-replace', changefreq: 'monthly', priority: '0.7' },
+    { path: '/tools/pool-compliance', changefreq: 'monthly', priority: '0.7' },
+    { path: '/tools/stain-schedule', changefreq: 'monthly', priority: '0.7' },
   ];
   for (const guide of GUIDE_ROUTES) {
     routes.push({ path: guide, changefreq: 'monthly', priority: '0.8' });
@@ -88,6 +90,6 @@ export function getSitemapRoutes() {
 // their webmaster and landing pages; the iframe targets themselves stay out).
 export function getPrerenderRoutes() {
   const paths = getSitemapRoutes().map((r) => r.path);
-  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate', '/embed/permit-checker', '/embed/repair-or-replace');
+  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate', '/embed/permit-checker', '/embed/repair-or-replace', '/embed/pool-compliance', '/embed/stain-schedule');
   return paths;
 }
