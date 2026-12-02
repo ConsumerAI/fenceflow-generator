@@ -46,6 +46,9 @@ import ColleyvilleAutomaticGatesPage from './pages/colleyville-automatic-gates';
 import FriscoCommercialFencingPage from './pages/frisco-commercial-fencing';
 import FlowerMoundAutomaticGatesPage from './pages/flower-mound-automatic-gates';
 import SouthlakeFenceRepairPage from './pages/southlake-fence-repair';
+import AledoAutomaticGatesPage from './pages/aledo-automatic-gates';
+import NorthRichlandHillsAutomaticGatesPage from './pages/north-richland-hills-automatic-gates';
+import TheColonyCommercialFencingPage from './pages/the-colony-commercial-fencing';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
 import HowOftenStainCedarFenceGuidePage from './pages/how-often-stain-cedar-fence-guide';
 import CedarVsPineFenceGuidePage from './pages/cedar-vs-pine-fence-guide';
@@ -185,6 +188,9 @@ function AppRoutes() {
         <Route path={logRoute("/frisco/commercial-fencing", "FriscoCommercialFencingPage")} element={<FriscoCommercialFencingPage />} />
         <Route path={logRoute("/flower-mound/automatic-gates", "FlowerMoundAutomaticGatesPage")} element={<FlowerMoundAutomaticGatesPage />} />
         <Route path={logRoute("/southlake/fence-repair", "SouthlakeFenceRepairPage")} element={<SouthlakeFenceRepairPage />} />
+        <Route path={logRoute("/aledo/automatic-gates", "AledoAutomaticGatesPage")} element={<AledoAutomaticGatesPage />} />
+        <Route path={logRoute("/north-richland-hills/automatic-gates", "NorthRichlandHillsAutomaticGatesPage")} element={<NorthRichlandHillsAutomaticGatesPage />} />
+        <Route path={logRoute("/the-colony/commercial-fencing", "TheColonyCommercialFencingPage")} element={<TheColonyCommercialFencingPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
         <Route path={logRoute("/guides/how-often-stain-cedar-fence-texas", "HowOftenStainCedarFenceGuidePage")} element={<HowOftenStainCedarFenceGuidePage />} />
         <Route path={logRoute("/guides/cedar-vs-pine-fence", "CedarVsPineFenceGuidePage")} element={<CedarVsPineFenceGuidePage />} />
