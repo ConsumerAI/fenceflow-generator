@@ -30,7 +30,7 @@ export default function ScrollToTop() {
       // Update title for accessibility and SEO based on pathname
       const path = pathname.substring(1); // Remove leading slash
       if (path === '') {
-        document.title = "Fences Texas | Top-Rated Fence Installation in DFW Metroplex";
+        document.title = "Fences Texas | Get a Price for Your DFW Fence";
       } else {
         // Format path for title (e.g., "dallas" -> "Dallas", "residential-fencing" -> "Residential Fencing")
         const formattedPath = path
@@ -38,7 +38,7 @@ export default function ScrollToTop() {
           .map(word => word.charAt(0).toUpperCase() + word.slice(1))
           .join(' ');
         
-        document.title = `${formattedPath} | Fences Texas - Premier Fence Installation`;
+        document.title = `${formattedPath} | Fences Texas - Fence Installation`;
       }
       
       // Mark that we've navigated
@@ -49,27 +49,27 @@ export default function ScrollToTop() {
   // Get page-specific metadata
   const getPageMetadata = () => {
     // Default description
-    let description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+    let description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     
     // Customize based on current page
     if (pathname === '/') {
-      description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('residential')) {
-      description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('commercial')) {
-      description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('sports')) {
-      description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('automatic-gates')) {
-      description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('near-me')) {
-      description = "STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect DFW fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.";
+      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('/')) {
       // Extract city name from pathname for city-specific pages
       const cityMatch = pathname.match(/\/([^\/]+)(?:\/|$)/);
       if (cityMatch && cityMatch[1]) {
         const city = cityMatch[1].replace(/-/g, ' ');
-        description = `STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect ${city} fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.`;
+        description = `Run your ${city} fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.`;
       }
     }
     

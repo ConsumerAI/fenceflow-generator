@@ -117,7 +117,7 @@ const Footer = () => {
                 <Link to="/fence-companies-near-me" className="hover:text-texas-sand transition-colors">Fence Companies Near Me</Link>
               </li>
               <li>
-                <a href="#quote" className="hover:text-texas-sand transition-colors">Get Your Perfect Fence</a>
+                <a href="#quote" className="hover:text-texas-sand transition-colors">Get My Free Estimate</a>
               </li>
               <li>
                 <Link to="/privacy-policy" className="hover:text-texas-sand transition-colors">Privacy Policy</Link>
