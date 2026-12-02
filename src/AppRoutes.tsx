@@ -76,6 +76,7 @@ import ToolsPoolCompliancePage from './pages/tools-pool-compliance';
 import ToolsStainSchedulePage from './pages/tools-stain-schedule';
 import EmbedsDirectoryPage from './pages/embeds';
 import LpEstimatePage from './pages/lp-estimate';
+import LpEstimateBPage from './pages/lp-estimate-b';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -162,6 +163,13 @@ function AppRoutes() {
             dynamic routes. noindex and prerender-only: it never enters
             the sitemap (see scripts/routes.mjs). */}
         <Route path={logRoute("/lp/estimate", "LpEstimatePage")} element={<LpEstimatePage />} />
+
+        {/* Variant B of the cold traffic landing page for the Facebook
+            funnel A/B test (Dec 2, 2026): identical shell, USA style
+            step form. Same treatment as variant A: static route ahead
+            of the dynamic routes, noindex, prerender-only, never in
+            the sitemap. */}
+        <Route path={logRoute("/lp/estimate-b", "LpEstimateBPage")} element={<LpEstimateBPage />} />
 
         {/* City-specific Pages */}
         <Route path={logRoute("/:city", "CityPage")} element={<CityPage />} />

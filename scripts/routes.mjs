@@ -92,6 +92,6 @@ export function getSitemapRoutes() {
 // as fast static HTML, but noindex and never in the sitemap).
 export function getPrerenderRoutes() {
   const paths = getSitemapRoutes().map((r) => r.path);
-  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate', '/embed/permit-checker', '/embed/repair-or-replace', '/embed/pool-compliance', '/embed/stain-schedule', '/lp/estimate');
+  paths.push('/privacy-policy', '/terms-and-conditions', '/embed/estimate', '/embed/permit-checker', '/embed/repair-or-replace', '/embed/pool-compliance', '/embed/stain-schedule', '/lp/estimate', '/lp/estimate-b');
   return paths;
 }
