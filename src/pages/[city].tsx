@@ -276,10 +276,10 @@ const CityPage = () => {
           <section className="py-16 md:py-24 bg-gray-50">
             <div className="container mx-auto px-4">
               <h2 className="text-4xl font-bold text-center mb-4">
-                Recent Projects in {formattedCity}
+                Recent Projects from Our Installation Partner
               </h2>
               <p className="text-gray-600 text-center mb-12">
-                Browse through our gallery of recently completed fence installations in {formattedCity}. Each project showcases our commitment to quality and craftsmanship.
+                Browse through our gallery of recently completed fence installations across DFW. Each project showcases our commitment to quality and craftsmanship.
               </p>
               
               <ImageCarousel />
