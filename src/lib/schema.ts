@@ -15,7 +15,7 @@
  * or offers (register item 3: pricing lives only in the calculator); no
  * aggregateRating, review or testimonial markup; no fabricated counts
  * (jobs, matches, contractors, cities as a number, years); no superlatives
- * or ranking claims ("#1", "best", "top rated", "perfect match"); no
+ * or ranking claims ("#1", "best", "top rated", or invented match branding); no
  * openingHours and no geo unless a real public premises is confirmed in
  * writing; no sameAs that is not a real owned profile; no email or
  * telephone until one is published in visible copy and confirmed as a

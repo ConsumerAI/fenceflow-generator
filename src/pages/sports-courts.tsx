@@ -15,7 +15,7 @@ export default function SportsCourts() {
     <>
       <Helmet>
         <title>Athletic Courts and Sports Facilities in Dallas/Fort Worth - FencesTexas</title>
-        <meta name="description" content="Find your perfect sports court contractor in Dallas/Fort Worth. Expert construction of tennis courts, basketball courts, and more. Get matched with ONE verified pro." />
+        <meta name="description" content="Sports court construction in Dallas/Fort Worth. Expert construction of tennis courts, basketball courts, and more. Send one form and one local contractor calls within one business day to schedule your free measurement." />
       </Helmet>
 
       <Navbar />
@@ -24,7 +24,7 @@ export default function SportsCourts() {
         <section className="py-20 bg-secondary/10">
           <div className="container mx-auto px-4">
             <div className="inline-block px-4 py-1 bg-texas-terracotta/10 rounded-full text-texas-terracotta text-sm font-medium text-center mx-auto mb-4">
-              DFW's #1 Sports Court Contractor Network
+              Sports Court Fencing Across DFW
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-center mb-4">
               Stop Planning, Start Playing
@@ -34,10 +34,10 @@ export default function SportsCourts() {
             </h2>
             <div className="max-w-4xl mx-auto">
               <p className="text-muted-foreground mb-6 text-lg text-justify">
-                Ready to transform your DFW property with a professional athletic court? Skip the endless contractor search. Our network includes only the most qualified sports facility specialists.
+                Ready to transform your DFW property with a professional athletic court? Skip the endless contractor search. Send one form and one local court contractor calls within one business day to schedule your free measurement.
               </p>
               <p className="text-muted-foreground mb-8 text-lg text-justify">
-                From tennis courts to pickleball facilities, we match you with the top contractor who understands the unique requirements of athletic court construction. Get started on your dream court today.
+                From tennis courts to pickleball facilities, one local contractor who understands the unique requirements of athletic court construction calls within one business day. Get started on your dream court today.
               </p>
             </div>
             <div className="flex justify-center mb-12">
@@ -45,7 +45,7 @@ export default function SportsCourts() {
                 className="w-full sm:w-[240px] h-[48px] text-base bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
                 onClick={scrollToQuote}
               >
-                Get Your Perfect Fence Match™
+                Get My Free Estimate
               </Button>
             </div>
           </div>

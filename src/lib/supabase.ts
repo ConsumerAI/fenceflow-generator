@@ -124,25 +124,25 @@ export const generateCityContent = async (city: string): Promise<CityContent> =>
     // For now, return static content with the city name
     const content: CityContent = {
       metaTitle: `Fence Companies in ${city}`,
-      metaDescription: `We are ${city}'s premier fence company, trusted for residential & commercial projects of all sizes (we did Brock ISDs new stadium fencing 😊). From backyards to stadiums, we got you.`,
+      metaDescription: `Fence installation in ${city} for homes and businesses, from backyards to commercial sites. Run the calculator for a real range, send one form, and one local contractor calls within one business day to schedule your free measurement.`,
       h1: `Quality Fence Installation Services in ${city}`,
-      intro: `We're excited to elevate ${city} with beautiful fences! From cozy residential privacy to strong commercial security and sleek automated gates, our team delivers quality across the metroplex. Transform your space with a fence you'll love!`,
+      intro: `Quality fence installation in ${city}: cozy residential privacy fences, strong commercial security fencing, and sleek automated gates, measured on site and quoted in writing. Transform your space with a fence you'll love!`,
       serviceSections: {
-        "Residential Fencing": `For homeowners in ${city}, we offer premium residential fencing solutions that enhance property value and security. Our wood fences provide classic Texas charm with guaranteed durability against ${city}'s weather patterns. We also specialize in decorative pool fences that meet all local safety codes while complementing your outdoor aesthetic. As ${city}'s most trusted fence installers, we focus on quality materials and expert craftsmanship.`,
-        "Commercial Fencing": `Business owners throughout ${city} trust our commercial fencing solutions for security, durability, and professional appearance. Our iron fences provide elegant security for office buildings, while our heavy-duty installations protect industrial properties and warehouses. As the leading commercial fence company in ${city}, we understand local business needs and zoning requirements, delivering custom solutions with premium materials and professional installation.`,
-        "Athletic Courts and Sports Facilities": `Looking for professional athletic courts and sports facilities in ${city}? We're the leading contractor serving ${city} and surrounding areas. Our expert team specializes in building regulation courts and facilities for residential properties, community centers, and commercial facilities throughout ${city}. Whether you need a new pickleball court installed or are looking to upgrade existing facilities, we provide end-to-end services including site preparation, concrete work, surfacing, line marking, net post installation, and perimeter fencing. As ${city}'s trusted tennis court installer, we create premium tennis facilities built to professional standards, featuring proper drainage systems, high-quality surfacing options, and premium court accessories.`,
+        "Residential Fencing": `For homeowners in ${city}, we offer premium residential fencing solutions that enhance property value and security. Our wood fences provide classic Texas charm and are built to stand up to ${city}'s weather patterns. We also specialize in decorative pool fences that meet all local safety codes while complementing your outdoor aesthetic. We focus on quality materials and expert craftsmanship.`,
+        "Commercial Fencing": `Business owners throughout ${city} trust our commercial fencing solutions for security, durability, and professional appearance. Our iron fences provide elegant security for office buildings, while our heavy-duty installations protect industrial properties and warehouses. As a commercial fence company serving ${city}, we understand local business needs and zoning requirements, delivering custom solutions with premium materials and professional installation.`,
+        "Athletic Courts and Sports Facilities": `Looking for professional athletic courts and sports facilities in ${city}? We build courts for ${city} and surrounding areas. Our expert team specializes in building regulation courts and facilities for residential properties, community centers, and commercial facilities throughout ${city}. Whether you need a new pickleball court installed or are looking to upgrade existing facilities, we provide end-to-end services including site preparation, concrete work, surfacing, line marking, net post installation, and perimeter fencing. We create tennis facilities built to professional standards, featuring proper drainage systems, high-quality surfacing options, and premium court accessories.`,
         "Access Control": `Upgrade your ${city} property with our custom gate installation services. From elegant entrance gates for residential estates to secure access points for commercial properties, our gate installation team in ${city} delivers outstanding craftsmanship. We specialize in custom gates near you, tailored to your property's specific style and security requirements, with options ranging from classic wood to contemporary metal designs.`,
-        "Automatic Gates": `Experience ultimate convenience with our automatic gates, perfectly designed for ${city} properties. Our automated gate systems combine security with ease of access, featuring remote controls, keypads, and smartphone integration options. As the preferred automated gate company in ${city}, we handle everything from design to installation, ensuring smooth operation and reliable performance.`
+        "Automatic Gates": `Experience ultimate convenience with our automatic gates, perfectly designed for ${city} properties. Our automated gate systems combine security with ease of access, featuring remote controls, keypads, and smartphone integration options. As an automated gate company serving ${city}, we handle everything from design to installation, ensuring smooth operation and reliable performance.`
       },
       benefits: [
         `Free, no-obligation quotes for all ${city} customers`,
         `Expert craftsmanship and attention to detail`,
         `Premium materials selected for ${city}'s specific climate conditions`,
-        `Fully licensed, insured, and experienced installation teams`,
-        `Comprehensive warranties on all fence installations`
+        `One contractor call within one business day to schedule your free measurement`,
+        `One-year workmanship warranty in writing on new installations`
       ],
       faq: `Quality fences in ${city} provide enhanced security, privacy, and significant property value increase. With our climate-specific materials and professional installation techniques, our fences deliver lasting performance while complementing ${city}'s architectural styles, making it an excellent investment for any property.`,
-      cta: `Ready for your new fence in ${city}? Complete our quick form for a free, no-obligation quote from the best fence company in ${city}. Our specialists will contact you within 24 hours to discuss your project needs and arrange a convenient consultation.`,
+      cta: `Ready for your new fence in ${city}? Run the calculator for a real range, then complete our quick form. One local contractor calls within one business day to schedule your free measurement and write the itemized quote.`,
       keywords: [
         `fence companies ${city}`,
         `fence installation ${city}`,
@@ -178,7 +178,7 @@ export const generateCityContent = async (city: string): Promise<CityContent> =>
     // Return basic content if generation fails
     return {
       metaTitle: `Fence Services in ${city}`,
-      metaDescription: `STOP wasting hours comparing fence contractors! Our Perfect Match system finds THE ONE perfect ${city} fence pro for YOUR project. Others waste time, you get precision-matched expertise. 100% FREE.`,
+      metaDescription: `Fence installation in ${city}. Run the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.`,
       h1: `Fence Services in ${city}`,
       intro: `Quality fence installation in ${city}.`,
       serviceSections: {

@@ -115,7 +115,7 @@ const DynamicContent: React.FC<DynamicContentProps> = ({
         // No cached content, generate new content
         console.log(`No cache found. Attempting to generate new content for ${cityName} and ${serviceName}`);
         
-        const promptTemplate = `You are an elite-level professional content writer specializing in fence installation and athletic court construction. Create rich, SEO-optimized content for ${cityName}, Texas focusing on ${String(serviceName)} that positions Fences Texas as the premier local connection to top fence contractors.
+        const promptTemplate = `You are an elite-level professional content writer specializing in fence installation and athletic court construction. Create rich, SEO-optimized content for ${cityName}, Texas focusing on ${String(serviceName)} that presents Fences Texas as the local estimate desk for fence work: a free estimate first, then one contractor call within one business day and a free measurement.
 
 CRITICAL REQUIREMENTS:
 1. ALWAYS use "Fences Texas" as the company name
@@ -129,7 +129,7 @@ FORMAT YOUR RESPONSE WITH THIS EXACT STRUCTURE AND MARKDOWN:
 
 # ${String(serviceName)} Services in ${cityName}, Texas
 
-When it comes to enhancing the beauty, security, and value of your property in **${cityName}, Texas**, Fences Texas stands out as your #1 connection to quality ${String(serviceName).toLowerCase()} contractors. With 15+ years of experience connecting homeowners with trusted professionals and a deep understanding of ${cityName}'s unique needs, we ensure you get the perfect fence that complements your home while addressing local conditions and regulations.
+For homeowners improving the beauty, security, and value of a property in **${cityName}, Texas**, Fences Texas connects you with one local ${String(serviceName).toLowerCase()} contractor. Send one form and that contractor calls within one business day to schedule your free measurement. With a deep understanding of ${cityName}'s unique needs, we help you get the right fence that complements your home while addressing local conditions and regulations.
 
 ## Why Choose Fences Texas for ${String(serviceName)}?
 
@@ -160,8 +160,8 @@ When it comes to enhancing the beauty, security, and value of your property in *
 ### 1. Initial Consultation
 [Describe the consultation process]
 
-### 2. Expert Contractor Matching
-[Explain how we match with the right contractor]
+### 2. One Contractor Call
+[Explain that one local contractor calls within one business day to schedule the free measurement]
 
 ### 3. Quality Installation
 [Describe the installation process]`;
@@ -265,7 +265,7 @@ When it comes to enhancing the beauty, security, and value of your property in *
                   className="w-full sm:w-[240px] h-[48px] text-base bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
                   onClick={handleContactClick}
                 >
-                  Get Your Perfect Fence Match™
+                  Get My Free Estimate
                 </Button>
                 <SocialProof />
               </div>

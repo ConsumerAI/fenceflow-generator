@@ -149,7 +149,7 @@ const CityPage = () => {
         <title>{`Fence Installation in ${formattedCity} | Fences Texas`}</title>
         <meta 
           name="description" 
-          content={`Expert fence installation in ${formattedCity}. Get matched with the perfect local fence contractor for your project. Free service, instant matches!`}
+          content={`Expert fence installation in ${formattedCity}. Run the calculator for a real range, send one form, and one local contractor calls within one business day to schedule your free measurement.`}
         />
         <link rel="canonical" href={`https://fencestexas.com/${city.toLowerCase()}`} />
       </Helmet>
@@ -164,21 +164,21 @@ const CityPage = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6 animate-page-transition">
                   <div className="inline-block px-4 py-1 bg-texas-terracotta/10 rounded-full text-texas-terracotta text-sm font-medium">
-                    {`${formattedCity}'s #1 Fence Contractor Network`}
+                    {`Fence Estimates in ${formattedCity}`}
                   </div>
                   <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground">
                     Expert Fence Installation in
                     <span className="text-texas-terracotta"> {formattedCity}</span>
                   </h1>
                   <p className="text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
-                    {`${formattedCity} homeowners trust us to match them with their perfect fence contractor. From residential privacy fences to commercial security installations, we connect you with one verified local expert who's precisely right for your project. No multiple calls or comparing quotes - just one perfect match.`}
+                    {`${formattedCity} homeowners start with a price, not a sales pitch. Run the calculator for a real range, send one form, and one local contractor calls within one business day to schedule your free measurement. From residential privacy fences to commercial security installations, there are no competing calls and no quote list to sort through, just one contractor and one itemized written quote.`}
                   </p>
                   <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Button 
                       className="w-full sm:w-[240px] h-[48px] text-base bg-texas-terracotta text-white hover:bg-texas-earth transition-colors"
                       onClick={scrollToQuote}
                     >
-                      Get Your Perfect Fence Match™
+                      Get My Free Estimate
                     </Button>
                     <SocialProof />
                   </div>
@@ -188,7 +188,7 @@ const CityPage = () => {
                       <svg className="w-5 h-5 text-texas-terracotta" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
-                      <span className="text-sm font-medium text-texas-terracotta whitespace-nowrap">Triple-Verified</span>
+                      <span className="text-sm font-medium text-texas-terracotta whitespace-nowrap">One-year workmanship warranty in writing</span>
                     </div>
                     <div className="flex items-center gap-2 px-4 py-2 bg-texas-terracotta/10 rounded-full">
                       <svg className="w-5 h-5 text-texas-terracotta" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -221,7 +221,7 @@ const CityPage = () => {
                 </div>
                 <h2 className="text-4xl font-bold mb-4">Our "Plan to Pickets" Process</h2>
                 <p className="text-muted-foreground max-w-2xl mx-auto">
-                  Our simple 4-step process takes less than 15 seconds and connects you with top fence pros in {formattedCity}
+                  Our simple 4-step process starts with a free estimate and ends with one contractor call in {formattedCity}
                 </p>
               </div>
 
@@ -229,37 +229,37 @@ const CityPage = () => {
                 <div className="text-center bg-white rounded-lg p-6 shadow-sm">
                   <div className="w-8 h-8 bg-texas-terracotta rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">1</div>
                   <h3 className="font-semibold mb-2">Tell Us About Your Project</h3>
-                  <p className="text-muted-foreground">Answer a few quick questions about your fence needs, property, and timeline. It only takes 15 seconds.</p>
+                  <p className="text-muted-foreground">Answer a few quick questions about your fence needs, property, and timeline. It takes about a minute.</p>
                 </div>
 
                 <div className="text-center bg-white rounded-lg p-6 shadow-sm">
                   <div className="w-8 h-8 bg-texas-terracotta rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">2</div>
-                  <h3 className="font-semibold mb-2">Perfect Match™ System</h3>
-                  <p className="text-muted-foreground">Our Perfect Match™ System identifies the ONE contractor who's ideal for your specific needs.</p>
+                  <h3 className="font-semibold mb-2">One Contractor Call</h3>
+                  <p className="text-muted-foreground">One local contractor calls within one business day to schedule your free measurement.</p>
                 </div>
 
                 <div className="text-center bg-white rounded-lg p-6 shadow-sm">
                   <div className="w-8 h-8 bg-texas-terracotta rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">3</div>
                   <h3 className="font-semibold mb-2">Direct Connection</h3>
-                  <p className="text-muted-foreground">You'll be connected directly to your Perfect Match™ contractor.</p>
+                  <p className="text-muted-foreground">You'll be connected directly to your contractor.</p>
                 </div>
 
                 <div className="text-center bg-white rounded-lg p-6 shadow-sm">
                   <div className="w-8 h-8 bg-texas-terracotta rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">4</div>
                   <h3 className="font-semibold mb-2">Expert Installation</h3>
-                  <p className="text-muted-foreground">Get your fence installed by a local verified expert who specializes in your project type.</p>
+                  <p className="text-muted-foreground">Get your fence installed by a local contractor who specializes in your project type.</p>
                 </div>
               </div>
 
               <div className="mt-8 text-center max-w-3xl mx-auto">
                 <p className="text-muted-foreground mb-8">
-                  Our matching service is 100% free, with no obligation. We never share your information with multiple contractors, only your Perfect Match™, saving you countless hours and eliminating the hassle of fielding dozens of phone calls, setting up multiple site inspections, and trying to figure who is the best quality and the best price. We've done it for you.
+                  Our estimate service is 100% free, with no obligation. We never share your information with multiple contractors. One contractor calls within one business day to schedule your free measurement, so there are no dozens of phone calls to field and no string of site inspections to juggle.
                 </p>
               </div>
 
               <div className="mt-12 text-center">
                 <Button onClick={scrollToQuote} className="bg-texas-terracotta text-white hover:bg-texas-earth transition-colors text-lg px-8 py-6 h-auto">
-                  Get Your Perfect Fence Match™
+                  Get My Free Estimate
                 </Button>
               </div>
 
@@ -286,7 +286,7 @@ const CityPage = () => {
               
               <div className="mt-10 flex justify-center">
                 <Button onClick={scrollToQuote} className="bg-texas-terracotta text-white hover:bg-texas-earth transition-colors text-lg px-8 py-6 h-auto">
-                  Get Your Perfect Fence Match™
+                  Get My Free Estimate
                 </Button>
               </div>
             </div>
@@ -312,20 +312,16 @@ const CityPage = () => {
                 <div className="prose prose-lg mx-auto">
                   <p className="text-center mb-6">
                     FencesTexas takes the guesswork out of finding the right fence contractor in {formattedCity}. 
-                    Unlike other services that sell your information to multiple companies, we use our proprietary 
-                    Perfect Match™ system to connect you with just ONE contractor - the ideal professional for your 
-                    specific project.
+                    Unlike other services that sell your information to multiple companies, you send one form and one local contractor calls within one business day to schedule your free measurement and write the itemized quote.
                   </p>
                   <p className="text-center mb-6">
-                    Our rigorous 27-point verification process eliminates 81% of local fence companies in {formattedCity}, ensuring 
-                    you're only matched with contractors who deliver exceptional quality, reliability, and value. 
+                    Every installation is backed by a one-year workmanship warranty in writing. 
                     We understand the unique challenges of Texas fence installation - from soil conditions to HOA 
                     requirements to withstanding extreme weather.
                   </p>
                   <p className="text-center mb-6">
                     When you use FencesTexas in {formattedCity}, you'll never be bombarded with calls from competing contractors. 
-                    Your information is treated with respect, and you're matched with a single pre-screened expert 
-                    who specializes in exactly what you need.
+                    Your information is treated with respect, and one contractor calls to schedule your free measurement. He specializes in exactly what you need.
                   </p>
                 </div>
               </div>
@@ -347,7 +343,7 @@ const CityPage = () => {
               
               <div className="mt-16 text-center flex justify-center">
                 <Button onClick={scrollToQuote} className="bg-texas-terracotta text-white hover:bg-texas-earth transition-colors text-lg px-8 py-6 h-auto">
-                  Get Your Perfect Fence Match™
+                  Get My Free Estimate
                 </Button>
               </div>
             </div>
@@ -376,7 +372,7 @@ const CityPage = () => {
               
               <div className="mt-10 flex justify-center">
                 <Button onClick={scrollToQuote} className="bg-texas-terracotta text-white hover:bg-texas-earth transition-colors text-lg px-8 py-6 h-auto">
-                  Get Your Perfect Fence Match™
+                  Get My Free Estimate
                 </Button>
               </div>
             </div>
