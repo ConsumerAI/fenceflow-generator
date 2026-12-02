@@ -67,6 +67,10 @@ import EmbedPermitCheckerPage from './pages/embed-permit-checker';
 import EmbedRepairReplacePage from './pages/embed-repair-or-replace';
 import ToolsPermitCheckerPage from './pages/tools-permit-checker';
 import ToolsRepairReplacePage from './pages/tools-repair-or-replace';
+import EmbedPoolCompliancePage from './pages/embed-pool-compliance';
+import EmbedStainSchedulePage from './pages/embed-stain-schedule';
+import ToolsPoolCompliancePage from './pages/tools-pool-compliance';
+import ToolsStainSchedulePage from './pages/tools-stain-schedule';
 import EmbedsDirectoryPage from './pages/embeds';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
@@ -140,6 +144,13 @@ function AppRoutes() {
         <Route path={logRoute("/embed/repair-or-replace", "EmbedRepairReplacePage")} element={<EmbedRepairReplacePage />} />
         <Route path={logRoute("/tools/permit-checker", "ToolsPermitCheckerPage")} element={<ToolsPermitCheckerPage />} />
         <Route path={logRoute("/tools/repair-or-replace", "ToolsRepairReplacePage")} element={<ToolsRepairReplacePage />} />
+        {/* Embeddable tools wave 2 (Dec 1, 2026): the Texas pool fence
+            compliance checker and the fence stain schedule calculator,
+            same architecture as wave 1. */}
+        <Route path={logRoute("/embed/pool-compliance", "EmbedPoolCompliancePage")} element={<EmbedPoolCompliancePage />} />
+        <Route path={logRoute("/embed/stain-schedule", "EmbedStainSchedulePage")} element={<EmbedStainSchedulePage />} />
+        <Route path={logRoute("/tools/pool-compliance", "ToolsPoolCompliancePage")} element={<ToolsPoolCompliancePage />} />
+        <Route path={logRoute("/tools/stain-schedule", "ToolsStainSchedulePage")} element={<ToolsStainSchedulePage />} />
         <Route path={logRoute("/embeds", "EmbedsDirectoryPage")} element={<EmbedsDirectoryPage />} />
 
         {/* City-specific Pages */}

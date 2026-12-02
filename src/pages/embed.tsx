@@ -233,15 +233,23 @@ const EmbedPage = () => {
             <div className="max-w-3xl mx-auto text-center">
               <h2 className="text-3xl font-bold mb-4">More free tools for your readers</h2>
               <p className="text-muted-foreground leading-relaxed">
-                The calculator is one of three free embeds. The{' '}
+                The calculator is one of five free embeds. The{' '}
                 <a href="/tools/permit-checker" className="text-texas-terracotta underline underline-offset-2">
                   DFW fence permit checker
                 </a>{' '}
-                answers the permit question city by city from the cities&apos; own published rules, and the{' '}
+                answers the permit question city by city from the cities&apos; own published rules, the{' '}
                 <a href="/tools/repair-or-replace" className="text-texas-terracotta underline underline-offset-2">
                   repair or replace checker
                 </a>{' '}
-                walks a homeowner through the repair versus replacement decision. All three, with live previews and copy paste code for each, are on the{' '}
+                walks a homeowner through the repair versus replacement decision, the{' '}
+                <a href="/tools/pool-compliance" className="text-texas-terracotta underline underline-offset-2">
+                  Texas pool fence compliance checker
+                </a>{' '}
+                reads a pool barrier against the Chapter 757 numbers, and the{' '}
+                <a href="/tools/stain-schedule" className="text-texas-terracotta underline underline-offset-2">
+                  stain schedule calculator
+                </a>{' '}
+                builds a restain window from the wood, the finish, and the sun. All five, with live previews and copy paste code for each, are on the{' '}
                 <a href="/embeds" className="text-texas-terracotta underline underline-offset-2">
                   free fence tools page
                 </a>

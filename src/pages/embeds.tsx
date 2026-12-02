@@ -68,6 +68,34 @@ const TOOLS: ToolEmbed[] = [
     landingHref: '/tools/repair-or-replace',
     landingLabel: 'The repair or replace checker page on our site',
   },
+  {
+    id: 'pool-compliance',
+    name: 'Texas pool fence compliance checker',
+    blurb:
+      'A reader answers questions about their pool barrier and gets a plain language readout against Texas Health and Safety Code Chapter 757: height, openings, gates, latch placement, and the 31 day inspection duty for community pools. The checker is honest about the chapter\u2019s limit: Section 757.002 covers apartment, condo, and HOA pools, and for a backyard pool it reports the same answers as a benchmark and names the city ordinance as the governing rule. It is labeled general information, not legal advice, on the tool itself.',
+    audience:
+      'HOA and property management sites, pool builders and pool service sites, apartment and condo community sites, and real estate sites with pool owning readers anywhere in Texas.',
+    previewSrc: '/embed/pool-compliance',
+    previewHeight: 1900,
+    code: `<iframe src="https://fencestexas.com/embed/pool-compliance" width="100%" height="1900" style="border:1px solid #e3ddd2;border-radius:8px;max-width:560px;background:#ffffff;" title="Texas pool fence compliance checker" loading="lazy"></iframe>
+<p style="font-size:13px;">Texas pool fence compliance checker by <a href="https://fencestexas.com/guides/texas-pool-fence-code" target="_blank" rel="noopener">Fences Texas</a></p>`,
+    landingHref: '/tools/pool-compliance',
+    landingLabel: 'The pool compliance checker page on our site',
+  },
+  {
+    id: 'stain-schedule',
+    name: 'Fence stain schedule calculator',
+    blurb:
+      'Wood, finish type, sun exposure, and the last stain date in; a restain window and the reasons behind it out. The model is the one in our stain guide: the finish sets the clock, Texas sun moves the fence within it, and the water test overrules every date. No single year count is handed out as a rule, because there is not one.',
+    audience:
+      'Home improvement and DIY sites, real estate blogs with homeowner readers, HOA and neighborhood sites, and fence and deck care coverage anywhere in Texas.',
+    previewSrc: '/embed/stain-schedule',
+    previewHeight: 1120,
+    code: `<iframe src="https://fencestexas.com/embed/stain-schedule" width="100%" height="1120" style="border:1px solid #e3ddd2;border-radius:8px;max-width:560px;background:#ffffff;" title="Fence stain schedule calculator" loading="lazy"></iframe>
+<p style="font-size:13px;">Fence stain schedule calculator by <a href="https://fencestexas.com/guides/how-often-stain-cedar-fence-texas" target="_blank" rel="noopener">Fences Texas</a></p>`,
+    landingHref: '/tools/stain-schedule',
+    landingLabel: 'The stain schedule calculator page on our site',
+  },
 ];
 
 function ToolSection({ tool }: { tool: ToolEmbed }) {
@@ -147,7 +175,7 @@ const EmbedsDirectoryPage = () => {
         <title>Free Fence Tools for Your Website | Fences Texas</title>
         <meta
           name="description"
-          content="Free embeddable fence tools for Dallas Fort Worth websites: an estimate calculator, a city by city permit checker, and a repair or replace checker. One copy paste snippet each."
+          content="Free embeddable fence tools for Dallas Fort Worth websites: an estimate calculator, a city by city permit checker, a repair or replace checker, a Texas pool fence compliance checker, and a stain schedule calculator. One copy paste snippet each."
         />
         <link rel="canonical" href="https://fencestexas.com/embeds" />
       </Helmet>
