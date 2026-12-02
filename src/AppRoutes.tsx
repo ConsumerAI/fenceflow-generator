@@ -72,6 +72,7 @@ import EmbedStainSchedulePage from './pages/embed-stain-schedule';
 import ToolsPoolCompliancePage from './pages/tools-pool-compliance';
 import ToolsStainSchedulePage from './pages/tools-stain-schedule';
 import EmbedsDirectoryPage from './pages/embeds';
+import LpEstimatePage from './pages/lp-estimate';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -152,6 +153,12 @@ function AppRoutes() {
         <Route path={logRoute("/tools/pool-compliance", "ToolsPoolCompliancePage")} element={<ToolsPoolCompliancePage />} />
         <Route path={logRoute("/tools/stain-schedule", "ToolsStainSchedulePage")} element={<ToolsStainSchedulePage />} />
         <Route path={logRoute("/embeds", "EmbedsDirectoryPage")} element={<EmbedsDirectoryPage />} />
+
+        {/* Dedicated cold traffic landing page for the Facebook funnel
+            test (Dec 1, 2026). Static route, registered ahead of the
+            dynamic routes. noindex and prerender-only: it never enters
+            the sitemap (see scripts/routes.mjs). */}
+        <Route path={logRoute("/lp/estimate", "LpEstimatePage")} element={<LpEstimatePage />} />
 
         {/* City-specific Pages */}
         <Route path={logRoute("/:city", "CityPage")} element={<CityPage />} />

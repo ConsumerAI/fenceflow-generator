@@ -124,6 +124,11 @@ interface LeadFormProps {
   // The bar's label: the page's own hero CTA text, passed from the wave
   // data so the bar speaks in the page's locked copy.
   stickyLabel?: string;
+  // Full source URL override for lead attribution. The main site forms
+  // record window.location.pathname; a page that needs its leads
+  // unmistakable in the table (the cold traffic landing page) passes
+  // its full URL instead. UTM capture is unchanged either way.
+  sourcePage?: string;
 }
 
 const LeadForm = ({
@@ -134,7 +139,8 @@ const LeadForm = ({
   pageKind,
   screenParas,
   stickyBar,
-  stickyLabel
+  stickyLabel,
+  sourcePage
 }: LeadFormProps) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -415,7 +421,7 @@ const LeadForm = ({
       // can be tracked per page and per campaign.
       try {
         const params = new URLSearchParams(window.location.search);
-        leadData.source_page = window.location.pathname;
+        leadData.source_page = sourcePage ?? window.location.pathname;
         leadData.utm_source = params.get('utm_source') || undefined;
         leadData.utm_medium = params.get('utm_medium') || undefined;
         leadData.utm_campaign = params.get('utm_campaign') || undefined;
