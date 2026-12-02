@@ -49,6 +49,9 @@ import SouthlakeFenceRepairPage from './pages/southlake-fence-repair';
 import AledoAutomaticGatesPage from './pages/aledo-automatic-gates';
 import NorthRichlandHillsAutomaticGatesPage from './pages/north-richland-hills-automatic-gates';
 import TheColonyCommercialFencingPage from './pages/the-colony-commercial-fencing';
+import SouthlakeCommercialFencingPage from './pages/southlake-commercial-fencing';
+import RoanokeFenceRepairPage from './pages/roanoke-fence-repair';
+import MesquiteFenceRepairPage from './pages/mesquite-fence-repair';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
 import HowOftenStainCedarFenceGuidePage from './pages/how-often-stain-cedar-fence-guide';
 import CedarVsPineFenceGuidePage from './pages/cedar-vs-pine-fence-guide';
@@ -209,6 +212,9 @@ function AppRoutes() {
         <Route path={logRoute("/aledo/automatic-gates", "AledoAutomaticGatesPage")} element={<AledoAutomaticGatesPage />} />
         <Route path={logRoute("/north-richland-hills/automatic-gates", "NorthRichlandHillsAutomaticGatesPage")} element={<NorthRichlandHillsAutomaticGatesPage />} />
         <Route path={logRoute("/the-colony/commercial-fencing", "TheColonyCommercialFencingPage")} element={<TheColonyCommercialFencingPage />} />
+        <Route path={logRoute("/southlake/commercial-fencing", "SouthlakeCommercialFencingPage")} element={<SouthlakeCommercialFencingPage />} />
+        <Route path={logRoute("/roanoke/fence-repair", "RoanokeFenceRepairPage")} element={<RoanokeFenceRepairPage />} />
+        <Route path={logRoute("/mesquite/fence-repair", "MesquiteFenceRepairPage")} element={<MesquiteFenceRepairPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
         <Route path={logRoute("/guides/how-often-stain-cedar-fence-texas", "HowOftenStainCedarFenceGuidePage")} element={<HowOftenStainCedarFenceGuidePage />} />
         <Route path={logRoute("/guides/cedar-vs-pine-fence", "CedarVsPineFenceGuidePage")} element={<CedarVsPineFenceGuidePage />} />
