@@ -52,6 +52,9 @@ import TheColonyCommercialFencingPage from './pages/the-colony-commercial-fencin
 import SouthlakeCommercialFencingPage from './pages/southlake-commercial-fencing';
 import RoanokeFenceRepairPage from './pages/roanoke-fence-repair';
 import MesquiteFenceRepairPage from './pages/mesquite-fence-repair';
+import ArgyleCommercialFencingPage from './pages/argyle-commercial-fencing';
+import RoyseCityFenceRepairPage from './pages/royse-city-fence-repair';
+import ShermanFenceRepairPage from './pages/sherman-fence-repair';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
 import HowOftenStainCedarFenceGuidePage from './pages/how-often-stain-cedar-fence-guide';
 import CedarVsPineFenceGuidePage from './pages/cedar-vs-pine-fence-guide';
@@ -223,6 +226,9 @@ function AppRoutes() {
         <Route path={logRoute("/southlake/commercial-fencing", "SouthlakeCommercialFencingPage")} element={<SouthlakeCommercialFencingPage />} />
         <Route path={logRoute("/roanoke/fence-repair", "RoanokeFenceRepairPage")} element={<RoanokeFenceRepairPage />} />
         <Route path={logRoute("/mesquite/fence-repair", "MesquiteFenceRepairPage")} element={<MesquiteFenceRepairPage />} />
+        <Route path={logRoute("/argyle/commercial-fencing", "ArgyleCommercialFencingPage")} element={<ArgyleCommercialFencingPage />} />
+        <Route path={logRoute("/royse-city/fence-repair", "RoyseCityFenceRepairPage")} element={<RoyseCityFenceRepairPage />} />
+        <Route path={logRoute("/sherman/fence-repair", "ShermanFenceRepairPage")} element={<ShermanFenceRepairPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
         <Route path={logRoute("/guides/how-often-stain-cedar-fence-texas", "HowOftenStainCedarFenceGuidePage")} element={<HowOftenStainCedarFenceGuidePage />} />
         <Route path={logRoute("/guides/cedar-vs-pine-fence", "CedarVsPineFenceGuidePage")} element={<CedarVsPineFenceGuidePage />} />
