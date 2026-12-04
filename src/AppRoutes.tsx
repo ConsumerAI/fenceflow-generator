@@ -83,6 +83,7 @@ import ToolsStainSchedulePage from './pages/tools-stain-schedule';
 import EmbedsDirectoryPage from './pages/embeds';
 import LpEstimatePage from './pages/lp-estimate';
 import LpEstimateBPage from './pages/lp-estimate-b';
+import FenceCalculatorPage from './pages/fence-calculator';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -176,6 +177,13 @@ function AppRoutes() {
             of the dynamic routes, noindex, prerender-only, never in
             the sitemap. */}
         <Route path={logRoute("/lp/estimate-b", "LpEstimateBPage")} element={<LpEstimateBPage />} />
+
+        {/* Fence Calculator lead magnet (Dec 4, 2026): the draw your
+            fence tool as a public, indexable landing page. Static
+            route, registered ahead of the dynamic city route. Unlike
+            the /lp pages it is meant to be found: it is in the sitemap
+            (see scripts/routes.mjs) with normal indexable meta. */}
+        <Route path={logRoute("/fence-calculator", "FenceCalculatorPage")} element={<FenceCalculatorPage />} />
 
         {/* City-specific Pages */}
         <Route path={logRoute("/:city", "CityPage")} element={<CityPage />} />
