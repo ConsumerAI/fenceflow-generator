@@ -484,20 +484,24 @@ function segFeet(i){
  return g.surfaceDistance*3.28084;
 }
 function computeBOM(){
- var bom={posts:0,rails:0,pickets:0,boards:0,panels:0,concrete:0,gates:gates.length,sections:0,courses:0,runs:[]};
+ var bom={posts:0,rails:0,pickets:0,boards:0,panels:0,concrete:0,gates:gates.length,sections:0,courses:0,runs:[],
+   postKinds:{line:0,corner:0,end:0,gate:0},screws:0,brackets:0,caps:0,gateKits:0,
+   picketsTotal:0,boardsTotal:0,crewHours:0,totalFt:0};
  if(points.length<2){return bom;}
  var style=window.DESIGN.style, H=window.DESIGN.height;
  var totSections=0, totPanels=0;
+ var runUnits=[];
  for(var i=1;i<points.length;i++){
    var ft=segFeet(i); var run={ft:ft};
+   bom.totalFt+=ft;
    if(fenceMat==="iron"){
-     run.panels=Math.ceil(ft/8); totPanels+=run.panels;
+     run.panels=Math.ceil(ft/8); runUnits.push(run.panels); totPanels+=run.panels;
    } else if(style==="horizontal"){
-     run.sections=Math.ceil(ft/6); totSections+=run.sections;
+     run.sections=Math.ceil(ft/6); runUnits.push(run.sections); totSections+=run.sections;
      bom.courses=Math.ceil((H*12)/5.5);
      run.boards=bom.courses*Math.ceil(ft/16); bom.boards+=run.boards;
    } else {
-     run.sections=Math.ceil(ft/8); totSections+=run.sections;
+     run.sections=Math.ceil(ft/8); runUnits.push(run.sections); totSections+=run.sections;
      var cov= style==="board"?4.0 : style==="shadow"?3.0 : 5.5;
      run.pickets=Math.ceil((ft*12)/cov); bom.pickets+=run.pickets;
    }
@@ -510,7 +514,97 @@ function computeBOM(){
    if(style!=="horizontal"){ bom.rails=totSections*(H===8?3:2); }
  }
  bom.concrete=bom.posts*2;
+ // Waste allowance: the order counts for pickets and boards carry +5%, rounded up.
+ // bom.pickets and bom.boards stay the installed counts; the totals are what you order.
+ bom.picketsTotal=Math.ceil(bom.pickets*1.05);
+ bom.boardsTotal=Math.ceil(bom.boards*1.05);
+ // Fasteners, from the installed counts.
+ if(fenceMat==="iron"){ bom.brackets=bom.panels*2; }
+ else if(style==="horizontal"){ bom.screws=Math.ceil((bom.boards*3*2)/50)*50; }
+ else { bom.screws=Math.ceil((bom.pickets*(H===8?3:2)*2)/50)*50; }
+ bom.caps=bom.posts;
+ bom.gateKits=bom.gates;
+ bom.crewHours=Math.round((bom.totalFt*0.3+bom.gates*2)*10)/10;
+ bom.postKinds=classifyPosts(runUnits);
  return bom;
+}
+// Post classification. Every post position in the existing count gets exactly one
+// kind, so the kinds always sum to bom.posts. Wood runs share the post at a shared
+// vertex (the existing +1 total), so a corner vertex is one post. Iron runs count
+// panels + 1 posts per run with no sharing, so a corner vertex carries two posts,
+// one ending each run. Precedence: gate posts override corner and end posts.
+function classifyPosts(runUnits){
+ var kinds={line:0,corner:0,end:0,gate:0};
+ var nRuns=runUnits.length;
+ if(!nRuns||points.length<2){return kinds;}
+ var iron=(fenceMat==="iron");
+ var starts=[], acc=0;
+ for(var r=0;r<nRuns;r++){ starts.push(acc); acc+= iron? runUnits[r]+1 : runUnits[r]; }
+ var total= iron? acc : acc+1;
+ var kindArr=[]; for(var q=0;q<total;q++){ kindArr.push("line"); }
+ kindArr[0]="end"; if(total>1){ kindArr[total-1]="end"; }
+ for(var v=1;v<points.length-1;v++){
+   if(!isCornerVertex(v)){continue;}
+   if(iron){ kindArr[starts[v-1]+runUnits[v-1]]="corner"; kindArr[starts[v]]="corner"; }
+   else { kindArr[starts[v]]="corner"; }
+ }
+ gates.forEach(function(g){
+   var loc=locateOnRuns(g); if(!loc){return;}
+   var s=runUnits[loc.run]; var x=loc.t*s;
+   var k1=Math.floor(x); if(k1<0){k1=0;} if(k1>s){k1=s;}
+   var k2=Math.min(s,k1+1);
+   kindArr[starts[loc.run]+k1]="gate"; kindArr[starts[loc.run]+k2]="gate";
+ });
+ kindArr.forEach(function(k){ kinds[k]++; });
+ return kinds;
+}
+function isCornerVertex(v){
+ var a=Cesium.Cartographic.fromCartesian(points[v-1]);
+ var b=Cesium.Cartographic.fromCartesian(points[v]);
+ var c=Cesium.Cartographic.fromCartesian(points[v+1]);
+ var cosLat=Math.cos(b.latitude);
+ var v1x=(b.longitude-a.longitude)*cosLat, v1y=b.latitude-a.latitude;
+ var v2x=(c.longitude-b.longitude)*cosLat, v2y=c.latitude-b.latitude;
+ var m1=Math.sqrt(v1x*v1x+v1y*v1y), m2=Math.sqrt(v2x*v2x+v2y*v2y);
+ if(!m1||!m2){return false;}
+ var dot=(v1x*v2x+v1y*v2y)/(m1*m2); dot=Math.max(-1,Math.min(1,dot));
+ return Cesium.Math.toDegrees(Math.acos(dot))>5;
+}
+function locateOnRuns(cart){
+ var best=null,bestD=1e12;
+ for(var i=1;i<points.length;i++){
+   var a=points[i-1],bb=points[i];
+   var ab=Cesium.Cartesian3.subtract(bb,a,new Cesium.Cartesian3());
+   var denom=Cesium.Cartesian3.dot(ab,ab); if(!denom){continue;}
+   var t=Cesium.Cartesian3.dot(Cesium.Cartesian3.subtract(cart,a,new Cesium.Cartesian3()),ab)/denom;
+   var tc=Math.max(0,Math.min(1,t));
+   var proj=Cesium.Cartesian3.add(a,Cesium.Cartesian3.multiplyByScalar(ab,tc,new Cesium.Cartesian3()),new Cesium.Cartesian3());
+   var d=Cesium.Cartesian3.distance(cart,proj);
+   if(d<bestD){bestD=d;best={run:i-1,t:tc};}
+ }
+ return best;
+}
+function takeoffGroups(bom){
+ var structure=[], hardware=[];
+ var kinds=bom.postKinds;
+ if(fenceMat==="iron"){ structure.push(["Iron panels, 8 ft",bom.panels]); }
+ structure.push(["Line posts",kinds.line]);
+ structure.push(["Corner posts",kinds.corner]);
+ structure.push(["End posts",kinds.end]);
+ if(bom.gates){ structure.push(["Gate posts",kinds.gate]); }
+ if(fenceMat!=="iron"){
+   if(window.DESIGN.style==="horizontal"){ structure.push(["Boards, 16 ft",bom.boardsTotal]); }
+   else { structure.push(["Rails",bom.rails]); structure.push(["Pickets",bom.picketsTotal]); }
+ }
+ if(fenceMat==="iron"){ hardware.push(["Panel mounting bracket sets",bom.brackets]); }
+ else { hardware.push(["Screws (est.)",bom.screws]); }
+ hardware.push(["Post caps",bom.caps]);
+ if(bom.gates){ hardware.push(["Gate hardware kits, hinges and latch",bom.gateKits]); }
+ return [
+   {title:"Structure",rows:structure},
+   {title:"Hardware",rows:hardware},
+   {title:"Concrete",rows:[["Concrete, 50 lb bags",bom.concrete]]}
+ ];
 }
 function bomRows(bom){
  var rows=[];
@@ -688,8 +782,12 @@ function buildSummary(){
  rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Measured from your drawing on aerial imagery. Your contractor verifies exact measurements on site before any work is scheduled.</div>";
  if(points.length>1){
    var bom=computeBOM(); var mrows="";
-   bomRows(bom).forEach(function(r){ mrows+="<div style='display:flex;justify-content:space-between'><span>"+r[0]+"</span><span>"+r[2]+"</span></div>"; });
-   rows+="<div style='margin-top:12px;border-top:1px solid #e3e9ee;padding-top:10px'><div style='font-weight:700;margin-bottom:4px'>Materials estimate</div>"+mrows+"<div style='font-size:12px;color:#7c8b98;margin-top:6px'>Counts are planning estimates from your drawing. Final quantities are confirmed on site before work starts.</div></div>";
+   takeoffGroups(bom).forEach(function(g){
+     mrows+="<div style='font-weight:700;margin-top:8px'>"+g.title+"</div>";
+     g.rows.forEach(function(r){ mrows+="<div style='display:flex;justify-content:space-between'><span>"+r[0]+"</span><span>"+r[1]+"</span></div>"; });
+   });
+   mrows+="<div style='display:flex;justify-content:space-between;margin-top:8px'><span>Estimated crew time</span><span>"+bom.crewHours.toFixed(1)+" hrs</span></div>";
+   rows+="<div style='margin-top:12px;border-top:1px solid #e3e9ee;padding-top:10px'><div style='font-weight:700;margin-bottom:4px'>Materials takeoff</div>"+mrows+"<div style='font-size:12px;color:#7c8b98;margin-top:6px'>Counts include a waste allowance and are planning estimates from your drawing. Final quantities are confirmed on site before work starts.</div></div>";
  }
  document.getElementById("smBody").innerHTML=rows;
  document.getElementById("smAddr").textContent=document.getElementById("addrTitle").textContent;
