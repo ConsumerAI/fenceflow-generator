@@ -56,6 +56,9 @@ import ArgyleCommercialFencingPage from './pages/argyle-commercial-fencing';
 import RoyseCityFenceRepairPage from './pages/royse-city-fence-repair';
 import ShermanFenceRepairPage from './pages/sherman-fence-repair';
 import GrapevineAutomaticGatesPage from './pages/grapevine-automatic-gates';
+import BridgeportFenceRepairPage from './pages/bridgeport-fence-repair';
+import GainesvilleCommercialFencingPage from './pages/gainesville-commercial-fencing';
+import GrandPrairieAutomaticGatesPage from './pages/grand-prairie-automatic-gates';
 import LakeWorthAutomaticGatesPage from './pages/lake-worth-automatic-gates';
 import FarmersBranchCommercialFencingPage from './pages/farmers-branch-commercial-fencing';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
@@ -233,6 +236,9 @@ function AppRoutes() {
         <Route path={logRoute("/royse-city/fence-repair", "RoyseCityFenceRepairPage")} element={<RoyseCityFenceRepairPage />} />
         <Route path={logRoute("/sherman/fence-repair", "ShermanFenceRepairPage")} element={<ShermanFenceRepairPage />} />
         <Route path={logRoute("/grapevine/automatic-gates", "GrapevineAutomaticGatesPage")} element={<GrapevineAutomaticGatesPage />} />
+        <Route path={logRoute("/bridgeport/fence-repair", "BridgeportFenceRepairPage")} element={<BridgeportFenceRepairPage />} />
+        <Route path={logRoute("/gainesville/commercial-fencing", "GainesvilleCommercialFencingPage")} element={<GainesvilleCommercialFencingPage />} />
+        <Route path={logRoute("/grand-prairie/automatic-gates", "GrandPrairieAutomaticGatesPage")} element={<GrandPrairieAutomaticGatesPage />} />
         <Route path={logRoute("/lake-worth/automatic-gates", "LakeWorthAutomaticGatesPage")} element={<LakeWorthAutomaticGatesPage />} />
         <Route path={logRoute("/farmers-branch/commercial-fencing", "FarmersBranchCommercialFencingPage")} element={<FarmersBranchCommercialFencingPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
