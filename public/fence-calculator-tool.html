@@ -673,6 +673,188 @@ function bomRows(bom){
 function bomLine(bom){
  return bomRows(bom).map(function(r){ var lbl=r[1]; if(r[2]===1){ lbl=lbl.replace(/s\b/,""); } return r[2]+" "+lbl; }).join(" \u00B7 ");
 }
+// ---- Terrain and slope, measured from USGS elevation data (Dec 5, 2026).
+// Ground elevation comes from the USGS Elevation Point Query Service
+// (EPQS), a free public service, no key. It answers with
+// Access-Control-Allow-Origin: *, so the browser can call it directly.
+// Sampling is lazy: it starts when the estimate summary is built, never
+// per click, and it never blocks the estimate. If EPQS is unreachable or
+// too many samples come back empty, the terrain section silently omits
+// itself, the same graceful pattern as the Places autocomplete.
+// Slope is REPORTED, never priced: slope adders wait on the contractor's
+// real price book, which has not arrived yet.
+// Classification thresholds, grade percent (feet of rise per 100 ft run):
+//   flat    under 3%   under about 3 in of drop across an 8 ft section.
+//                      Standard build, no slope handling needed.
+//   sloped  3 to 10%   about 3 to 10 in per 8 ft section. Wood panels
+//                      rack (follow the ground) with modest gaps; rackable
+//                      iron panels follow grades in this band too.
+//   steep   over 10%   over about 10 in per 8 ft section. A racked panel
+//                      leaves a large triangular gap at its low corner,
+//                      so sections step down level instead.
+// Horizontal board fences are the exception to racking: the boards must
+// stay level for the fence to read as horizontal, so any real slope on a
+// horizontal fence steps, even in the sloped band.
+var EPQS_BASE="https://epqs.nationalmap.gov/v1/json";
+var TERRAIN_STEP_FT=9;
+var TERRAIN_MAX_REQUESTS=240;
+var TERRAIN_CONCURRENCY=4;
+var terrainState={sig:null,data:null,promise:null};
+window.__terrain=null;
+function terrainSignature(){
+ var parts=[];
+ for(var i=0;i<points.length;i++){
+   var c=Cesium.Cartographic.fromCartesian(points[i]);
+   parts.push(c.longitude.toFixed(7)+","+c.latitude.toFixed(7));
+ }
+ return parts.join("|");
+}
+function gradeClassFor(gradePct){
+ if(gradePct<3){ return "flat"; }
+ if(gradePct<=10){ return "sloped"; }
+ return "steep";
+}
+function buildMethodFor(cls){
+ if(cls==="flat"){ return "level"; }
+ if(cls==="steep"){ return "stepped"; }
+ if(fenceMat!=="iron" && window.DESIGN.style==="horizontal"){ return "stepped"; }
+ return "racked";
+}
+function terrainSamplePoints(){
+ var totalFt=0,i;
+ for(i=1;i<points.length;i++){ totalFt+=segFeet(i); }
+ var step=TERRAIN_STEP_FT;
+ var est=Math.floor(totalFt/step)+points.length;
+ if(est>TERRAIN_MAX_REQUESTS){ step=totalFt/Math.max(1,(TERRAIN_MAX_REQUESTS-points.length)); }
+ var out=[];
+ for(i=1;i<points.length;i++){
+   var a=Cesium.Cartographic.fromCartesian(points[i-1]);
+   var b=Cesium.Cartographic.fromCartesian(points[i]);
+   var ft=segFeet(i);
+   var n=Math.max(1,Math.ceil(ft/step));
+   for(var k=0;k<=n;k++){
+     if(i>1 && k===0){ continue; }
+     var f=k/n;
+     out.push({seg:i,lat:(a.latitude+(b.latitude-a.latitude)*f)*180/Math.PI,
+       lng:(a.longitude+(b.longitude-a.longitude)*f)*180/Math.PI,distFt:ft*f});
+   }
+ }
+ return out;
+}
+function epqsFetch(lat,lng){
+ var url=EPQS_BASE+"?x="+lng.toFixed(7)+"&y="+lat.toFixed(7)+"&units=Feet&wkid=4326&includeDate=False";
+ return fetch(url).then(function(r){ if(!r.ok){ throw new Error("epqs "+r.status); } return r.json(); })
+  .then(function(j){
+    var v=(j && typeof j.value==="number") ? j.value : parseFloat(j && j.value);
+    if(!isFinite(v) || v<=-9999){ return null; }
+    return v;
+  }).catch(function(){ return null; });
+}
+function summarizeTerrain(samples,results){
+ var segs=[],allMin=Infinity,allMax=-Infinity,steepest=null;
+ for(var i=1;i<points.length;i++){
+   var idxs=[],j;
+   for(j=0;j<samples.length;j++){ if(samples[j].seg===i){ idxs.push(j); } }
+   if(i<points.length-1){
+     for(j=0;j<samples.length;j++){ if(samples[j].seg===i+1){ idxs.push(j); break; } }
+   }
+   if(!idxs.length){ return null; }
+   var vals=[],endpointsOk=(results[idxs[0]]!=null && results[idxs[idxs.length-1]]!=null);
+   idxs.forEach(function(jx){ if(results[jx]!=null){ vals.push(results[jx]); } });
+   if(!endpointsOk || vals.length<Math.max(2,Math.ceil(idxs.length*0.8))){ return null; }
+   var ft=segFeet(i);
+   var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+   var rise=mx-mn;
+   var grade=ft>0 ? (rise/ft)*100 : 0;
+   var cls=gradeClassFor(grade);
+   var seg={side:"Side "+String.fromCharCode(64+i),ft:Math.round(ft),
+     minFt:Math.round(mn*10)/10,maxFt:Math.round(mx*10)/10,
+     riseFt:Math.round(rise*10)/10,gradePct:Math.round(grade*10)/10,
+     cls:cls,build:buildMethodFor(cls),samples:vals.length};
+   segs.push(seg);
+   if(mn<allMin){ allMin=mn; }
+   if(mx>allMax){ allMax=mx; }
+   if(!steepest || seg.gradePct>steepest.gradePct){ steepest={side:seg.side,gradePct:seg.gradePct,cls:seg.cls}; }
+ }
+ if(!segs.length){ return null; }
+ return {source:"USGS EPQS",segments:segs,
+   totalRiseFt:Math.round((allMax-allMin)*10)/10,steepest:steepest};
+}
+function computeTerrain(){
+ if(points.length<2){ return Promise.resolve(null); }
+ var sig=terrainSignature();
+ if(terrainState.sig===sig){
+   if(terrainState.data){ return Promise.resolve(terrainState.data); }
+   if(terrainState.promise){ return terrainState.promise; }
+ }
+ var samples=terrainSamplePoints();
+ var results=new Array(samples.length);
+ var next=0;
+ function worker(){
+   if(next>=samples.length){ return Promise.resolve(); }
+   var idx=next++;
+   return epqsFetch(samples[idx].lat,samples[idx].lng).then(function(v){
+     results[idx]=v;
+     return worker();
+   });
+ }
+ var workers=[];
+ for(var w=0;w<Math.min(TERRAIN_CONCURRENCY,samples.length);w++){ workers.push(worker()); }
+ var promise=Promise.all(workers).then(function(){
+   var data=summarizeTerrain(samples,results);
+   if(terrainState.sig===sig){ terrainState.data=data; terrainState.promise=null; window.__terrain=data; }
+   return data;
+ });
+ terrainState={sig:sig,data:null,promise:promise};
+ return promise;
+}
+function currentTerrain(){
+ if(terrainState.sig!==terrainSignature()){ return null; }
+ return terrainState.data;
+}
+function terrainNoteFor(s){
+ var note=s.cls;
+ if(s.build==="racked"){ note+=", racked"; }
+ if(s.build==="stepped"){ note+=", stepped"; }
+ return note;
+}
+function terrainSummaryHTML(t){
+ if(!t){ return ""; }
+ var rows="";
+ t.segments.forEach(function(s){
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>"+s.side+"</b>&nbsp; "+s.ft+" ft</span><span>grade "+Math.round(s.gradePct)+"% &middot; "+terrainNoteFor(s)+"</span></div>";
+ });
+ var agg="Terrain across your yard: "+t.totalRiseFt+" ft of rise in all, steepest on "+t.steepest.side+" at "+Math.round(t.steepest.gradePct)+"%.";
+ return "<div style='margin-top:12px;border-top:1px solid #e3e9ee;padding-top:10px'><div style='font-weight:700;margin-bottom:4px'>Terrain and slope</div>"+rows+
+  "<div style='font-size:13px;margin-top:6px'>"+agg+"</div>"+
+  "<div style='font-size:12px;color:#7c8b98;margin-top:6px'>Slope measured from USGS elevation data. Your contractor confirms slope and any stepped sections on site before work starts.</div></div>";
+}
+function terrainLineText(t){
+ if(!t){ return ""; }
+ var parts=t.segments.map(function(s){
+   return s.side+" "+s.ft+" ft, grade "+Math.round(s.gradePct)+"%, "+terrainNoteFor(s);
+ });
+ return "Terrain (USGS elevation data): "+parts.join("; ")+". Steepest side "+Math.round(t.steepest.gradePct)+"%, total rise "+t.totalRiseFt+" ft. Contractor confirms slope and any stepped sections on site.";
+}
+function renderTerrain(){
+ var host=document.getElementById("smTerrain");
+ if(!host){ return; }
+ var t=currentTerrain();
+ host.innerHTML=t ? terrainSummaryHTML(t) : "";
+}
+function ensureTerrain(){
+ if(points.length<2){ return; }
+ if(currentTerrain()){ renderTerrain(); return; }
+ computeTerrain().then(function(){ renderTerrain(); });
+}
+function terrainReady(timeoutMs){
+ if(points.length<2){ return Promise.resolve(null); }
+ var p=computeTerrain();
+ if(!timeoutMs){ return p; }
+ return Promise.race([p,new Promise(function(res){
+   setTimeout(function(){ res(currentTerrain()); },timeoutMs);
+ })]);
+}
 var segLabelEntities=[], postEntities=[];
 function clearOverlayEntities(){
  segLabelEntities.forEach(function(e){viewer.entities.remove(e);}); segLabelEntities=[];
@@ -938,7 +1120,10 @@ function buildSummary(){
    mrows+="<div style='display:flex;justify-content:space-between;margin-top:8px'><span>Estimated crew time</span><span>"+bom.crewHours.toFixed(1)+" hrs</span></div>";
    rows+="<div style='margin-top:12px;border-top:1px solid #e3e9ee;padding-top:10px'><div style='font-weight:700;margin-bottom:4px'>Materials takeoff</div>"+mrows+"<div style='font-size:12px;color:#7c8b98;margin-top:6px'>Counts include a waste allowance and are planning estimates from your drawing. Final quantities are confirmed on site before work starts.</div></div>";
  }
+ rows+="<div id='smTerrain'></div>";
  document.getElementById("smBody").innerHTML=rows;
+ renderTerrain();
+ ensureTerrain();
  document.getElementById("smAddr").textContent=document.getElementById("addrTitle").textContent;
  return {ft:totFt, lo:totLo, hi:totHi};
 }
@@ -979,6 +1164,7 @@ document.getElementById("smSendBtn").addEventListener("click",function(){
    "&middot; Design: "+specText()+"<br>" +
    "&middot; "+gates.length+" gate"+(gates.length===1?"":"s")+" placed on the line<br>" +
    "&middot; Estimate range you approved: $"+s.lo.toLocaleString()+" - $"+s.hi.toLocaleString()+"<br>" +
+   (currentTerrain() ? "&middot; "+terrainLineText(currentTerrain())+"<br>" : "") +
    (window.__photoCount>0 ? "&middot; "+window.__photoCount+" photo"+(window.__photoCount>1?"s":"")+" of your current fence, showing condition and access<br>" : "") +
    "&middot; Your name and this number, and nothing else. Your number is never sold or shared with anyone else.";
   window.__converted="send";
@@ -1215,7 +1401,7 @@ window.FC = (function(){
    return { material: fenceMat, height_ft: window.DESIGN.height, style: window.DESIGN.style,
             spec: specText(), gates: gates.length, total_ft: snap.total_ft,
             band_lo: snap.band_lo, band_hi: snap.band_hi, segments: segs, bom: bom,
-            photos: window.__photoCount || 0 };
+            terrain: currentTerrain(), photos: window.__photoCount || 0 };
  }
  function utm(){
    var p = new URLSearchParams(window.location.search);
@@ -1228,14 +1414,16 @@ window.FC = (function(){
    var cz = parseCityZip(addr);
    var band = money(snap.band_lo) + " - " + money(snap.band_hi);
    var dd = designDetails(snap);
-   var msg = [
+   var msgLines = [
      "Fence Calculator project from fencestexas.com/fence-calculator.",
      "Design: " + dd.spec + ".",
      "Drawn on the homeowner's yard: " + snap.total_ft + " ft in " + Math.max(0, points.length-1) + " runs, " + snap.gates + " gate" + (snap.gates===1?"":"s") + ".",
-     "Materials estimate: " + bomLine(computeBOM()) + ".",
-     "Estimate range shown to the homeowner: " + band + ".",
-     "Measured from the homeowner's drawing on aerial imagery. Verify exact measurements on site before work is scheduled."
-   ].join("\n");
+     "Materials estimate: " + bomLine(computeBOM()) + "."
+   ];
+   if (dd.terrain) msgLines.push(terrainLineText(dd.terrain));
+   msgLines.push("Estimate range shown to the homeowner: " + band + ".");
+   msgLines.push("Measured from the homeowner's drawing on aerial imagery. Verify exact measurements on site before work is scheduled.");
+   var msg = msgLines.join("\n");
    var u = utm();
    return {
      name: contact.name || "", email: contact.email || "", phone: contact.phone || "",
@@ -1267,14 +1455,14 @@ window.FC = (function(){
  var savedEmail = "";
  function saveLead(em){
    savedEmail = em;
-   return post("leads", leadRow({ email: em }, "S6")).then(function(ok){
+   return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
      window.__fcLastSave = ok ? "ok" : "error";
      if (ok) fireStage("S6", { email_captured: true });
      return ok;
    });
  }
  function sendLead(nm, ph){
-   return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")).then(function(ok){
+   return terrainReady(6000).then(function(){ return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")); }).then(function(ok){
      window.__fcLastSend = ok ? "ok" : "error";
      if (ok) {
        fireStage("S7", { sent: true });
