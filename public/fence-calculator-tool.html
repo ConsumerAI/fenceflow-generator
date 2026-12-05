@@ -13,6 +13,11 @@
 #veil{position:absolute;inset:0;z-index:20;background:#0b1c2c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-direction:column;gap:10px}
 #err{position:absolute;inset:auto 12px 12px 12px;z-index:30;background:rgba(140,0,0,.88);color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
 .drawing #c{cursor:crosshair}
+#fdAc .acItem{padding:12px 14px;cursor:pointer;border-top:1px solid #eef2f5;font-size:14.5px;line-height:1.4;color:#1c2733;-webkit-tap-highlight-color:transparent}
+#fdAc .acItem:first-child{border-top:0}
+#fdAc .acMain{font-weight:700}
+#fdAc .acSec{color:#7c8b98;font-size:13px}
+#fdAc .acItem.acActive,#fdAc .acItem:hover{background:#fdf3d7}
 
 @media (max-width:700px){
  #hud{left:8px;right:8px;top:8px;max-width:none;padding:8px 10px;font-size:13px;max-height:64vh;overflow-y:auto}
@@ -31,7 +36,10 @@
  <div style="background:#fff;border-radius:16px;padding:28px 26px;max-width:420px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,0.35);color:#1c2733;font-family:inherit">
   <div style="font-size:27px;font-weight:800;line-height:1.2">Draw your fence.<br>See your estimate.</div>
   <div style="font-size:15px;color:#4a5a68;margin-top:10px;line-height:1.5">Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build.</div>
-  <input id="fdAddr" type="text" value="" placeholder="Your home address" style="width:100%;box-sizing:border-box;margin-top:16px;padding:12px;border:1.5px solid #c8d2da;border-radius:9px;font-size:15px">
+  <div style="position:relative;margin-top:16px">
+  <input id="fdAddr" type="text" autocomplete="off" value="" placeholder="Your home address" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #c8d2da;border-radius:9px;font-size:15px">
+  <div id="fdAc" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #c8d2da;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.22);overflow:hidden;z-index:5"></div>
+  </div>
   <button id="fdGo" style="width:100%;margin:12px 0 0;padding:13px;font-size:16px;font-weight:700;background:#f5b301;color:#1c2733;border:0;border-radius:9px;cursor:pointer">Design Your Fence</button>
   <div style="font-size:12.5px;color:#7c8b98;margin-top:10px;text-align:center">No sign up. No Email. No Phone Number. See your estimate.</div>
   <div id="fdErr" style="display:none;color:#b3261e;font-size:13px;margin-top:10px">We could not find that address. Check it and try again.</div>
@@ -742,26 +750,32 @@ function clearAllDrawing(){
  gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
  refreshLine();
 }
+function yardArrive(lat,lng,formatted){
+ document.getElementById("addrTitle").textContent=formatted;
+ document.getElementById("frontDoor").style.display="none";
+ document.getElementById("hud").style.opacity="1";
+ if(window.__fdReset){window.__fdReset();} // re-enable the submit button so Change address works again
+ clearAllDrawing();
+ var fly=window.frameHouse(lat,lng,false);
+ fly();
+}
 function openYard(q){
  fetch("https://maps.googleapis.com/maps/api/geocode/json?address="+encodeURIComponent(q)+"&key=AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc")
   .then(function(r){return r.json();})
   .then(function(j){
     if(!j.results||!j.results.length){ var e=document.getElementById("fdErr"); if(e){e.style.display="block";} if(window.__fdReset){window.__fdReset();} return; }
     var loc=j.results[0].geometry.location;
-    document.getElementById("addrTitle").textContent=j.results[0].formatted_address;
-    document.getElementById("frontDoor").style.display="none";
-    document.getElementById("hud").style.opacity="1";
-    if(window.__fdReset){window.__fdReset();} // re-enable the submit button so Change address works again
-    clearAllDrawing();
-    var fly=window.frameHouse(loc.lat,loc.lng,false);
-    fly();
+    yardArrive(loc.lat,loc.lng,j.results[0].formatted_address);
   })
   .catch(function(e){ var er=document.getElementById("fdErr"); if(er){er.style.display="block";} if(window.__fdReset){window.__fdReset();} });
 }
 document.getElementById("fdGo").addEventListener("click",function(){
  var q=document.getElementById("fdAddr").value.trim(); if(!q){ return; }
+ acHide();
  var b=this; b.textContent="Flying to your house..."; b.disabled=true;
  window.__fdReset=function(){ b.textContent="Design Your Fence"; b.disabled=false; };
+ var sel=window.__acSelectedPlace;
+ if(sel&&q===sel.formatted){ yardArrive(sel.lat,sel.lng,sel.formatted); return; }
  openYard(q);
 });
 document.getElementById("fdAddr").addEventListener("keydown",function(e){ if(e.key==="Enter"){ document.getElementById("fdGo").click(); } });
@@ -770,6 +784,102 @@ document.getElementById("changeAddr").addEventListener("click",function(ev){
  document.getElementById("frontDoor").style.display="flex";
  document.getElementById("fdErr").style.display="none";
 });
+
+// ---- Address autocomplete: Google Places API (New) over REST, with session
+// tokens. Pure enhancement layered on top of the geocode flow: if Places is
+// unavailable for any reason (API not enabled, network, quota), suggestions
+// simply never appear and Design Your Fence geocodes the typed text exactly
+// as before, including the same failure copy. Picking a suggestion stores
+// the place's verified location, and submit then flies straight to it with
+// no geocode round trip. The Change address link reopens this same front
+// door, so both entry points share this one input and this behavior.
+var AC_KEY="AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc";
+var acInput=document.getElementById("fdAddr"), acBox=document.getElementById("fdAc");
+var acTimer=null, acToken=null, acItems=[], acActive=-1, acSeq=0;
+window.__acSelectedPlace=null;
+window.__acLastStatus=0; // last autocomplete HTTP status, diagnostics only
+function acUuid(){
+ if(window.crypto&&typeof crypto.randomUUID==="function"){ return crypto.randomUUID(); }
+ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){ var r=(Math.random()*16)|0; return (c==="x"?r:((r&0x3)|0x8)).toString(16); });
+}
+function acHide(){ if(acBox){ acBox.style.display="none"; acBox.innerHTML=""; } acItems=[]; acActive=-1; }
+function acPaint(){
+ if(!acBox){ return; }
+ for(var i=0;i<acBox.children.length;i++){ acBox.children[i].className=(i===acActive)?"acItem acActive":"acItem"; }
+}
+function acRender(sugs){
+ acHide();
+ var list=[];
+ (sugs||[]).forEach(function(s){
+   var pp=s&&s.placePrediction; if(!pp||!pp.placeId){ return; }
+   var sf=pp.structuredFormat||{};
+   var main=sf.mainText&&sf.mainText.text?sf.mainText.text:"";
+   var sec=sf.secondaryText&&sf.secondaryText.text?sf.secondaryText.text:"";
+   if(!main&&pp.text&&pp.text.text){ main=pp.text.text; }
+   if(!main){ return; }
+   list.push({placeId:pp.placeId,main:main,sec:sec});
+ });
+ if(!list.length||!acBox){ return; }
+ acItems=list;
+ list.forEach(function(it,idx){
+   var d=document.createElement("div"); d.className="acItem";
+   var m=document.createElement("span"); m.className="acMain"; m.textContent=it.main; d.appendChild(m);
+   if(it.sec){ var s2=document.createElement("span"); s2.className="acSec"; s2.textContent=" "+it.sec; d.appendChild(s2); }
+   d.addEventListener("mousedown",function(ev){ ev.preventDefault(); acSelect(idx); });
+   acBox.appendChild(d);
+ });
+ acBox.style.display="block";
+}
+function acFetch(q){
+ if(!acToken){ acToken=acUuid(); }
+ var mySeq=++acSeq;
+ fetch("https://places.googleapis.com/v1/places:autocomplete",{method:"POST",
+   headers:{"Content-Type":"application/json","X-Goog-Api-Key":AC_KEY,"X-Goog-FieldMask":"suggestions.placePrediction.placeId,suggestions.placePrediction.structuredFormat"},
+   body:JSON.stringify({input:q,sessionToken:acToken,languageCode:"en",includedRegionCodes:["US"],includedPrimaryTypes:["street_address","premise","subpremise"]})})
+  .then(function(r){ window.__acLastStatus=r.status; if(!r.ok){ throw new Error("autocomplete "+r.status); } return r.json(); })
+  .then(function(j){ if(mySeq===acSeq){ acRender(j.suggestions||[]); } })
+  .catch(function(){ if(mySeq===acSeq){ acHide(); } });
+}
+function acSelect(idx){
+ var it=acItems[idx]; if(!it){ return; }
+ acHide();
+ var tok=acToken; acToken=null; // a selection ends the Places session
+ fetch("https://places.googleapis.com/v1/places/"+encodeURIComponent(it.placeId)+"?fields=location,formattedAddress"+(tok?"&sessionToken="+encodeURIComponent(tok):""),{
+   headers:{"X-Goog-Api-Key":AC_KEY,"X-Goog-FieldMask":"location,formattedAddress"}})
+  .then(function(r){ if(!r.ok){ throw new Error("details "+r.status); } return r.json(); })
+  .then(function(j){
+    if(j&&j.location&&typeof j.location.latitude==="number"&&typeof j.location.longitude==="number"){
+      var formatted=j.formattedAddress||(it.main+(it.sec?", "+it.sec:""));
+      acInput.value=formatted;
+      window.__acSelectedPlace={lat:j.location.latitude,lng:j.location.longitude,formatted:formatted,placeId:it.placeId};
+    }
+  })
+  .catch(function(){ /* details failed: the typed text stays, submit geocodes as before */ });
+}
+if(acInput&&acBox){
+ acInput.addEventListener("input",function(){
+   var sel=window.__acSelectedPlace;
+   if(sel&&acInput.value.trim()!==sel.formatted){ window.__acSelectedPlace=null; }
+   if(acTimer){ clearTimeout(acTimer); acTimer=null; }
+   var q=acInput.value.trim();
+   if(q.length<3){ acHide(); return; }
+   acTimer=setTimeout(function(){ acFetch(q); },220);
+ });
+ document.addEventListener("click",function(e){
+   if(e.target!==acInput&&acBox&&!acBox.contains(e.target)){ acHide(); }
+ });
+ document.addEventListener("keydown",function(e){
+   if(e.target!==acInput||!acBox||acBox.style.display==="none"||!acItems.length){ return; }
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+     e.preventDefault();
+     acActive=(acActive+(e.key==="ArrowDown"?1:-1)+acItems.length)%acItems.length;
+     acPaint();
+   } else if(e.key==="Enter"&&acActive>=0){
+     e.preventDefault(); e.stopPropagation();
+     acSelect(acActive);
+   } else if(e.key==="Escape"){ acHide(); }
+ },true);
+}
 
 
 // Custom orbit: left-drag rotates around the target house (anchored frame),
