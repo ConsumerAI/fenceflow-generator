@@ -297,15 +297,12 @@ function refreshLine(){
  var segDiv=document.getElementById("segments");
  if(points.length>1){
    ro.textContent=priceText();
-   var rate=priceRate();
+   var est=computeEstimate();
    var rows="";
-   for(var i=1;i<points.length;i++){
-     var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
-     var ft=g.surfaceDistance*3.28084; var rft=Math.round(ft);
-     var sb=estimateBand(rft*rate);
-     rows+="<div><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence &nbsp;<span style='color:#ffd75e'>$"+sb.lo.toLocaleString()+" - $"+sb.hi.toLocaleString()+"</span></div>";
-   }
-   if(gates.length){ var gb=estimateBand(gates.length*gatePrice()); rows+="<div><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &nbsp;<span style='color:#ffd75e'>$"+gb.lo.toLocaleString()+" - $"+gb.hi.toLocaleString()+"</span></div>"; }
+   est.sides.forEach(function(sd){
+     rows+="<div><b>"+sd.label+"</b>&nbsp; "+sd.ft+" ft fence &nbsp;"+rateNum(sd.rate)+"/ft &nbsp;<span style='color:#ffd75e'>$"+sd.price.toLocaleString()+"</span></div>";
+   });
+   if(est.gates){ rows+="<div><b>+</b>&nbsp; "+est.gates.count+" gate"+(est.gates.count>1?"s":"")+" &nbsp;<span style='color:#ffd75e'>$"+est.gates.price.toLocaleString()+"</span></div>"; }
    segDiv.innerHTML=rows;
  } else { segDiv.innerHTML=""; }
  syncPanelVisibility();
@@ -409,12 +406,11 @@ function addGate(cart){
  refreshLine();
 }
 function priceText(){
- var ft=Math.round(totalFeet());
- var band=estimateBand(ft*priceRate()+gates.length*gatePrice()); var lo=band.lo, hi=band.hi;
+ var est=computeEstimate();
  var matName=fenceMat.charAt(0).toUpperCase()+fenceMat.slice(1);
  var spec = fenceMat==="iron" ? "" : ", "+window.DESIGN.height+" ft, "+({side:"side by side",board:"board on board",shadow:"shadowbox",horizontal:"horizontal"})[window.DESIGN.style];
  if(fenceMat==="iron"){ spec=", "+window.DESIGN.height+" ft"; }
- return "Your fence line: "+ft+" ft"+(gates.length?" + "+gates.length+" gate"+(gates.length>1?"s":""):"")+" | "+matName+spec+" estimate: $"+lo.toLocaleString()+" - $"+hi.toLocaleString();
+ return "Your fence line: "+est.ft+" ft"+(gates.length?" + "+gates.length+" gate"+(gates.length>1?"s":""):"")+" | "+matName+spec+" estimate: $"+est.price.toLocaleString();
 }
 
 var fenceOn=false, fenceMat="cedar", fenceEntities=[];
@@ -442,14 +438,19 @@ window.DESIGN={height:6,style:"side"};
 //   Iron has no style variants: the style choice never moves the iron rate.
 // Gates: wood walk gate $300 each, iron gate $400 each (his sheet; the
 // iron figure is his pool gate price). These replace the $500 placeholder.
-// Display: a point estimate (footage times rate, plus gates) shown as a
-// tight band, point x 0.95 to point x 1.05, rounded to whole dollars. The
-// displayed total band is the sum of the per-side bands plus the gate
-// band, so the itemized lines reconcile to the total. Cap ($6/LF, cedar)
-// and prestain ($6/LF) are on his sheet but the tool has no toggles for
-// them, so they are not priced in this pass. Slope stays measured, never
-// priced: his book has no slope adder. The on-site verification honesty
-// line is unchanged.
+// Display: ONE price (switched from the plus or minus 5% band on
+// Dec 7, 2026, Chase's call). The point estimate (footage times rate,
+// plus gates) is buffered by 2.5% and rounded to whole dollars, and
+// that single price is what the homeowner sees everywhere: the live
+// readout, the estimate card, the recap line, and the stored lead
+// values. The displayed total is the sum of the rounded per-side
+// prices plus the rounded gate price, so the itemized lines
+// reconcile to the total exactly. The rate itself is firm and shown
+// on the card; the final total adjusts only if field measured
+// footage differs, at that same rate. Cap ($6/LF, cedar) and
+// prestain ($6/LF) are on his sheet but the tool has no toggles for
+// them, so they are not priced in this pass. Slope stays measured,
+// never priced: his book has no slope adder.
 var PRICE_BOOK={
  cedar:{side:{6:42,7:48.5,8:55},board:{6:50,7:57.5,8:65},shadow:{6:46,7:53,8:60},horizontal:{6:50,7:57.5,8:65}},
  pine:{side:{6:34,7:39,8:44},board:{6:42,7:48,8:54},shadow:{6:38,7:43.5,8:49},horizontal:{6:42,7:48,8:54}},
@@ -460,7 +461,30 @@ function priceRate(){
  return PRICE_BOOK[fenceMat][window.DESIGN.style][window.DESIGN.height];
 }
 function gatePrice(){ return fenceMat==="iron" ? 400 : 300; }
-function estimateBand(point){ return {point:point, lo:Math.round(point*0.95), hi:Math.round(point*1.05)}; }
+function estimatePrice(point){ return {point:point, price:Math.round(point*1.025)}; }
+function rateNum(r){ return "$"+(r%1 ? r.toFixed(2) : r); }
+function computeEstimate(){
+ var rate=priceRate(); var sides=[]; var totFt=0, totPoint=0, totPrice=0;
+ for(var i=1;i<points.length;i++){
+   var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
+   var rft=Math.round(g.surfaceDistance*3.28084);
+   var sp=rft*rate; var pr=estimatePrice(sp).price;
+   sides.push({label:"Side "+String.fromCharCode(64+i), ft:rft, rate:rate, point:sp, price:pr});
+   totFt+=rft; totPoint+=sp; totPrice+=pr;
+ }
+ var gatePart=null;
+ if(gates.length){ var gp=gates.length*gatePrice(); var gpr=estimatePrice(gp).price;
+   gatePart={count:gates.length, each:gatePrice(), point:gp, price:gpr}; totPoint+=gp; totPrice+=gpr; }
+ return {ft:totFt, point:totPoint, price:totPrice, sides:sides, gates:gatePart, rate:rate};
+}
+function estimateMetaText(est){
+ var lo=Infinity, hi=-Infinity;
+ est.sides.forEach(function(sd){ if(sd.rate<lo) lo=sd.rate; if(sd.rate>hi) hi=sd.rate; });
+ var ratePart=(lo===hi) ? rateNum(lo)+"/ft" : "rates from "+rateNum(lo)+" to "+rateNum(hi)+"/ft by side";
+ var t=est.ft+" ft of fence";
+ if(est.gates){ t+=" + "+est.gates.count+" gate"+(est.gates.count>1?"s":""); }
+ return t+" \u00B7 "+ratePart+" \u00B7 DFW rates";
+}
 function estimateNumber(){
  if(window.__estNo){ return window.__estNo; }
  var d=new Date();
@@ -1168,17 +1192,14 @@ function specText(){
  return matName+", "+window.DESIGN.height+" ft, "+({side:"side by side",board:"board on board",shadow:"shadowbox",horizontal:"horizontal"})[window.DESIGN.style];
 }
 function buildSummary(){
- var rate=priceRate(); var rows=""; var totLo=0, totHi=0, totFt=0, totPoint=0;
- for(var i=1;i<points.length;i++){
-   var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
-   var rft=Math.round(g.surfaceDistance*3.28084); totFt+=rft;
-   var sp=rft*rate; totPoint+=sp; var sb=estimateBand(sp); totLo+=sb.lo; totHi+=sb.hi;
-   rows+="<div style='display:flex;justify-content:space-between'><span><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence</span><span>$"+sb.lo.toLocaleString()+" - $"+sb.hi.toLocaleString()+"</span></div>";
- }
- if(gates.length){ var gp=gates.length*gatePrice(); totPoint+=gp; var gb=estimateBand(gp); totLo+=gb.lo; totHi+=gb.hi;
-   rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &times; $"+gatePrice().toLocaleString()+"</span><span>$"+gb.lo.toLocaleString()+" - $"+gb.hi.toLocaleString()+"</span></div>"; }
- rows+="<div style='display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800'><span>"+specText()+" &middot; "+totFt+" ft total</span><span>$"+totLo.toLocaleString()+" - $"+totHi.toLocaleString()+"</span></div>";
- rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Measured from your drawing on aerial imagery. Your contractor verifies exact measurements on site before any work is scheduled.</div>";
+ var est=computeEstimate(); var rows="";
+ est.sides.forEach(function(sd){
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>"+sd.label+"</b>&nbsp; "+sd.ft+" ft fence &middot; "+rateNum(sd.rate)+"/ft</span><span>$"+sd.price.toLocaleString()+"</span></div>";
+ });
+ if(est.gates){ rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+est.gates.count+" gate"+(est.gates.count>1?"s":"")+" &times; $"+est.gates.each.toLocaleString()+"</span><span>$"+est.gates.price.toLocaleString()+"</span></div>"; }
+ rows+="<div style='display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800'><span>"+specText()+" &middot; "+est.ft+" ft total</span><span>$"+est.price.toLocaleString()+"</span></div>";
+ rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:4px'>"+estimateMetaText(est)+"</div>";
+ rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Priced at the rate shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes.</div>";
  if(points.length>1){
    var bom=computeBOM(); var mrows="";
    takeoffGroups(bom).forEach(function(g){
@@ -1196,8 +1217,8 @@ function buildSummary(){
  var meta=document.getElementById("smEstMeta");
  if(meta){ meta.textContent="Estimate "+estimateNumber()+" \u00B7 "+estimateDateText(); }
  var recap=document.getElementById("smRecap");
- if(recap){ recap.textContent=addrNow+" \u00B7 "+totFt+" ft \u00B7 $"+totLo.toLocaleString()+" - $"+totHi.toLocaleString(); }
- return {ft:totFt, lo:totLo, hi:totHi, point:totPoint};
+ if(recap){ recap.textContent=addrNow+" \u00B7 "+est.ft+" ft \u00B7 $"+est.price.toLocaleString(); }
+ return {ft:est.ft, price:est.price, point:est.point};
 }
 document.getElementById("finishBtn").addEventListener("click",function(){
  buildSummary();
@@ -1251,7 +1272,7 @@ document.getElementById("smSendBtn").addEventListener("click",function(){
    "&middot; Your drawing on your yard, "+s.ft+" ft in "+(points.length-1)+" runs<br>" +
    "&middot; Design: "+specText()+"<br>" +
    "&middot; "+gates.length+" gate"+(gates.length===1?"":"s")+" placed on the line<br>" +
-   "&middot; Estimate you approved: $"+s.lo.toLocaleString()+" - $"+s.hi.toLocaleString()+"<br>" +
+   "&middot; Estimate you approved: $"+s.price.toLocaleString()+"<br>" +
    "&middot; Timeline: "+window.__timeline+"<br>" +
    (currentTerrain() ? "&middot; "+terrainLineText(currentTerrain())+"<br>" : "") +
    (window.__photoCount>0 ? "&middot; "+window.__photoCount+" photo"+(window.__photoCount>1?"s":"")+" of your current fence, showing condition and access<br>" : "") +
@@ -1562,9 +1583,9 @@ window.FC = (function(){
  }
  function money(n){ return "$" + n.toLocaleString("en-US"); }
  function snapshot(){
-   var s = { ft: 0, lo: 0, hi: 0 };
+   var s = { ft: 0, price: 0, point: 0 };
    try { if (points.length > 1) s = buildSummary(); } catch(e) {}
-   return { total_ft: s.ft, band_lo: s.lo, band_hi: s.hi, material: fenceMat,
+   return { total_ft: s.ft, price: s.price, point_estimate: s.point, material: fenceMat,
             height_ft: window.DESIGN.height, style: window.DESIGN.style,
             gates: gates.length, points: points.length };
  }
@@ -1579,7 +1600,7 @@ window.FC = (function(){
    try { bom = computeBOM(); } catch(e) {}
    return { material: fenceMat, height_ft: window.DESIGN.height, style: window.DESIGN.style,
             spec: specText(), gates: gates.length, total_ft: snap.total_ft,
-            band_lo: snap.band_lo, band_hi: snap.band_hi, segments: segs, bom: bom,
+            price: snap.price, point_estimate: snap.point_estimate, buffer_pct: 2.5, segments: segs, bom: bom,
             terrain: currentTerrain(), photos: window.__photoCount || 0,
             timeline: lastTimeline,
             estimate_number: (typeof estimateNumber === "function" ? estimateNumber() : null) };
@@ -1593,7 +1614,7 @@ window.FC = (function(){
    var snap = snapshot();
    var addr = addrText();
    var cz = parseCityZip(addr);
-   var band = money(snap.band_lo) + " - " + money(snap.band_hi);
+   var price = money(snap.price);
    var dd = designDetails(snap);
    var estNo = (typeof estimateNumber === "function") ? estimateNumber() : "";
    var estDate = (typeof estimateDateText === "function") ? estimateDateText() : "";
@@ -1609,7 +1630,7 @@ window.FC = (function(){
    ];
    if (dd.terrain) msgLines.push(terrainLineText(dd.terrain));
    if (lastTimeline) msgLines.push("Timeline: " + lastTimeline + ".");
-   msgLines.push("Estimate shown to the homeowner: " + band + ".");
+   msgLines.push("Estimate shown to the homeowner: " + price + " at " + rateNum(priceRate()) + "/ft.");
    msgLines.push("Measured from the homeowner's drawing on aerial imagery. Verify exact measurements on site before work is scheduled.");
    var msg = msgLines.join("\n");
    var u = utm();
@@ -1619,7 +1640,7 @@ window.FC = (function(){
      city: cz.city, zip_code: cz.zip,
      linear_feet: snap.total_ft || null,
      fence_material: MAT_MAP[fenceMat] || fenceMat,
-     "Estimated Cost Quote": band, estimate_shown: band,
+     "Estimated Cost Quote": price, estimate_shown: price,
      source_page: SOURCE_PAGE,
      utm_source: u.utm_source, utm_medium: u.utm_medium, utm_campaign: u.utm_campaign,
      funnel_session_id: SID, furthest_stage: stage, design_details: dd,
