@@ -167,6 +167,11 @@ function Hero({ page }: { page: Wave1Page }) {
               }
               return <Block key={i} block={block} />;
             })}
+            {page.kind === 'residential' && (
+              <p className="text-sm text-muted-foreground">
+                Want to design your fence first? <a href="/fence-calculator" className="font-medium text-texas-terracotta underline underline-offset-4 hover:text-texas-earth">Design Your Fence</a> and draw it on your actual yard to see your estimate.
+              </p>
+            )}
             {page.hasProofSlot && (
               <figure className="pt-4">
                 <img

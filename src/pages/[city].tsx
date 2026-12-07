@@ -182,6 +182,9 @@ const CityPage = () => {
                     </Button>
                     <SocialProof />
                   </div>
+                  <p className="text-sm text-muted-foreground mt-4">
+                    Want to design your fence first? <a href="/fence-calculator" className="font-medium text-texas-terracotta underline underline-offset-4 hover:text-texas-earth">Design Your Fence</a> and draw it on your actual yard to see your estimate.
+                  </p>
 
                   <div className="flex flex-col sm:flex-row gap-4 mt-6">
                     <div className="flex items-center gap-2 px-4 py-2 bg-texas-terracotta/10 rounded-full">
