@@ -51,24 +51,36 @@
 </div>
 <div id="summaryModal" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px">
  <div style="background:#fff;border-radius:16px;padding:24px 24px 18px;max-width:450px;width:94%;color:#1c2733;box-shadow:0 18px 50px rgba(0,0,0,0.35)">
+  <div id="smBrand" style="border-bottom:2px solid #1c2733;padding-bottom:10px;margin-bottom:12px">
+   <div style="font-size:20px;font-weight:800">Fences Texas</div>
+   <div style="font-size:12.5px;color:#4a5a68">fencestexas.com &middot; team@fencestexas.com</div>
+   <div id="smEstMeta" style="font-size:12.5px;color:#4a5a68;margin-top:2px"></div>
+  </div>
   <div style="display:flex;justify-content:space-between;align-items:flex-start">
    <div style="font-size:22px;font-weight:800">Your estimate</div>
    <a href="#" id="smClose" style="color:#7c8b98;text-decoration:none;font-size:14px">Keep designing</a>
   </div>
-  <div id="smAddr" style="font-size:13.5px;color:#4a5a68;margin-top:2px"></div>
+  <div id="smRecap" style="font-size:13.5px;color:#4a5a68;margin-top:2px"></div>
   <div id="smBody" style="margin-top:12px;font-size:14.5px;line-height:1.55"></div>
-  <div id="smSave" style="margin-top:18px;border-top:1px solid #e3e9ee;padding-top:14px">
-   <div style="font-weight:700;font-size:15px">Save my estimate</div>
-   <div style="font-size:13px;color:#4a5a68;margin-top:2px">We email you the estimate and your drawing. That is all we ever send unless you ask for more.</div>
-   <div style="display:flex;gap:6px;margin-top:8px"><input id="smEmail" type="email" placeholder="Your email" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><button id="smSaveBtn" style="background:#1c2733;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer">Save</button></div>
-   <div id="smSaveDone" style="display:none;margin-top:8px;font-size:14px;color:#1e7d32;font-weight:600"></div>
-  </div>
-  <div id="smSend" style="margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+  <div id="smSend" style="margin-top:18px;border-top:1px solid #e3e9ee;padding-top:14px">
    <div style="font-weight:700;font-size:15px">Make it real</div>
-   <div style="font-size:13px;color:#4a5a68;margin-top:2px">One contractor in your area gets your drawing, measurements, and design, and calls this number within one business day to schedule your free measurement. It goes to that one contractor only.</div>
+   <div style="font-size:13px;color:#4a5a68;margin-top:2px">One contractor in your area gets your drawing, measurements, and design.</div>
    <div style="display:flex;gap:6px;margin-top:8px"><input id="smName" type="text" placeholder="Your name" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><input id="smPhone" type="tel" placeholder="Mobile number" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"></div>
-   <button id="smSendBtn" style="width:100%;margin-top:8px;background:#f5b301;color:#1c2733;border:0;border-radius:9px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Get my fence built</button>
+   <div style="font-size:12px;color:#4a5a68;margin-top:4px">Your contractor calls this number within one business day to schedule your free measurement. It goes to that one contractor only.</div>
+   <input id="smSendEmail" type="email" placeholder="Your email, for your copy of the estimate" style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px">
+   <div style="font-size:13.5px;color:#1c2733;margin-top:12px;font-weight:600">When do you want this built?</div>
+   <div id="smTimeline" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button type="button" class="tlchip" data-tl="As soon as possible">As soon as possible</button><button type="button" class="tlchip" data-tl="Within a month">Within a month</button><button type="button" class="tlchip" data-tl="1 to 3 months">1 to 3 months</button><button type="button" class="tlchip" data-tl="Just planning for now">Just planning for now</button></div>
+   <button id="smSendBtn" style="width:100%;margin-top:10px;background:#f5b301;color:#1c2733;border:0;border-radius:9px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Get my fence built</button>
+   <div style="font-size:12.5px;color:#4a5a68;margin-top:8px">Your estimate is yours. Take it to a fence company you already trust, or let us send it to a local fence company who's built more than 2,400 fences in DFW since 2020.</div>
    <div id="smSendDone" style="display:none;margin-top:10px;font-size:14px;line-height:1.5"></div>
+  </div>
+  <div id="smSave" style="margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+   <a href="#" id="smSaveToggle" style="color:#1c2733;font-size:14.5px;font-weight:600">Email me my estimate</a>
+   <div style="font-size:12.5px;color:#7c8b98;margin-top:2px">We email you the estimate and your drawing. That is all we ever send unless you ask for more.</div>
+   <div id="smSaveForm" style="display:none;margin-top:8px">
+    <div style="display:flex;gap:6px"><input id="smEmail" type="email" placeholder="Your email" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><button id="smSaveBtn" style="background:#1c2733;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer">Send</button></div>
+   </div>
+   <div id="smSaveDone" style="display:none;margin-top:8px;font-size:14px;color:#1e7d32;font-weight:600"></div>
   </div>
   <div id="smPhotos" style="display:none;margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
    <div style="font-weight:700;font-size:15px">One more thing: see it in your backyard</div>
@@ -280,14 +292,15 @@ function refreshLine(){
  var segDiv=document.getElementById("segments");
  if(points.length>1){
    ro.textContent=priceText();
-   var rates=effRates();
+   var rate=priceRate();
    var rows="";
    for(var i=1;i<points.length;i++){
      var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
      var ft=g.surfaceDistance*3.28084; var rft=Math.round(ft);
-     rows+="<div><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence &nbsp;<span style='color:#ffd75e'>$"+Math.round(rft*rates[0]).toLocaleString()+" - $"+Math.round(rft*rates[1]).toLocaleString()+"</span></div>";
+     var sb=estimateBand(rft*rate);
+     rows+="<div><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence &nbsp;<span style='color:#ffd75e'>$"+sb.lo.toLocaleString()+" - $"+sb.hi.toLocaleString()+"</span></div>";
    }
-   if(gates.length){ rows+="<div><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &nbsp;<span style='color:#ffd75e'>$"+(gates.length*500).toLocaleString()+"</span></div>"; }
+   if(gates.length){ var gb=estimateBand(gates.length*gatePrice()); rows+="<div><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &nbsp;<span style='color:#ffd75e'>$"+gb.lo.toLocaleString()+" - $"+gb.hi.toLocaleString()+"</span></div>"; }
    segDiv.innerHTML=rows;
  } else { segDiv.innerHTML=""; }
  syncPanelVisibility();
@@ -392,22 +405,70 @@ function addGate(cart){
 }
 function priceText(){
  var ft=Math.round(totalFeet());
- var r=effRates(); var lo=ft*r[0]+gates.length*500, hi=ft*r[1]+gates.length*500;
+ var band=estimateBand(ft*priceRate()+gates.length*gatePrice()); var lo=band.lo, hi=band.hi;
  var matName=fenceMat.charAt(0).toUpperCase()+fenceMat.slice(1);
  var spec = fenceMat==="iron" ? "" : ", "+window.DESIGN.height+" ft, "+({side:"side by side",board:"board on board",shadow:"shadowbox",horizontal:"horizontal"})[window.DESIGN.style];
  if(fenceMat==="iron"){ spec=", "+window.DESIGN.height+" ft"; }
- return "Your fence line: "+ft+" ft"+(gates.length?" + "+gates.length+" gate"+(gates.length>1?"s":""):"")+" | "+matName+spec+" range: $"+lo.toLocaleString()+" - $"+hi.toLocaleString();
+ return "Your fence line: "+ft+" ft"+(gates.length?" + "+gates.length+" gate"+(gates.length>1?"s":""):"")+" | "+matName+spec+" estimate: $"+lo.toLocaleString()+" - $"+hi.toLocaleString();
 }
 
 var fenceOn=false, fenceMat="cedar", fenceEntities=[];
 window.DESIGN={height:6,style:"side"};
-function designFactor(){ return 1; }
-// Pricing integrity (Dec 4, 2026): the public estimate band is footage
-// times the published rate card, nothing else. Height and style choices
-// are collected and stored as design data on the lead; they do not move
-// the band. Final options and pricing are confirmed on the official
-// estimate, exactly as the design panel copy already says.
-function effRates(){ var b={cedar:[50,90],pine:[30,40],iron:[40,60]}[fenceMat]; var f=designFactor(); return [Math.round(b[0]*f),Math.round(b[1]*f)]; }
+// ---- Pricing: the installation partner's real Price Sheet retail rates
+// (Fence Fanatics cost calculator, received Dec 7, 2026). This replaces
+// the placeholder rate card (Cedar $50-90, Pine $30-40, Iron $40-60 per
+// foot) and the placeholder design factors (7 ft x1.10, 8 ft x1.20,
+// board on board x1.18, shadowbox x1.12), all retired.
+// Base rates, dollars per linear foot, from his Price Sheet:
+//   Pine  side by side:    6 ft $34, 8 ft $44
+//   Cedar side by side:    6 ft $42, 8 ft $55
+//   Cedar board on board:  6 ft $50, 8 ft $65
+// Assumptions, under the Dec 7, 2026 assumption policy (closest equivalent
+// in his book, logged here, no questions to the partner):
+//   A1 Pine board on board has no row in his book: Pine SBS plus the Cedar
+//      BOB delta (+$8 at 6 ft, +$10 at 8 ft) gives $42 and $54.
+//   A2 The 7 ft row is the midpoint of his 6 and 8 ft rows for the same
+//      material and style (his book has no 7 ft row).
+//   A3 Shadowbox is SBS plus half the BOB delta for that material/height.
+//   A4 Horizontal prices at the BOB rate for the same material and height.
+//   A5 Iron 7 ft ($56) and 8 ft ($62) extrapolate his 4/5/6 ft rows
+//      ($37/$44/$50) at +$6 per added foot. The design panel offers only
+//      6, 7, and 8 ft, so his 4 and 5 ft iron rows are not reachable here.
+//   Iron has no style variants: the style choice never moves the iron rate.
+// Gates: wood walk gate $300 each, iron gate $400 each (his sheet; the
+// iron figure is his pool gate price). These replace the $500 placeholder.
+// Display: a point estimate (footage times rate, plus gates) shown as a
+// tight band, point x 0.95 to point x 1.05, rounded to whole dollars. The
+// displayed total band is the sum of the per-side bands plus the gate
+// band, so the itemized lines reconcile to the total. Cap ($6/LF, cedar)
+// and prestain ($6/LF) are on his sheet but the tool has no toggles for
+// them, so they are not priced in this pass. Slope stays measured, never
+// priced: his book has no slope adder. The on-site verification honesty
+// line is unchanged.
+var PRICE_BOOK={
+ cedar:{side:{6:42,7:48.5,8:55},board:{6:50,7:57.5,8:65},shadow:{6:46,7:53,8:60},horizontal:{6:50,7:57.5,8:65}},
+ pine:{side:{6:34,7:39,8:44},board:{6:42,7:48,8:54},shadow:{6:38,7:43.5,8:49},horizontal:{6:42,7:48,8:54}},
+ iron:{6:50,7:56,8:62}
+};
+function priceRate(){
+ if(fenceMat==="iron"){ return PRICE_BOOK.iron[window.DESIGN.height]; }
+ return PRICE_BOOK[fenceMat][window.DESIGN.style][window.DESIGN.height];
+}
+function gatePrice(){ return fenceMat==="iron" ? 400 : 300; }
+function estimateBand(point){ return {point:point, lo:Math.round(point*0.95), hi:Math.round(point*1.05)}; }
+function estimateNumber(){
+ if(window.__estNo){ return window.__estNo; }
+ var d=new Date();
+ function p2(n){ return (n<10?"0":"")+n; }
+ var suffix="";
+ try { if(window.FC && window.FC.sessionId){ suffix=window.FC.sessionId().replace(/[^A-Za-z0-9]/g,"").slice(0,4).toUpperCase(); } } catch(e) {}
+ if(suffix.length<4){ suffix=String(Math.floor(1000+Math.random()*9000)); }
+ window.__estNo="FT-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+suffix;
+ return window.__estNo;
+}
+function estimateDateText(){
+ return new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+}
 function woodTexture(base, seam, bar){
  var cv=document.createElement("canvas"); cv.width=256; cv.height=128;
  var g=cv.getContext("2d");
@@ -456,7 +517,8 @@ var _refresh=refreshLine;
 refreshLine=function(){ _refresh(); document.getElementById("fenceCtl").style.display=points.length>1?"block":"none"; buildFence(); };
 
 // v17: Esri flat imagery mode, segment labels, post markers, materials (BOM) engine.
-// Counts only: pricing still comes from the footage x rate-card band, unchanged.
+// Counts only: pricing comes from the footage x Price Sheet rate (see
+// PRICE_BOOK above), never from these counts.
 var imageryMode="3d", esriLayer=null;
 function setImageryMode(m){
  if(!viewer){return;}
@@ -681,8 +743,9 @@ function bomLine(bom){
 // per click, and it never blocks the estimate. If EPQS is unreachable or
 // too many samples come back empty, the terrain section silently omits
 // itself, the same graceful pattern as the Places autocomplete.
-// Slope is REPORTED, never priced: slope adders wait on the contractor's
-// real price book, which has not arrived yet.
+// Slope is REPORTED, never priced: the partner's price book arrived on
+// Dec 7, 2026 and contains no slope adder, so slope stays a measurement
+// and a disclosure, with no price attached.
 // Classification thresholds, grade percent (feet of rise per 100 ft run):
 //   flat    under 3%   under about 3 in of drop across an 8 ft section.
 //                      Standard build, no slope handling needed.
@@ -899,7 +962,7 @@ function wireFence(){
  document.getElementById("gateBtn").addEventListener("click",function(){
    gateMode=!gateMode; window.__gateMode=gateMode;
    this.textContent=gateMode?"Done adding gates":"Add a gate";
-   document.getElementById("hint").textContent=gateMode?"Click on your fence line where each gate goes. Each gate adds $500 to the estimate.":"";
+   document.getElementById("hint").textContent=gateMode?"Click on your fence line where each gate goes. Each gate adds $"+gatePrice()+" to the estimate.":"";
    syncPanelVisibility();
  });
  var gateHandler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
@@ -1100,15 +1163,15 @@ function specText(){
  return matName+", "+window.DESIGN.height+" ft, "+({side:"side by side",board:"board on board",shadow:"shadowbox",horizontal:"horizontal"})[window.DESIGN.style];
 }
 function buildSummary(){
- var rates=effRates(); var rows=""; var totLo=0, totHi=0, totFt=0;
+ var rate=priceRate(); var rows=""; var totLo=0, totHi=0, totFt=0, totPoint=0;
  for(var i=1;i<points.length;i++){
    var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
    var rft=Math.round(g.surfaceDistance*3.28084); totFt+=rft;
-   var lo=rft*rates[0], hi=rft*rates[1]; totLo+=lo; totHi+=hi;
-   rows+="<div style='display:flex;justify-content:space-between'><span><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence</span><span>$"+lo.toLocaleString()+" - $"+hi.toLocaleString()+"</span></div>";
+   var sp=rft*rate; totPoint+=sp; var sb=estimateBand(sp); totLo+=sb.lo; totHi+=sb.hi;
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence</span><span>$"+sb.lo.toLocaleString()+" - $"+sb.hi.toLocaleString()+"</span></div>";
  }
- if(gates.length){ var gc=gates.length*500; totLo+=gc; totHi+=gc;
-   rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+"</span><span>$"+gc.toLocaleString()+"</span></div>"; }
+ if(gates.length){ var gp=gates.length*gatePrice(); totPoint+=gp; var gb=estimateBand(gp); totLo+=gb.lo; totHi+=gb.hi;
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &times; $"+gatePrice().toLocaleString()+"</span><span>$"+gb.lo.toLocaleString()+" - $"+gb.hi.toLocaleString()+"</span></div>"; }
  rows+="<div style='display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800'><span>"+specText()+" &middot; "+totFt+" ft total</span><span>$"+totLo.toLocaleString()+" - $"+totHi.toLocaleString()+"</span></div>";
  rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Measured from your drawing on aerial imagery. Your contractor verifies exact measurements on site before any work is scheduled.</div>";
  if(points.length>1){
@@ -1124,8 +1187,12 @@ function buildSummary(){
  document.getElementById("smBody").innerHTML=rows;
  renderTerrain();
  ensureTerrain();
- document.getElementById("smAddr").textContent=document.getElementById("addrTitle").textContent;
- return {ft:totFt, lo:totLo, hi:totHi};
+ var addrNow=document.getElementById("addrTitle").textContent;
+ var meta=document.getElementById("smEstMeta");
+ if(meta){ meta.textContent="Estimate "+estimateNumber()+" \u00B7 "+estimateDateText(); }
+ var recap=document.getElementById("smRecap");
+ if(recap){ recap.textContent=addrNow+" \u00B7 "+totFt+" ft \u00B7 $"+totLo.toLocaleString()+" - $"+totHi.toLocaleString(); }
+ return {ft:totFt, lo:totLo, hi:totHi, point:totPoint};
 }
 document.getElementById("finishBtn").addEventListener("click",function(){
  buildSummary();
@@ -1133,6 +1200,18 @@ document.getElementById("finishBtn").addEventListener("click",function(){
 });
 document.getElementById("smClose").addEventListener("click",function(ev){
  ev.preventDefault(); document.getElementById("summaryModal").style.display="none";
+});
+window.__timeline=null;
+document.querySelectorAll(".tlchip").forEach(function(b){
+ b.addEventListener("click",function(){
+   window.__timeline=b.getAttribute("data-tl");
+   document.querySelectorAll(".tlchip").forEach(function(x){ x.classList.toggle("active", x===b); });
+ });
+});
+document.getElementById("smSaveToggle").addEventListener("click",function(ev){
+ ev.preventDefault();
+ var f=document.getElementById("smSaveForm");
+ f.style.display=(f.style.display==="block")?"none":"block";
 });
 document.getElementById("smSaveBtn").addEventListener("click",function(){
  var em=document.getElementById("smEmail").value.trim();
@@ -1151,19 +1230,24 @@ document.getElementById("smSaveBtn").addEventListener("click",function(){
 document.getElementById("smSendBtn").addEventListener("click",function(){
  var nm=document.getElementById("smName").value.trim();
  var ph=document.getElementById("smPhone").value.trim();
+ var em=document.getElementById("smSendEmail").value.trim();
  var done=document.getElementById("smSendDone");
  if(!nm || ph.replace(/\D/g,"").length<10){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your name and a mobile number so the contractor can reach you."; return; }
+ if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your email so we can send your copy of the estimate."; return; }
+ if(!window.__timeline){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="One more tap: tell us when you want this built, so your contractor can plan."; return; }
  var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
- window.FC.sendLead(nm,ph).then(function(ok){
+ window.FC.sendLead(nm,ph,em,window.__timeline).then(function(ok){
   btn.disabled=false;
   if(!ok){ done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
   var s=buildSummary();
   done.style.color="#1c2733";
   done.innerHTML="<b>Done.</b> Here is exactly what your contractor receives:<br>" +
+   "&middot; Fences Texas estimate "+estimateNumber()+" &middot; "+estimateDateText()+"<br>" +
    "&middot; Your drawing on your yard, "+s.ft+" ft in "+(points.length-1)+" runs<br>" +
    "&middot; Design: "+specText()+"<br>" +
    "&middot; "+gates.length+" gate"+(gates.length===1?"":"s")+" placed on the line<br>" +
-   "&middot; Estimate range you approved: $"+s.lo.toLocaleString()+" - $"+s.hi.toLocaleString()+"<br>" +
+   "&middot; Estimate you approved: $"+s.lo.toLocaleString()+" - $"+s.hi.toLocaleString()+"<br>" +
+   "&middot; Timeline: "+window.__timeline+"<br>" +
    (currentTerrain() ? "&middot; "+terrainLineText(currentTerrain())+"<br>" : "") +
    (window.__photoCount>0 ? "&middot; "+window.__photoCount+" photo"+(window.__photoCount>1?"s":"")+" of your current fence, showing condition and access<br>" : "") +
    "&middot; Your name and this number, and nothing else. Your number is never sold or shared with anyone else.";
@@ -1194,7 +1278,7 @@ document.getElementById("photoInput").addEventListener("change",function(ev){
 
 tryCdn(0);
 </script>
-<style>.dbtn.active{background:#2b6cb0 !important;color:#fff !important}</style>
+<style>.dbtn.active{background:#2b6cb0 !important;color:#fff !important}.tlchip{border:1.5px solid #c8d2da;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;color:#1c2733}.tlchip.active{background:#1c2733;color:#fff;border-color:#1c2733}</style>
 <script>
 window.__fence3dStarted=false;
 window.__initFence3D=function(){
@@ -1401,7 +1485,9 @@ window.FC = (function(){
    return { material: fenceMat, height_ft: window.DESIGN.height, style: window.DESIGN.style,
             spec: specText(), gates: gates.length, total_ft: snap.total_ft,
             band_lo: snap.band_lo, band_hi: snap.band_hi, segments: segs, bom: bom,
-            terrain: currentTerrain(), photos: window.__photoCount || 0 };
+            terrain: currentTerrain(), photos: window.__photoCount || 0,
+            timeline: lastTimeline,
+            estimate_number: (typeof estimateNumber === "function" ? estimateNumber() : null) };
  }
  function utm(){
    var p = new URLSearchParams(window.location.search);
@@ -1414,14 +1500,21 @@ window.FC = (function(){
    var cz = parseCityZip(addr);
    var band = money(snap.band_lo) + " - " + money(snap.band_hi);
    var dd = designDetails(snap);
+   var estNo = (typeof estimateNumber === "function") ? estimateNumber() : "";
+   var estDate = (typeof estimateDateText === "function") ? estimateDateText() : "";
    var msgLines = [
+     "Fences Texas",
+     "fencestexas.com · team@fencestexas.com",
+     "Estimate " + estNo + " · " + estDate,
+     "",
      "Fence Calculator project from fencestexas.com/fence-calculator.",
      "Design: " + dd.spec + ".",
      "Drawn on the homeowner's yard: " + snap.total_ft + " ft in " + Math.max(0, points.length-1) + " runs, " + snap.gates + " gate" + (snap.gates===1?"":"s") + ".",
      "Materials estimate: " + bomLine(computeBOM()) + "."
    ];
    if (dd.terrain) msgLines.push(terrainLineText(dd.terrain));
-   msgLines.push("Estimate range shown to the homeowner: " + band + ".");
+   if (lastTimeline) msgLines.push("Timeline: " + lastTimeline + ".");
+   msgLines.push("Estimate shown to the homeowner: " + band + ".");
    msgLines.push("Measured from the homeowner's drawing on aerial imagery. Verify exact measurements on site before work is scheduled.");
    var msg = msgLines.join("\n");
    var u = utm();
@@ -1453,6 +1546,7 @@ window.FC = (function(){
  }
 
  var savedEmail = "";
+ var lastTimeline = null;
  function saveLead(em){
    savedEmail = em;
    return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
@@ -1461,7 +1555,9 @@ window.FC = (function(){
      return ok;
    });
  }
- function sendLead(nm, ph){
+ function sendLead(nm, ph, em, tl){
+   if (em) savedEmail = em;
+   lastTimeline = tl || null;
    return terrainReady(6000).then(function(){ return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")); }).then(function(ok){
      window.__fcLastSend = ok ? "ok" : "error";
      if (ok) {
