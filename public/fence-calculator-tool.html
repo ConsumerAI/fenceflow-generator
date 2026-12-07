@@ -1,4 +1,5 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LeEdQkrAAAAAI1P7Tj_bNCck6aXpH9cZxFszIA2"></script>
 <title>Fence Calculator | Fences Texas</title>
 <meta name="description" content="Draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate. Free fence calculator from Fences Texas.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GRJ25LVL9R"></script>
@@ -82,7 +83,11 @@
    </div>
    <div id="smSaveDone" style="display:none;margin-top:8px;font-size:14px;color:#1e7d32;font-weight:600"></div>
   </div>
-  <div id="smPhotos" style="display:none;margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+  <div id="fcV2" style="display:none;margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+  <div style="font-size:13.5px;color:#1c2733;font-weight:600;margin-bottom:8px">One quick check so we know you are a person, then your estimate goes out.</div>
+  <div id="fcV2Widget"></div>
+ </div>
+ <div id="smPhotos" style="display:none;margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
    <div style="font-weight:700;font-size:15px">One more thing: see it in your backyard</div>
    <div style="font-size:13px;color:#4a5a68;margin-top:2px">Add photos of your fence as it stands now, and we will render this exact design into your actual yard and email you the finished views. If you sent your project to a contractor, the photos join their packet too, so they see the condition of your current fence before they visit.</div>
    <label for="photoInput" style="display:inline-block;margin-top:10px;background:#eef3f6;border:1.5px dashed #9db2c0;color:#1c2733;border-radius:9px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer">Add photos of your fence</label>
@@ -1454,6 +1459,96 @@ window.FC = (function(){
    }).then(function(r){ return r.ok; }).catch(function(){ return false; });
  }
 
+ // reCAPTCHA Enterprise parity with the main LeadForm (Dec 7, 2026).
+ // Same v3 site key, same "lead_submission" action, same verify-recaptcha
+ // Supabase Edge Function doing the server-side check with Google, same
+ // v2 checkbox fallback when the v3 verdict fails, and the verified
+ // token and server score ride on the lead row in the same columns
+ // LeadForm writes (recaptcha_v3_token, recaptcha_v3_score,
+ // recaptcha_v2_token). One deliberate difference: LeadForm's hook
+ // decides the v2 fallback from a client-side placeholder score, so its
+ // v2 challenge never actually renders; here the v2 challenge is driven
+ // by the server verdict, which is the check that counts.
+ // Enforcement is armed only on the production domain. The site key is
+ // registered to fencestexas.com, so execute() cannot succeed anywhere
+ // else (the vercel.app preview and the local sandbox included). Off the
+ // production domain the gate records itself as skipped and lets the
+ // submit through, which keeps the demo and the probes working without
+ // weakening production. On the production domain any failure closes
+ // the gate: no verification, no insert, exactly like LeadForm.
+ var RC_V3_KEY = "6LeEdQkrAAAAAI1P7Tj_bNCck6aXpH9cZxFszIA2";
+ var RC_V2_KEY = "6LcFewkrAAAAAA_wOLvhaJDi81i_-Y6_-ONwIpnz";
+ var RC_ENFORCE = /(^|\.)fencestexas\.com$/.test(window.location.hostname);
+ var rcResult = null;
+ window.__fcRecaptchaGate = "idle";
+ function rcWaitLoaded(){
+   return new Promise(function(resolve){
+     var tries = 0;
+     (function poll(){
+       if (window.grecaptcha && window.grecaptcha.enterprise && window.grecaptcha.enterprise.execute) return resolve(true);
+       if (++tries > 30) return resolve(false);
+       setTimeout(poll, 200);
+     })();
+   });
+ }
+ function rcVerify(body){
+   return fetch(SB_URL + "/functions/v1/verify-recaptcha", {
+     method: "POST",
+     headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+     body: JSON.stringify(body)
+   }).then(function(r){
+     return r.json().catch(function(){ return null; }).then(function(j){ return { status: r.status, body: j }; });
+   }).catch(function(){ return { status: 0, body: null }; });
+ }
+ function rcShowV2(){
+   return new Promise(function(resolve){
+     var wrap = document.getElementById("fcV2");
+     var slot = document.getElementById("fcV2Widget");
+     if (!wrap || !slot || !window.grecaptcha || !window.grecaptcha.enterprise) return resolve(null);
+     wrap.style.display = "block";
+     var wid = null;
+     try { wid = window.grecaptcha.enterprise.render(slot, { sitekey: RC_V2_KEY }); } catch(e) { return resolve(null); }
+     var tries = 0;
+     (function poll(){
+       var resp = "";
+       try { resp = window.grecaptcha.enterprise.getResponse(wid) || ""; } catch(e) {}
+       if (resp) { wrap.style.display = "none"; return resolve(resp); }
+       if (++tries > 300) { wrap.style.display = "none"; return resolve(null); }
+       setTimeout(poll, 1000);
+     })();
+   });
+ }
+ function fcRecaptcha(){
+   window.__fcRecaptchaGate = "called";
+   if (!RC_ENFORCE) {
+     window.__fcRecaptchaGate = "skipped-nonprod";
+     return Promise.resolve({ ok: true, skipped: true, v3Token: null, score: null, v2Token: null });
+   }
+   return rcWaitLoaded().then(function(loaded){
+     if (!loaded) return { ok: false, v3Token: null, score: null, v2Token: null };
+     return window.grecaptcha.enterprise.execute(RC_V3_KEY, { action: "lead_submission" }).then(function(token){
+       return rcVerify({ v3Token: token, v2Token: null }).then(function(res){
+         if (res.body && res.body.success) {
+           return { ok: true, v3Token: token, score: (typeof res.body.score === "number" ? res.body.score : null), v2Token: null };
+         }
+         return rcShowV2().then(function(v2Token){
+           if (!v2Token) return { ok: false, v3Token: token, score: null, v2Token: null };
+           return rcVerify({ v3Token: null, v2Token: v2Token }).then(function(res2){
+             if (res2.body && res2.body.success) return { ok: true, v3Token: token, score: (typeof res2.body.score === "number" ? res2.body.score : 1.0), v2Token: v2Token };
+             return { ok: false, v3Token: token, score: null, v2Token: v2Token };
+           });
+         });
+       });
+     });
+   }).then(function(out){
+     window.__fcRecaptchaGate = out.ok ? (out.skipped ? "skipped-nonprod" : "verified") : "blocked";
+     return out;
+   }).catch(function(){
+     window.__fcRecaptchaGate = "blocked";
+     return { ok: false, v3Token: null, score: null, v2Token: null };
+   });
+ }
+
  function addrText(){ var el = document.getElementById("addrTitle"); return el ? el.textContent.trim() : ""; }
  function parseCityZip(addr){
    var parts = addr.split(",").map(function(s){ return s.trim(); });
@@ -1527,7 +1622,10 @@ window.FC = (function(){
      "Estimated Cost Quote": band, estimate_shown: band,
      source_page: SOURCE_PAGE,
      utm_source: u.utm_source, utm_medium: u.utm_medium, utm_campaign: u.utm_campaign,
-     funnel_session_id: SID, furthest_stage: stage, design_details: dd
+     funnel_session_id: SID, furthest_stage: stage, design_details: dd,
+     recaptcha_v3_token: rcResult ? rcResult.v3Token : null,
+     recaptcha_v3_score: rcResult ? rcResult.score : null,
+     recaptcha_v2_token: rcResult ? rcResult.v2Token : null
    };
  }
 
@@ -1549,16 +1647,23 @@ window.FC = (function(){
  var lastTimeline = null;
  function saveLead(em){
    savedEmail = em;
-   return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
-     window.__fcLastSave = ok ? "ok" : "error";
-     if (ok) fireStage("S6", { email_captured: true });
-     return ok;
+   return fcRecaptcha().then(function(rc){
+     rcResult = rc;
+     if (!rc.ok) { window.__fcLastSave = "error"; return false; }
+     return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
+       window.__fcLastSave = ok ? "ok" : "error";
+       if (ok) fireStage("S6", { email_captured: true });
+       return ok;
+     });
    });
  }
  function sendLead(nm, ph, em, tl){
    if (em) savedEmail = em;
    lastTimeline = tl || null;
-   return terrainReady(6000).then(function(){ return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")); }).then(function(ok){
+   return fcRecaptcha().then(function(rc){
+     rcResult = rc;
+     if (!rc.ok) { window.__fcLastSend = "error"; return false; }
+     return terrainReady(6000).then(function(){ return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")); }).then(function(ok){
      window.__fcLastSend = ok ? "ok" : "error";
      if (ok) {
        fireStage("S7", { sent: true });
@@ -1568,6 +1673,7 @@ window.FC = (function(){
        }
      }
      return ok;
+     });
    });
  }
 
@@ -1593,7 +1699,8 @@ window.FC = (function(){
    } catch(e) {}
  }, 900);
 
- return { saveLead: saveLead, sendLead: sendLead, fireStage: fireStage,
+ return { saveLead: saveLead, sendLead: sendLead, fireStage: fireStage, verifyRecaptcha: fcRecaptcha,
+          recaptchaEnforced: function(){ return RC_ENFORCE; },
           sessionId: function(){ return SID; } };
 })();
 </script>
