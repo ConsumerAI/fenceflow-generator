@@ -922,6 +922,10 @@ const LeadForm = ({
                   <ArrowLeft className="h-3 w-3" /> Back to your estimate
                 </button>
 
+                <p className="text-center text-sm text-muted-foreground">
+                  Want to <a href="/fence-calculator" className="underline hover:text-texas-terracotta">design your fence</a> first instead?
+                </p>
+
                 <p className="text-center text-sm text-foreground mt-2">
                   Free. No obligation. {callLine}
                 </p>

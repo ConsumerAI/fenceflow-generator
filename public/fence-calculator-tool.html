@@ -1,0 +1,1707 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LeEdQkrAAAAAI1P7Tj_bNCck6aXpH9cZxFszIA2"></script>
+<title>Fence Calculator | Fences Texas</title>
+<meta name="description" content="Draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate. Free fence calculator from Fences Texas.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GRJ25LVL9R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GRJ25LVL9R',{send_page_view:false});</script>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:Arial,sans-serif}
+#c{position:absolute;inset:0}
+#hud{position:absolute;top:12px;left:12px;z-index:10;background:rgba(0,0,0,.68);color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.5;max-width:340px}
+#hud b{font-size:15px}
+#hud button{margin-top:8px;margin-right:6px;background:#f5b301;border:0;border-radius:6px;padding:8px 12px;font-weight:bold;cursor:pointer;font-size:13px}
+#hud button.secondary{background:#444;color:#fff}
+#readout{margin-top:8px;font-size:14px;color:#ffd75e;min-height:20px}
+#veil{position:absolute;inset:0;z-index:20;background:#0b1c2c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-direction:column;gap:10px}
+#err{position:absolute;inset:auto 12px 12px 12px;z-index:30;background:rgba(140,0,0,.88);color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+.drawing #c{cursor:crosshair}
+#fdAc .acItem{padding:12px 14px;cursor:pointer;border-top:1px solid #eef2f5;font-size:14.5px;line-height:1.4;color:#1c2733;-webkit-tap-highlight-color:transparent}
+#fdAc .acItem:first-child{border-top:0}
+#fdAc .acMain{font-weight:700}
+#fdAc .acSec{color:#7c8b98;font-size:13px}
+#fdAc .acItem.acActive,#fdAc .acItem:hover{background:#fdf3d7}
+
+@media (max-width:700px){
+ #hud{left:8px;right:8px;top:8px;max-width:none;padding:8px 10px;font-size:13px;max-height:64vh;overflow-y:auto}
+ #hudHelp{display:none}
+ #addrTitle{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.drawing #hud{max-height:none;overflow:visible}
+ body.drawing #segments,body.drawing #fenceCtl,body.drawing #changeAddrRow,body.drawing #imageryRow{display:none !important}
+ #finishBar{bottom:10px}
+ #finishBtn{padding:12px 26px !important;font-size:16px !important}
+}
+</style></head>
+<body><div id="c"></div>
+<div id="veil"><div>Loading your yard in 3D...</div><div style="font-size:13px;opacity:.75">Streaming Google's photorealistic model of your property</div></div>
+
+<div id="frontDoor" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,14,18,0.45)">
+ <div style="background:#fff;border-radius:16px;padding:28px 26px;max-width:420px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,0.35);color:#1c2733;font-family:inherit">
+  <div style="font-size:27px;font-weight:800;line-height:1.2">Draw your fence.<br>See your estimate.</div>
+  <div style="font-size:15px;color:#4a5a68;margin-top:10px;line-height:1.5">Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build.</div>
+  <div style="position:relative;margin-top:16px">
+  <input id="fdAddr" type="text" autocomplete="off" value="" placeholder="Your home address" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #c8d2da;border-radius:9px;font-size:15px">
+  <div id="fdAc" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #c8d2da;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.22);overflow:hidden;z-index:5"></div>
+  </div>
+  <button id="fdGo" style="width:100%;margin:12px 0 0;padding:13px;font-size:16px;font-weight:700;background:#f5b301;color:#1c2733;border:0;border-radius:9px;cursor:pointer">Design Your Fence</button>
+  <div style="font-size:12.5px;color:#7c8b98;margin-top:10px;text-align:center">No sign up. No Email. No Phone Number. See your estimate.</div>
+  <div id="fdErr" style="display:none;color:#b3261e;font-size:13px;margin-top:10px">We could not find that address. Check it and try again.</div>
+ </div>
+</div>
+
+<div id="finishBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:40">
+ <button id="finishBtn" style="background:#f5b301;color:#1c2733;font-size:17px;font-weight:800;border:0;border-radius:12px;padding:14px 34px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.4)">See my estimate</button>
+</div>
+<div id="summaryModal" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px">
+ <div style="background:#fff;border-radius:16px;padding:24px 24px 18px;max-width:450px;width:94%;color:#1c2733;box-shadow:0 18px 50px rgba(0,0,0,0.35)">
+  <div id="smBrand" style="border-bottom:2px solid #1c2733;padding-bottom:10px;margin-bottom:12px">
+   <div style="font-size:20px;font-weight:800">Fences Texas</div>
+   <div style="font-size:12.5px;color:#4a5a68">fencestexas.com &middot; team@fencestexas.com</div>
+   <div id="smEstMeta" style="font-size:12.5px;color:#4a5a68;margin-top:2px"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+   <div style="font-size:22px;font-weight:800">Your estimate</div>
+   <a href="#" id="smClose" style="color:#7c8b98;text-decoration:none;font-size:14px">Keep designing</a>
+  </div>
+  <div id="smRecap" style="font-size:13.5px;color:#4a5a68;margin-top:2px"></div>
+  <div id="smBody" style="margin-top:12px;font-size:14.5px;line-height:1.55"></div>
+  <div id="smSend" style="margin-top:18px;border-top:1px solid #e3e9ee;padding-top:14px">
+   <div style="font-weight:700;font-size:15px">Make it real</div>
+   <div style="font-size:13px;color:#4a5a68;margin-top:2px">One contractor in your area gets your drawing, measurements, and design.</div>
+   <div style="display:flex;gap:6px;margin-top:8px"><input id="smName" type="text" placeholder="Your name" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><input id="smPhone" type="tel" placeholder="Mobile number" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"></div>
+   <div style="font-size:12px;color:#4a5a68;margin-top:4px">Your contractor calls this number within one business day to schedule your free measurement. It goes to that one contractor only.</div>
+   <input id="smSendEmail" type="email" placeholder="Your email, for your copy of the estimate" style="width:100%;box-sizing:border-box;margin-top:8px;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px">
+   <div style="font-size:13.5px;color:#1c2733;margin-top:12px;font-weight:600">When do you want this built?</div>
+   <div id="smTimeline" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"><button type="button" class="tlchip" data-tl="As soon as possible">As soon as possible</button><button type="button" class="tlchip" data-tl="Within a month">Within a month</button><button type="button" class="tlchip" data-tl="1 to 3 months">1 to 3 months</button><button type="button" class="tlchip" data-tl="Just planning for now">Just planning for now</button></div>
+   <button id="smSendBtn" style="width:100%;margin-top:10px;background:#f5b301;color:#1c2733;border:0;border-radius:9px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Get my fence built</button>
+   <div style="font-size:12.5px;color:#4a5a68;margin-top:8px">Your estimate is yours. Take it to a fence company you already trust, or let us send it to a local fence company who's built more than 2,400 fences in DFW since 2020.</div>
+   <div id="smSendDone" style="display:none;margin-top:10px;font-size:14px;line-height:1.5"></div>
+  </div>
+  <div id="smSave" style="margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+   <a href="#" id="smSaveToggle" style="color:#1c2733;font-size:14.5px;font-weight:600">Email me my estimate</a>
+   <div style="font-size:12.5px;color:#7c8b98;margin-top:2px">We email you the estimate and your drawing. That is all we ever send unless you ask for more.</div>
+   <div id="smSaveForm" style="display:none;margin-top:8px">
+    <div style="display:flex;gap:6px"><input id="smEmail" type="email" placeholder="Your email" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><button id="smSaveBtn" style="background:#1c2733;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer">Send</button></div>
+   </div>
+   <div id="smSaveDone" style="display:none;margin-top:8px;font-size:14px;color:#1e7d32;font-weight:600"></div>
+  </div>
+  <div id="fcV2" style="display:none;margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+  <div style="font-size:13.5px;color:#1c2733;font-weight:600;margin-bottom:8px">One quick check so we know you are a person, then your estimate goes out.</div>
+  <div id="fcV2Widget"></div>
+ </div>
+ <div id="smPhotos" style="display:none;margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
+   <div style="font-weight:700;font-size:15px">One more thing: see it in your backyard</div>
+   <div style="font-size:13px;color:#4a5a68;margin-top:2px">Add photos of your fence as it stands now, and we will render this exact design into your actual yard and email you the finished views. If you sent your project to a contractor, the photos join their packet too, so they see the condition of your current fence before they visit.</div>
+   <label for="photoInput" style="display:inline-block;margin-top:10px;background:#eef3f6;border:1.5px dashed #9db2c0;color:#1c2733;border-radius:9px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer">Add photos of your fence</label>
+   <input id="photoInput" type="file" accept="image/*" multiple style="display:none">
+   <div id="photoThumbs" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div>
+   <div id="photoNote" style="font-size:12.5px;color:#7c8b98;margin-top:6px">One to four photos is plenty, one per side works best.</div>
+  </div>
+ </div>
+</div>
+<div id="hud" style="opacity:0;transition:opacity 0.6s"><b id="addrTitle">Your yard</b><br><span id="hudHelp">Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</span>
+<div id="changeAddrRow" style="margin-top:2px"><a href="#" id="changeAddr" style="color:#ffd75e;font-size:12px;text-decoration:underline">Not your house? Change address</a></div>
+<div><button id="drawBtn">Draw my fence line</button><button id="undoBtn" class="secondary">Undo last point</button><button id="clearBtn" class="secondary">Clear</button></div>
+<div id="imageryRow"><button id="imageryBtn" class="secondary" style="font-size:11px;padding:5px 9px;opacity:.85">Flat satellite</button></div>
+<div id="fb3dNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">3D is not available at this address yet. You are drawing on the latest satellite view.</div>
+<div id="readout"></div><div id="segments" style="margin-top:4px;font-size:13px;line-height:1.45;color:#fff"></div><div id="designPanel" style="display:none;margin-top:10px;background:#f4f6f7;border-radius:10px;padding:8px;color:#222;max-width:316px">
+<div style="font-weight:700;font-size:14px;margin:2px 2px 6px">Design your fence</div>
+<canvas id="fenceCanvas" width="300" height="200" style="width:300px;height:200px;border-radius:8px;background:#e9edf0;cursor:grab"></canvas>
+<div style="display:flex;gap:4px;margin-top:8px">
+<button data-dmat="cedar" class="dbtn" style="margin:0;flex:1">Cedar</button>
+<button data-dmat="pine" class="dbtn" style="margin:0;flex:1">Pine</button>
+<button data-dmat="iron" class="dbtn" style="margin:0;flex:1">Iron</button>
+</div>
+<div style="display:flex;gap:4px;margin-top:4px">
+<button data-dh="6" class="dbtn" style="margin:0;flex:1">6 ft</button>
+<button data-dh="7" class="dbtn" style="margin:0;flex:1">7 ft</button>
+<button data-dh="8" class="dbtn" style="margin:0;flex:1">8 ft</button>
+</div>
+<div id="styleRow" style="display:flex;gap:4px;margin-top:4px">
+<button data-ds="side" class="dbtn" style="margin:0;flex:1">Side by side</button>
+<button data-ds="board" class="dbtn" style="margin:0;flex:1">Board on board</button>
+<button data-ds="shadow" class="dbtn" style="margin:0;flex:1">Shadowbox</button>
+<button data-ds="horizontal" class="dbtn" style="margin:0;flex:1">Horizontal</button>
+</div>
+<div style="font-size:11px;color:#666;margin-top:6px">Design preview. Final options and pricing confirmed on your official estimate.</div>
+</div>
+<div id="fenceCtl" style="display:none;margin-top:6px">
+ <button id="fenceBtn">See your new fence</button><button id="gateBtn" class="secondary">Add a gate</button>
+ <div style="margin-top:6px">
+  <button class="secondary matBtn" data-mat="cedar">Cedar</button><button class="secondary matBtn" data-mat="pine">Pine</button><button class="secondary matBtn" data-mat="iron">Iron</button>
+ </div>
+</div>
+<div id="hint" style="font-size:12px;opacity:.8"></div></div>
+<div id="err"></div>
+<script>
+var CDNS=[
+ "https://cdn.jsdelivr.net/npm/cesium@1.118.2/Build/Cesium/",
+ "https://unpkg.com/cesium@1.118.2/Build/Cesium/",
+ "https://cdnjs.cloudflare.com/ajax/libs/cesium/1.118.2/"
+];
+function loadCss(href){var l=document.createElement("link");l.rel="stylesheet";l.href=href;document.head.appendChild(l);}
+function tryCdn(i){
+ if(i>=CDNS.length){showErr("Cesium library failed to load from all CDNs.");return;}
+ var base=CDNS[i]; loadCss(base+"Widgets/widgets.css");
+ var s=document.createElement("script"); s.src=base+"Cesium.js";
+ s.onload=function(){start(base);}; s.onerror=function(){tryCdn(i+1);};
+ document.head.appendChild(s);
+}
+function showErr(m){var e=document.getElementById("err");e.textContent=m;e.style.display="block";}
+var viewer,tileset,handler;
+var IS_MOBILE=false;
+try{ IS_MOBILE=!!(window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 700px)").matches)); }catch(e){ IS_MOBILE=(window.innerWidth<=700); }
+window.__isMobile=IS_MOBILE;
+var drawing=false,dragging=null;
+var points=[]; // Cartesian3
+var pointEntities=[],lineEntity=null;
+function start(base){
+ try{
+ window.CESIUM_BASE_URL=base;
+ Cesium.Ion.defaultAccessToken="";
+ viewer=new Cesium.Viewer("c",{timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,baseLayer:false});
+ try{ viewer.resolutionScale=Math.min(window.devicePixelRatio||1,2); }catch(e){}
+ viewer.clock.currentTime=Cesium.JulianDate.fromIso8601("2026-12-02T18:30:00Z");
+ if(viewer.scene.globe){viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString("#77815f");}
+ var ctl=viewer.scene.screenSpaceCameraController;
+ ctl.minimumZoomDistance=25; ctl.maximumZoomDistance=500;
+ ctl.enableRotate=false; ctl.enableTilt=false;
+ Cesium.createGooglePhotorealistic3DTileset("AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc",{maximumScreenSpaceError:(IS_MOBILE?12:6),cacheBytes:268435456,maximumCacheOverflowBytes:134217728}).then(function(ts){
+   tileset=ts; viewer.scene.primitives.add(ts);
+   window.__tileFailedCount=0;
+   ts.tileFailed.addEventListener(function(){ window.__tileFailedCount++; });
+   // Olive-void safety net (F6): after a flight anchors, give the tileset about
+   // 7 seconds to settle at lot level. If allTilesLoaded never fired for this
+   // flight, or tile failures piled up, drop to the flat satellite stage and
+   // say so once, quietly. Fires at most once per flight, never mid-draw.
+   var fbTimer=null;
+   function scheduleTileFallback(seq,delayMs){
+     if(fbTimer){ clearTimeout(fbTimer); fbTimer=null; }
+     fbTimer=setTimeout(function(){
+       fbTimer=null;
+       try{
+         if(seq!==window.__flightSeq){ return; }
+         if(window.__fbFiredSeq===seq){ return; }
+         if(imageryMode!=="3d"){ return; }
+         if(drawing||gateMode){ return; }
+         var fails=(window.__tileFailedCount||0)-(window.__flightFailBase||0);
+         if(window.__flightTilesLoaded && fails<=10){ return; }
+         if(!window.TARGET){ return; }
+         var dist=Cesium.Cartesian3.distance(viewer.camera.positionWC,Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0));
+         if(!(dist<250)){ return; }
+         window.__fbFiredSeq=seq;
+         var note=document.getElementById("fb3dNote");
+         if(note){ note.style.display="block"; }
+         setImageryMode("esri");
+       }catch(e){}
+     },(typeof delayMs==="number"?delayMs:7000));
+   }
+   window.__scheduleTileFallback=scheduleTileFallback;
+   window.TARGET={lat:32.9342,lng:-97.2296};
+   window.frameHouse=function(lat,lng,high){
+     window.TARGET={lat:lat,lng:lng};
+     if(high){ viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(lng,lat-0.0225,1500),
+       orientation:{heading:Cesium.Math.toRadians(0),pitch:Cesium.Math.toRadians(-55),roll:0}}); }
+     var fly=function(){
+       try{
+         // Cesium 1.118 flyTo returns void (no promise), so anchoring hangs off its
+         // complete/cancel callbacks, guarded by a flight sequence number so a stale
+         // anchor from an earlier flight can never fire over a newer one. The camera
+         // transform is reset to identity first: anchoring while a tween is still
+         // running (or flying with a previous house's anchor frame still active)
+         // lets the tween drag the camera through the tile field, which is the
+         // shredded-stripes view. Anchor exactly when the flight ends, however it ends.
+         var seq=(window.__flightSeq=(window.__flightSeq||0)+1);
+         try{ viewer.camera.cancelFlight(); }catch(e){}
+         try{ viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY); }catch(e){}
+         window.__flying=true;
+         window.__flightTilesLoaded=false;
+         window.__flightFailBase=window.__tileFailedCount||0;
+         var fnote=document.getElementById("fb3dNote"); if(fnote){ fnote.style.display="none"; }
+         var anchored=false;
+         var anchor=function(){
+           if(anchored||seq!==window.__flightSeq){ return; }
+           anchored=true; window.__flying=false;
+           try{
+             var center=Cesium.Cartesian3.fromDegrees(lng,lat,0);
+             var enu=Cesium.Transforms.eastNorthUpToFixedFrame(center);
+             viewer.camera.lookAtTransform(enu,new Cesium.HeadingPitchRange(Cesium.Math.toRadians(0),Cesium.Math.toRadians(-42),55));
+             window.ORBIT={h:0,p:-42};
+           }catch(e){}
+           handControlBack();
+           scheduleTileFallback(seq);
+         };
+         viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(lng,lat-0.000367,36.8),
+           orientation:{heading:Cesium.Math.toRadians(0),pitch:Cesium.Math.toRadians(-42),roll:0},duration:4.0,
+           complete:anchor,cancel:anchor});
+         setTimeout(anchor,20000);
+       }catch(e){ window.__flying=false; }
+     };
+     return fly;
+   };
+   var fly0=window.frameHouse(32.9342,-97.2296,true);
+   var handControlBack=function(){
+     try{
+       var c=viewer.scene.screenSpaceCameraController;
+       c.enableRotate=false; c.enableTilt=false;
+       c.enableTranslate=true; c.enableZoom=true; c.enableLook=true; c.enableInputs=true;
+     }catch(e){}
+   };
+   var flyIn=fly0;
+   window.__pendingFly=function(){ flyIn(); };
+   var veilDone=false;
+   ts.allTilesLoaded.addEventListener(function(){ window.__flightTilesLoaded=true; if(!veilDone){veilDone=true; document.getElementById("veil").style.display="none";} });
+   setTimeout(function(){ if(!veilDone){veilDone=true; document.getElementById("veil").style.display="none";} },45000);
+   setupDrawing(); wireFence(); setupOrbit();
+ }).catch(function(e){showErr("3D tiles failed to load: "+e); document.getElementById("veil").style.display="none";});
+ }catch(e){showErr("Viewer error: "+e);}
+}
+function pickGround(movement){
+ var pos=null;
+ try{ pos=viewer.scene.pickPosition(movement.endPosition||movement.position); }catch(e){}
+ if(!pos){
+   var ray=viewer.camera.getPickRay(movement.endPosition||movement.position);
+   pos=viewer.scene.globe.pick(ray,viewer.scene);
+ }
+ return pos||null;
+}
+function totalFeet(){
+ var ft=0;
+ for(var i=1;i<points.length;i++){
+   var g=new Cesium.EllipsoidGeodesic(
+     Cesium.Cartographic.fromCartesian(points[i-1]),
+     Cesium.Cartographic.fromCartesian(points[i]));
+   ft+=g.surfaceDistance*3.28084;
+ }
+ return ft;
+}
+var underlayEntity=null;
+function syncPanelVisibility(){
+ var dp=document.getElementById("designPanel"); if(!dp){return;}
+ document.body.classList.toggle("drawing", !!(drawing || gateMode));
+ var show=points.length>1 && !drawing && !gateMode;
+ dp.style.display=show?"block":"none";
+ var fb=document.getElementById("finishBar"); if(fb){ fb.style.display=show?"block":"none"; }
+ if(show && window.__initFence3D){ window.__initFence3D(); }
+}
+function refreshLine(){
+ if(lineEntity){viewer.entities.remove(lineEntity);lineEntity=null;}
+ if(underlayEntity){viewer.entities.remove(underlayEntity);underlayEntity=null;}
+ if(points.length>1){
+   underlayEntity=viewer.entities.add({polyline:{positions:points.slice(),width:15,
+     material:new Cesium.ColorMaterialProperty(Cesium.Color.BLACK.withAlpha(0.55)),
+     clampToGround:false,arcType:Cesium.ArcType.NONE}});
+   lineEntity=viewer.entities.add({polyline:{positions:points.slice(),width:8,
+     material:new Cesium.PolylineGlowMaterialProperty({glowPower:0.35,color:Cesium.Color.fromCssColorString("#ffd75e")}),
+     clampToGround:false,arcType:Cesium.ArcType.NONE}});
+ }
+ var ro=document.getElementById("readout");
+ var segDiv=document.getElementById("segments");
+ if(points.length>1){
+   ro.textContent=priceText();
+   var rate=priceRate();
+   var rows="";
+   for(var i=1;i<points.length;i++){
+     var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
+     var ft=g.surfaceDistance*3.28084; var rft=Math.round(ft);
+     var sb=estimateBand(rft*rate);
+     rows+="<div><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence &nbsp;<span style='color:#ffd75e'>$"+sb.lo.toLocaleString()+" - $"+sb.hi.toLocaleString()+"</span></div>";
+   }
+   if(gates.length){ var gb=estimateBand(gates.length*gatePrice()); rows+="<div><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &nbsp;<span style='color:#ffd75e'>$"+gb.lo.toLocaleString()+" - $"+gb.hi.toLocaleString()+"</span></div>"; }
+   segDiv.innerHTML=rows;
+ } else { segDiv.innerHTML=""; }
+ syncPanelVisibility();
+ if(points.length===1){ ro.textContent="First corner set. Click the next corner."; }
+ else if(points.length===0){ ro.textContent=""; }
+}
+function addPoint(cart){
+ points.push(cart); if(window.updateHint){updateHint();}
+ var idx=points.length-1;
+ var ent=viewer.entities.add({position:cart,
+   point:{pixelSize:17,color:Cesium.Color.fromCssColorString("#ffd75e"),outlineColor:Cesium.Color.BLACK,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY},
+   label:{text:String(idx+1),font:"bold 11px Arial",fillColor:Cesium.Color.BLACK,pixelOffset:new Cesium.Cartesian2(0,-2),disableDepthTestDistance:Number.POSITIVE_INFINITY,show:false}});
+ pointEntities.push(ent);
+ refreshLine();
+}
+function setupDrawing(){
+ handler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+ handler.setInputAction(function(click){
+   if(dragging){return;}
+   if(!drawing){return;}
+   var cart=pickGround(click);
+   if(cart){addPoint(cart);}
+ },Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ handler.setInputAction(function(down){
+   if(drawing){return;}
+   var picked=viewer.scene.pick(down.position);
+   if(picked&&picked.id&&pointEntities.indexOf(picked.id)>=0){
+     dragging=picked.id; window.__draggingPoint=true;
+     viewer.scene.screenSpaceCameraController.enableRotate=false;
+     viewer.scene.screenSpaceCameraController.enableTranslate=false;
+     viewer.scene.screenSpaceCameraController.enableZoom=false;
+   }
+ },Cesium.ScreenSpaceEventType.LEFT_DOWN);
+ handler.setInputAction(function(move){
+   if(!dragging){return;}
+   var cart=pickGround(move);
+   if(cart){
+     var idx=pointEntities.indexOf(dragging);
+     if(idx>=0){points[idx]=cart;dragging.position=cart;refreshLine();}
+   }
+ },Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+ handler.setInputAction(function(){
+   if(dragging){
+     dragging=null; window.__draggingPoint=false;
+     viewer.scene.screenSpaceCameraController.enableRotate=(imageryMode!=="esri");
+     viewer.scene.screenSpaceCameraController.enableTranslate=true;
+     viewer.scene.screenSpaceCameraController.enableZoom=true;
+   }
+ },Cesium.ScreenSpaceEventType.LEFT_UP);
+ document.getElementById("drawBtn").addEventListener("click",function(){
+   drawing=!drawing;
+   document.body.classList.toggle("drawing",drawing); window.__drawing=drawing;
+   this.textContent=drawing?"Done drawing":"Draw my fence line";
+   setImageryMode(drawing?"esri":"3d");
+   updateHint(); syncPanelVisibility();
+ });
+ window.updateHint=function(){
+   var h=document.getElementById("hint");
+   if(!drawing){h.innerHTML=points.length>1?"Drag any dot to fine-tune it. Your line stays put from every angle.":"";return;}
+   var small=window.innerWidth<700;
+   if(points.length===0){h.innerHTML=small?"<b>Step 1:</b> Tap one corner of your fence to start.":"<b>Step 1:</b> Start at one corner of your fence and click it. A good start is where the fence meets your house, or a back corner.";}
+   else{h.innerHTML=small?"<b>Step 2:</b> Tap the next corner, walking the line around your yard in order.":"<b>Step 2:</b> Now click the NEXT corner along the fence, walking the line around your yard in order. Do not jump across the yard or the line will cut through the house. Wrong click? Undo last point.";}
+ };
+ var ib=document.getElementById("imageryBtn");
+ if(ib){ ib.addEventListener("click",function(){ setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
+ document.getElementById("clearBtn").addEventListener("click",function(){
+   points=[]; pointEntities.forEach(function(e){viewer.entities.remove(e);}); pointEntities=[]; gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
+   refreshLine(); updateHint();
+ });
+ document.getElementById("undoBtn").addEventListener("click",function(){
+   if(points.length===0){return;}
+   points.pop();
+   var e=pointEntities.pop(); if(e){viewer.entities.remove(e);}
+   refreshLine(); updateHint();
+ });
+}
+
+
+var gateMode=false, gates=[], gateEntities=[];
+function nearestOnLine(cart){
+ var best=null,bestD=1e12;
+ for(var i=1;i<points.length;i++){
+   var a=points[i-1],b=points[i];
+   var ab=Cesium.Cartesian3.subtract(b,a,new Cesium.Cartesian3());
+   var t=Cesium.Cartesian3.dot(Cesium.Cartesian3.subtract(cart,a,new Cesium.Cartesian3()),ab)/Cesium.Cartesian3.dot(ab,ab);
+   t=Math.max(0,Math.min(1,t));
+   var proj=Cesium.Cartesian3.add(a,Cesium.Cartesian3.multiplyByScalar(ab,t,new Cesium.Cartesian3()),new Cesium.Cartesian3());
+   var d=Cesium.Cartesian3.distance(cart,proj);
+   if(d<bestD){bestD=d;best=proj;}
+ }
+ return {point:best,dist:bestD};
+}
+function addGate(cart){
+ var near=nearestOnLine(cart);
+ if(!near.point||near.dist>9){document.getElementById("hint").textContent="Click on or right next to your fence line to place the gate.";return;}
+ gates.push(near.point);
+ var ent=viewer.entities.add({position:near.point,
+   point:{pixelSize:15,color:Cesium.Color.fromCssColorString("#4da3ff"),outlineColor:Cesium.Color.WHITE,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY},
+   label:{text:"GATE",font:"bold 10px Arial",fillColor:Cesium.Color.WHITE,pixelOffset:new Cesium.Cartesian2(0,-20),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
+ gateEntities.push(ent);
+ refreshLine();
+}
+function priceText(){
+ var ft=Math.round(totalFeet());
+ var band=estimateBand(ft*priceRate()+gates.length*gatePrice()); var lo=band.lo, hi=band.hi;
+ var matName=fenceMat.charAt(0).toUpperCase()+fenceMat.slice(1);
+ var spec = fenceMat==="iron" ? "" : ", "+window.DESIGN.height+" ft, "+({side:"side by side",board:"board on board",shadow:"shadowbox",horizontal:"horizontal"})[window.DESIGN.style];
+ if(fenceMat==="iron"){ spec=", "+window.DESIGN.height+" ft"; }
+ return "Your fence line: "+ft+" ft"+(gates.length?" + "+gates.length+" gate"+(gates.length>1?"s":""):"")+" | "+matName+spec+" estimate: $"+lo.toLocaleString()+" - $"+hi.toLocaleString();
+}
+
+var fenceOn=false, fenceMat="cedar", fenceEntities=[];
+window.DESIGN={height:6,style:"side"};
+// ---- Pricing: the installation partner's real Price Sheet retail rates
+// (Fence Fanatics cost calculator, received Dec 7, 2026). This replaces
+// the placeholder rate card (Cedar $50-90, Pine $30-40, Iron $40-60 per
+// foot) and the placeholder design factors (7 ft x1.10, 8 ft x1.20,
+// board on board x1.18, shadowbox x1.12), all retired.
+// Base rates, dollars per linear foot, from his Price Sheet:
+//   Pine  side by side:    6 ft $34, 8 ft $44
+//   Cedar side by side:    6 ft $42, 8 ft $55
+//   Cedar board on board:  6 ft $50, 8 ft $65
+// Assumptions, under the Dec 7, 2026 assumption policy (closest equivalent
+// in his book, logged here, no questions to the partner):
+//   A1 Pine board on board has no row in his book: Pine SBS plus the Cedar
+//      BOB delta (+$8 at 6 ft, +$10 at 8 ft) gives $42 and $54.
+//   A2 The 7 ft row is the midpoint of his 6 and 8 ft rows for the same
+//      material and style (his book has no 7 ft row).
+//   A3 Shadowbox is SBS plus half the BOB delta for that material/height.
+//   A4 Horizontal prices at the BOB rate for the same material and height.
+//   A5 Iron 7 ft ($56) and 8 ft ($62) extrapolate his 4/5/6 ft rows
+//      ($37/$44/$50) at +$6 per added foot. The design panel offers only
+//      6, 7, and 8 ft, so his 4 and 5 ft iron rows are not reachable here.
+//   Iron has no style variants: the style choice never moves the iron rate.
+// Gates: wood walk gate $300 each, iron gate $400 each (his sheet; the
+// iron figure is his pool gate price). These replace the $500 placeholder.
+// Display: a point estimate (footage times rate, plus gates) shown as a
+// tight band, point x 0.95 to point x 1.05, rounded to whole dollars. The
+// displayed total band is the sum of the per-side bands plus the gate
+// band, so the itemized lines reconcile to the total. Cap ($6/LF, cedar)
+// and prestain ($6/LF) are on his sheet but the tool has no toggles for
+// them, so they are not priced in this pass. Slope stays measured, never
+// priced: his book has no slope adder. The on-site verification honesty
+// line is unchanged.
+var PRICE_BOOK={
+ cedar:{side:{6:42,7:48.5,8:55},board:{6:50,7:57.5,8:65},shadow:{6:46,7:53,8:60},horizontal:{6:50,7:57.5,8:65}},
+ pine:{side:{6:34,7:39,8:44},board:{6:42,7:48,8:54},shadow:{6:38,7:43.5,8:49},horizontal:{6:42,7:48,8:54}},
+ iron:{6:50,7:56,8:62}
+};
+function priceRate(){
+ if(fenceMat==="iron"){ return PRICE_BOOK.iron[window.DESIGN.height]; }
+ return PRICE_BOOK[fenceMat][window.DESIGN.style][window.DESIGN.height];
+}
+function gatePrice(){ return fenceMat==="iron" ? 400 : 300; }
+function estimateBand(point){ return {point:point, lo:Math.round(point*0.95), hi:Math.round(point*1.05)}; }
+function estimateNumber(){
+ if(window.__estNo){ return window.__estNo; }
+ var d=new Date();
+ function p2(n){ return (n<10?"0":"")+n; }
+ var suffix="";
+ try { if(window.FC && window.FC.sessionId){ suffix=window.FC.sessionId().replace(/[^A-Za-z0-9]/g,"").slice(0,4).toUpperCase(); } } catch(e) {}
+ if(suffix.length<4){ suffix=String(Math.floor(1000+Math.random()*9000)); }
+ window.__estNo="FT-"+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+"-"+suffix;
+ return window.__estNo;
+}
+function estimateDateText(){
+ return new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+}
+function woodTexture(base, seam, bar){
+ var cv=document.createElement("canvas"); cv.width=256; cv.height=128;
+ var g=cv.getContext("2d");
+ g.fillStyle=base; g.fillRect(0,0,256,128);
+ if(bar){ // iron: dark bars with gaps
+   g.fillStyle="rgba(0,0,0,0)"; g.clearRect(0,0,256,128);
+   g.fillStyle=base;
+   for(var x=4;x<256;x+=24){ g.fillRect(x,10,7,118); }
+   g.fillRect(0,10,256,7); g.fillRect(0,58,256,6);
+   return cv;
+ }
+ for(var x=0;x<256;x+=32){ // pickets
+   var sh=Math.floor(Math.random()*14)-7;
+   g.fillStyle="rgba("+(sh>0?255:0)+","+(sh>0?240:0)+","+(sh>0?200:0)+","+Math.abs(sh)/160+")";
+   g.fillRect(x,0,32,128);
+   g.fillStyle=seam; g.fillRect(x,0,2,128);
+   g.fillStyle="rgba(0,0,0,.18)"; g.fillRect(0,42,256,3); g.fillRect(0,88,256,3);
+ }
+ return cv;
+}
+function fenceMaterial(){
+ if(fenceMat==="iron"){
+   return new Cesium.ImageMaterialProperty({image:woodTexture("#23272b","#000",true),repeat:new Cesium.Cartesian2(points.length*3,1),transparent:true});
+ }
+ if(fenceMat==="pine"){
+   return new Cesium.ImageMaterialProperty({image:woodTexture("#c8a86a","#8a6f3c",false),repeat:new Cesium.Cartesian2(points.length*6,1)});
+ }
+ return new Cesium.ImageMaterialProperty({image:woodTexture("#a4743c","#6e4c22",false),repeat:new Cesium.Cartesian2(points.length*6,1)});
+}
+function clearFence(){ fenceEntities.forEach(function(e){viewer.entities.remove(e);}); fenceEntities=[]; }
+function buildFence(){
+ clearFence();
+ if(!fenceOn||points.length<2){return;}
+ var maxH=[],minH=[];
+ points.forEach(function(pt){
+   var c=Cesium.Cartographic.fromCartesian(pt);
+   maxH.push(c.height+1.83); minH.push(c.height-0.25);
+ });
+ fenceEntities.push(viewer.entities.add({wall:{
+   positions:points.slice(), maximumHeights:maxH, minimumHeights:minH,
+   material:fenceMaterial(),
+   outline:true, outlineColor:Cesium.Color.BLACK.withAlpha(0.35)
+ }}));
+}
+var _refresh=refreshLine;
+refreshLine=function(){ _refresh(); document.getElementById("fenceCtl").style.display=points.length>1?"block":"none"; buildFence(); };
+
+// v17: Esri flat imagery mode, segment labels, post markers, materials (BOM) engine.
+// Counts only: pricing comes from the footage x Price Sheet rate (see
+// PRICE_BOOK above), never from these counts.
+var imageryMode="3d", esriLayer=null;
+function setImageryMode(m){
+ if(!viewer){return;}
+ if(window.__flying){ // taking over the camera: retire any in-flight fly-to first,
+   window.__flightSeq=(window.__flightSeq||0)+1; window.__flying=false; // so its anchor can never fire late
+   try{ viewer.camera.cancelFlight(); }catch(e){}
+ }
+ var btn=document.getElementById("imageryBtn");
+ var ctl=viewer.scene.screenSpaceCameraController;
+ if(m==="esri"){
+   var needCam=(imageryMode!=="esri");
+   imageryMode="esri"; window.__imageryMode="esri";
+   if(tileset){tileset.show=false;}
+   if(!esriLayer){
+     esriLayer=viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+       url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+       maximumLevel:19, credit:"Esri World Imagery"
+     }));
+   } else { esriLayer.show=true; }
+   if(btn){btn.style.background="#2b6cb0";btn.style.color="#fff";btn.textContent="Back to 3D view";}
+   // Flat stage: pan and zoom only, no tilt or rotate, camera straight down over the house.
+   ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=false;
+   ctl.enableTranslate=true; ctl.enableZoom=true; ctl.enableInputs=true;
+   ctl.minimumZoomDistance=10;
+   setupFlatPan();
+   if(needCam && window.TARGET){
+     var h=110;
+     try{ h=Cesium.Cartesian3.distance(viewer.camera.positionWC,Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0)); }catch(e){}
+     h=Math.max(70,Math.min(160,h));
+     viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+     viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,h),
+       orientation:{heading:0,pitch:Cesium.Math.toRadians(-89.9),roll:0}});
+   }
+ } else {
+   var wasFlat=(imageryMode==="esri");
+   imageryMode="3d"; window.__imageryMode="3d";
+   if(tileset){tileset.show=true;}
+   if(esriLayer){esriLayer.show=false;}
+   if(btn){btn.style.background="";btn.style.color="";btn.textContent="Flat satellite";}
+   var fn2=document.getElementById("fb3dNote"); if(fn2){ fn2.style.display="none"; }
+   ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=true;
+   ctl.enableTranslate=true; ctl.enableZoom=true; ctl.enableInputs=true;
+   ctl.minimumZoomDistance=25;
+   if(wasFlat){ applyOrbit(); }
+ }
+}
+// Flat stage pan: Cesium's 3D camera controller has no left-drag pan with rotate
+// disabled, so flat mode pans by gluing the picked ground point to the cursor.
+// Drags under the 5 px click tolerance stay clicks, so drawing is unaffected.
+var flatPanHandler=null, flatPanAnchor=null, flatPanStart=null;
+function setupFlatPan(){
+ if(flatPanHandler||!viewer){return;}
+ flatPanHandler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+ flatPanHandler.setInputAction(function(down){
+   if(imageryMode!=="esri"||dragging){flatPanAnchor=null;return;}
+   flatPanStart=down.position; flatPanAnchor=pickGround(down);
+ },Cesium.ScreenSpaceEventType.LEFT_DOWN);
+ flatPanHandler.setInputAction(function(move){
+   if(imageryMode!=="esri"||!flatPanAnchor||dragging){return;}
+   var dx=move.endPosition.x-flatPanStart.x, dy=move.endPosition.y-flatPanStart.y;
+   if(dx*dx+dy*dy<=25){return;}
+   var cur=pickGround(move);
+   if(!cur){return;}
+   var delta=Cesium.Cartesian3.subtract(flatPanAnchor,cur,new Cesium.Cartesian3());
+   viewer.camera.position=Cesium.Cartesian3.add(viewer.camera.position,delta,new Cesium.Cartesian3());
+ },Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+ flatPanHandler.setInputAction(function(){ flatPanAnchor=null; },Cesium.ScreenSpaceEventType.LEFT_UP);
+ document.addEventListener("mouseup",function(){ flatPanAnchor=null; });
+}
+function segFeet(i){
+ var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
+ return g.surfaceDistance*3.28084;
+}
+function computeBOM(){
+ var bom={posts:0,rails:0,pickets:0,boards:0,panels:0,concrete:0,gates:gates.length,sections:0,courses:0,runs:[],
+   postKinds:{line:0,corner:0,end:0,gate:0},screws:0,brackets:0,caps:0,gateKits:0,
+   picketsTotal:0,boardsTotal:0,crewHours:0,totalFt:0};
+ if(points.length<2){return bom;}
+ var style=window.DESIGN.style, H=window.DESIGN.height;
+ var totSections=0, totPanels=0;
+ var runUnits=[];
+ for(var i=1;i<points.length;i++){
+   var ft=segFeet(i); var run={ft:ft};
+   bom.totalFt+=ft;
+   if(fenceMat==="iron"){
+     run.panels=Math.ceil(ft/8); runUnits.push(run.panels); totPanels+=run.panels;
+   } else if(style==="horizontal"){
+     run.sections=Math.ceil(ft/6); runUnits.push(run.sections); totSections+=run.sections;
+     bom.courses=Math.ceil((H*12)/5.5);
+     run.boards=bom.courses*Math.ceil(ft/16); bom.boards+=run.boards;
+   } else {
+     run.sections=Math.ceil(ft/8); runUnits.push(run.sections); totSections+=run.sections;
+     var cov= style==="board"?4.0 : style==="shadow"?3.0 : 5.5;
+     run.pickets=Math.ceil((ft*12)/cov); bom.pickets+=run.pickets;
+   }
+   bom.runs.push(run);
+ }
+ if(fenceMat==="iron"){
+   bom.panels=totPanels; bom.posts=totPanels+(points.length-1);
+ } else {
+   bom.sections=totSections; bom.posts=totSections+1;
+   if(style!=="horizontal"){ bom.rails=totSections*(H===8?3:2); }
+ }
+ bom.concrete=bom.posts*2;
+ // Waste allowance: the order counts for pickets and boards carry +5%, rounded up.
+ // bom.pickets and bom.boards stay the installed counts; the totals are what you order.
+ bom.picketsTotal=Math.ceil(bom.pickets*1.05);
+ bom.boardsTotal=Math.ceil(bom.boards*1.05);
+ // Fasteners, from the installed counts.
+ if(fenceMat==="iron"){ bom.brackets=bom.panels*2; }
+ else if(style==="horizontal"){ bom.screws=Math.ceil((bom.boards*3*2)/50)*50; }
+ else { bom.screws=Math.ceil((bom.pickets*(H===8?3:2)*2)/50)*50; }
+ bom.caps=bom.posts;
+ bom.gateKits=bom.gates;
+ bom.crewHours=Math.round((bom.totalFt*0.3+bom.gates*2)*10)/10;
+ bom.postKinds=classifyPosts(runUnits);
+ return bom;
+}
+// Post classification. Every post position in the existing count gets exactly one
+// kind, so the kinds always sum to bom.posts. Wood runs share the post at a shared
+// vertex (the existing +1 total), so a corner vertex is one post. Iron runs count
+// panels + 1 posts per run with no sharing, so a corner vertex carries two posts,
+// one ending each run. Precedence: gate posts override corner and end posts.
+function classifyPosts(runUnits){
+ var kinds={line:0,corner:0,end:0,gate:0};
+ var nRuns=runUnits.length;
+ if(!nRuns||points.length<2){return kinds;}
+ var iron=(fenceMat==="iron");
+ var starts=[], acc=0;
+ for(var r=0;r<nRuns;r++){ starts.push(acc); acc+= iron? runUnits[r]+1 : runUnits[r]; }
+ var total= iron? acc : acc+1;
+ var kindArr=[]; for(var q=0;q<total;q++){ kindArr.push("line"); }
+ kindArr[0]="end"; if(total>1){ kindArr[total-1]="end"; }
+ for(var v=1;v<points.length-1;v++){
+   if(!isCornerVertex(v)){continue;}
+   if(iron){ kindArr[starts[v-1]+runUnits[v-1]]="corner"; kindArr[starts[v]]="corner"; }
+   else { kindArr[starts[v]]="corner"; }
+ }
+ gates.forEach(function(g){
+   var loc=locateOnRuns(g); if(!loc){return;}
+   var s=runUnits[loc.run]; var x=loc.t*s;
+   var k1=Math.floor(x); if(k1<0){k1=0;} if(k1>s){k1=s;}
+   var k2=Math.min(s,k1+1);
+   kindArr[starts[loc.run]+k1]="gate"; kindArr[starts[loc.run]+k2]="gate";
+ });
+ kindArr.forEach(function(k){ kinds[k]++; });
+ return kinds;
+}
+function isCornerVertex(v){
+ var a=Cesium.Cartographic.fromCartesian(points[v-1]);
+ var b=Cesium.Cartographic.fromCartesian(points[v]);
+ var c=Cesium.Cartographic.fromCartesian(points[v+1]);
+ var cosLat=Math.cos(b.latitude);
+ var v1x=(b.longitude-a.longitude)*cosLat, v1y=b.latitude-a.latitude;
+ var v2x=(c.longitude-b.longitude)*cosLat, v2y=c.latitude-b.latitude;
+ var m1=Math.sqrt(v1x*v1x+v1y*v1y), m2=Math.sqrt(v2x*v2x+v2y*v2y);
+ if(!m1||!m2){return false;}
+ var dot=(v1x*v2x+v1y*v2y)/(m1*m2); dot=Math.max(-1,Math.min(1,dot));
+ return Cesium.Math.toDegrees(Math.acos(dot))>5;
+}
+function locateOnRuns(cart){
+ var best=null,bestD=1e12;
+ for(var i=1;i<points.length;i++){
+   var a=points[i-1],bb=points[i];
+   var ab=Cesium.Cartesian3.subtract(bb,a,new Cesium.Cartesian3());
+   var denom=Cesium.Cartesian3.dot(ab,ab); if(!denom){continue;}
+   var t=Cesium.Cartesian3.dot(Cesium.Cartesian3.subtract(cart,a,new Cesium.Cartesian3()),ab)/denom;
+   var tc=Math.max(0,Math.min(1,t));
+   var proj=Cesium.Cartesian3.add(a,Cesium.Cartesian3.multiplyByScalar(ab,tc,new Cesium.Cartesian3()),new Cesium.Cartesian3());
+   var d=Cesium.Cartesian3.distance(cart,proj);
+   if(d<bestD){bestD=d;best={run:i-1,t:tc};}
+ }
+ return best;
+}
+function takeoffGroups(bom){
+ var structure=[], hardware=[];
+ var kinds=bom.postKinds;
+ if(fenceMat==="iron"){ structure.push(["Iron panels, 8 ft",bom.panels]); }
+ structure.push(["Line posts",kinds.line]);
+ structure.push(["Corner posts",kinds.corner]);
+ structure.push(["End posts",kinds.end]);
+ if(bom.gates){ structure.push(["Gate posts",kinds.gate]); }
+ if(fenceMat!=="iron"){
+   if(window.DESIGN.style==="horizontal"){ structure.push(["Boards, 16 ft",bom.boardsTotal]); }
+   else { structure.push(["Rails",bom.rails]); structure.push(["Pickets",bom.picketsTotal]); }
+ }
+ if(fenceMat==="iron"){ hardware.push(["Panel mounting bracket sets",bom.brackets]); }
+ else { hardware.push(["Screws (est.)",bom.screws]); }
+ hardware.push(["Post caps",bom.caps]);
+ if(bom.gates){ hardware.push(["Gate hardware kits, hinges and latch",bom.gateKits]); }
+ return [
+   {title:"Structure",rows:structure},
+   {title:"Hardware",rows:hardware},
+   {title:"Concrete",rows:[["Concrete, 50 lb bags",bom.concrete]]}
+ ];
+}
+function bomRows(bom){
+ var rows=[];
+ if(fenceMat==="iron"){
+   rows.push(["Iron panels, 8 ft","panels",bom.panels]);
+   rows.push(["Posts","posts",bom.posts]);
+ } else if(window.DESIGN.style==="horizontal"){
+   rows.push(["Boards, 16 ft","boards (16 ft)",bom.boards]);
+   rows.push(["Posts","posts",bom.posts]);
+ } else {
+   rows.push(["Posts","posts",bom.posts]);
+   rows.push(["Rails","rails",bom.rails]);
+   rows.push(["Pickets","pickets",bom.pickets]);
+ }
+ rows.push(["Concrete, 50 lb bags","concrete bags",bom.concrete]);
+ if(bom.gates){ rows.push(["Gates","gates",bom.gates]); }
+ return rows;
+}
+function bomLine(bom){
+ return bomRows(bom).map(function(r){ var lbl=r[1]; if(r[2]===1){ lbl=lbl.replace(/s\b/,""); } return r[2]+" "+lbl; }).join(" \u00B7 ");
+}
+// ---- Terrain and slope, measured from USGS elevation data (Dec 5, 2026).
+// Ground elevation comes from the USGS Elevation Point Query Service
+// (EPQS), a free public service, no key. It answers with
+// Access-Control-Allow-Origin: *, so the browser can call it directly.
+// Sampling is lazy: it starts when the estimate summary is built, never
+// per click, and it never blocks the estimate. If EPQS is unreachable or
+// too many samples come back empty, the terrain section silently omits
+// itself, the same graceful pattern as the Places autocomplete.
+// Slope is REPORTED, never priced: the partner's price book arrived on
+// Dec 7, 2026 and contains no slope adder, so slope stays a measurement
+// and a disclosure, with no price attached.
+// Classification thresholds, grade percent (feet of rise per 100 ft run):
+//   flat    under 3%   under about 3 in of drop across an 8 ft section.
+//                      Standard build, no slope handling needed.
+//   sloped  3 to 10%   about 3 to 10 in per 8 ft section. Wood panels
+//                      rack (follow the ground) with modest gaps; rackable
+//                      iron panels follow grades in this band too.
+//   steep   over 10%   over about 10 in per 8 ft section. A racked panel
+//                      leaves a large triangular gap at its low corner,
+//                      so sections step down level instead.
+// Horizontal board fences are the exception to racking: the boards must
+// stay level for the fence to read as horizontal, so any real slope on a
+// horizontal fence steps, even in the sloped band.
+var EPQS_BASE="https://epqs.nationalmap.gov/v1/json";
+var TERRAIN_STEP_FT=9;
+var TERRAIN_MAX_REQUESTS=240;
+var TERRAIN_CONCURRENCY=4;
+var terrainState={sig:null,data:null,promise:null};
+window.__terrain=null;
+function terrainSignature(){
+ var parts=[];
+ for(var i=0;i<points.length;i++){
+   var c=Cesium.Cartographic.fromCartesian(points[i]);
+   parts.push(c.longitude.toFixed(7)+","+c.latitude.toFixed(7));
+ }
+ return parts.join("|");
+}
+function gradeClassFor(gradePct){
+ if(gradePct<3){ return "flat"; }
+ if(gradePct<=10){ return "sloped"; }
+ return "steep";
+}
+function buildMethodFor(cls){
+ if(cls==="flat"){ return "level"; }
+ if(cls==="steep"){ return "stepped"; }
+ if(fenceMat!=="iron" && window.DESIGN.style==="horizontal"){ return "stepped"; }
+ return "racked";
+}
+function terrainSamplePoints(){
+ var totalFt=0,i;
+ for(i=1;i<points.length;i++){ totalFt+=segFeet(i); }
+ var step=TERRAIN_STEP_FT;
+ var est=Math.floor(totalFt/step)+points.length;
+ if(est>TERRAIN_MAX_REQUESTS){ step=totalFt/Math.max(1,(TERRAIN_MAX_REQUESTS-points.length)); }
+ var out=[];
+ for(i=1;i<points.length;i++){
+   var a=Cesium.Cartographic.fromCartesian(points[i-1]);
+   var b=Cesium.Cartographic.fromCartesian(points[i]);
+   var ft=segFeet(i);
+   var n=Math.max(1,Math.ceil(ft/step));
+   for(var k=0;k<=n;k++){
+     if(i>1 && k===0){ continue; }
+     var f=k/n;
+     out.push({seg:i,lat:(a.latitude+(b.latitude-a.latitude)*f)*180/Math.PI,
+       lng:(a.longitude+(b.longitude-a.longitude)*f)*180/Math.PI,distFt:ft*f});
+   }
+ }
+ return out;
+}
+function epqsFetch(lat,lng){
+ var url=EPQS_BASE+"?x="+lng.toFixed(7)+"&y="+lat.toFixed(7)+"&units=Feet&wkid=4326&includeDate=False";
+ return fetch(url).then(function(r){ if(!r.ok){ throw new Error("epqs "+r.status); } return r.json(); })
+  .then(function(j){
+    var v=(j && typeof j.value==="number") ? j.value : parseFloat(j && j.value);
+    if(!isFinite(v) || v<=-9999){ return null; }
+    return v;
+  }).catch(function(){ return null; });
+}
+function summarizeTerrain(samples,results){
+ var segs=[],allMin=Infinity,allMax=-Infinity,steepest=null;
+ for(var i=1;i<points.length;i++){
+   var idxs=[],j;
+   for(j=0;j<samples.length;j++){ if(samples[j].seg===i){ idxs.push(j); } }
+   if(i<points.length-1){
+     for(j=0;j<samples.length;j++){ if(samples[j].seg===i+1){ idxs.push(j); break; } }
+   }
+   if(!idxs.length){ return null; }
+   var vals=[],endpointsOk=(results[idxs[0]]!=null && results[idxs[idxs.length-1]]!=null);
+   idxs.forEach(function(jx){ if(results[jx]!=null){ vals.push(results[jx]); } });
+   if(!endpointsOk || vals.length<Math.max(2,Math.ceil(idxs.length*0.8))){ return null; }
+   var ft=segFeet(i);
+   var mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
+   var rise=mx-mn;
+   var grade=ft>0 ? (rise/ft)*100 : 0;
+   var cls=gradeClassFor(grade);
+   var seg={side:"Side "+String.fromCharCode(64+i),ft:Math.round(ft),
+     minFt:Math.round(mn*10)/10,maxFt:Math.round(mx*10)/10,
+     riseFt:Math.round(rise*10)/10,gradePct:Math.round(grade*10)/10,
+     cls:cls,build:buildMethodFor(cls),samples:vals.length};
+   segs.push(seg);
+   if(mn<allMin){ allMin=mn; }
+   if(mx>allMax){ allMax=mx; }
+   if(!steepest || seg.gradePct>steepest.gradePct){ steepest={side:seg.side,gradePct:seg.gradePct,cls:seg.cls}; }
+ }
+ if(!segs.length){ return null; }
+ return {source:"USGS EPQS",segments:segs,
+   totalRiseFt:Math.round((allMax-allMin)*10)/10,steepest:steepest};
+}
+function computeTerrain(){
+ if(points.length<2){ return Promise.resolve(null); }
+ var sig=terrainSignature();
+ if(terrainState.sig===sig){
+   if(terrainState.data){ return Promise.resolve(terrainState.data); }
+   if(terrainState.promise){ return terrainState.promise; }
+ }
+ var samples=terrainSamplePoints();
+ var results=new Array(samples.length);
+ var next=0;
+ function worker(){
+   if(next>=samples.length){ return Promise.resolve(); }
+   var idx=next++;
+   return epqsFetch(samples[idx].lat,samples[idx].lng).then(function(v){
+     results[idx]=v;
+     return worker();
+   });
+ }
+ var workers=[];
+ for(var w=0;w<Math.min(TERRAIN_CONCURRENCY,samples.length);w++){ workers.push(worker()); }
+ var promise=Promise.all(workers).then(function(){
+   var data=summarizeTerrain(samples,results);
+   if(terrainState.sig===sig){ terrainState.data=data; terrainState.promise=null; window.__terrain=data; }
+   return data;
+ });
+ terrainState={sig:sig,data:null,promise:promise};
+ return promise;
+}
+function currentTerrain(){
+ if(terrainState.sig!==terrainSignature()){ return null; }
+ return terrainState.data;
+}
+function terrainNoteFor(s){
+ var note=s.cls;
+ if(s.build==="racked"){ note+=", racked"; }
+ if(s.build==="stepped"){ note+=", stepped"; }
+ return note;
+}
+function terrainSummaryHTML(t){
+ if(!t){ return ""; }
+ var rows="";
+ t.segments.forEach(function(s){
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>"+s.side+"</b>&nbsp; "+s.ft+" ft</span><span>grade "+Math.round(s.gradePct)+"% &middot; "+terrainNoteFor(s)+"</span></div>";
+ });
+ var agg="Terrain across your yard: "+t.totalRiseFt+" ft of rise in all, steepest on "+t.steepest.side+" at "+Math.round(t.steepest.gradePct)+"%.";
+ return "<div style='margin-top:12px;border-top:1px solid #e3e9ee;padding-top:10px'><div style='font-weight:700;margin-bottom:4px'>Terrain and slope</div>"+rows+
+  "<div style='font-size:13px;margin-top:6px'>"+agg+"</div>"+
+  "<div style='font-size:12px;color:#7c8b98;margin-top:6px'>Slope measured from USGS elevation data. Your contractor confirms slope and any stepped sections on site before work starts.</div></div>";
+}
+function terrainLineText(t){
+ if(!t){ return ""; }
+ var parts=t.segments.map(function(s){
+   return s.side+" "+s.ft+" ft, grade "+Math.round(s.gradePct)+"%, "+terrainNoteFor(s);
+ });
+ return "Terrain (USGS elevation data): "+parts.join("; ")+". Steepest side "+Math.round(t.steepest.gradePct)+"%, total rise "+t.totalRiseFt+" ft. Contractor confirms slope and any stepped sections on site.";
+}
+function renderTerrain(){
+ var host=document.getElementById("smTerrain");
+ if(!host){ return; }
+ var t=currentTerrain();
+ host.innerHTML=t ? terrainSummaryHTML(t) : "";
+}
+function ensureTerrain(){
+ if(points.length<2){ return; }
+ if(currentTerrain()){ renderTerrain(); return; }
+ computeTerrain().then(function(){ renderTerrain(); });
+}
+function terrainReady(timeoutMs){
+ if(points.length<2){ return Promise.resolve(null); }
+ var p=computeTerrain();
+ if(!timeoutMs){ return p; }
+ return Promise.race([p,new Promise(function(res){
+   setTimeout(function(){ res(currentTerrain()); },timeoutMs);
+ })]);
+}
+var segLabelEntities=[], postEntities=[];
+function clearOverlayEntities(){
+ segLabelEntities.forEach(function(e){viewer.entities.remove(e);}); segLabelEntities=[];
+ postEntities.forEach(function(e){viewer.entities.remove(e);}); postEntities=[];
+}
+function postSpacingFt(){
+ if(fenceMat==="iron"){return 8;}
+ return window.DESIGN.style==="horizontal"?6:8;
+}
+function refreshOverlays(){
+ if(!viewer){return;}
+ clearOverlayEntities();
+ if(points.length<2){return;}
+ var spacing=postSpacingFt();
+ for(var i=1;i<points.length;i++){
+   var ca=Cesium.Cartographic.fromCartesian(points[i-1]), cb=Cesium.Cartographic.fromCartesian(points[i]);
+   var geo=new Cesium.EllipsoidGeodesic(ca,cb);
+   var ft=geo.surfaceDistance*3.28084;
+   var mid=geo.interpolateUsingFraction(0.5);
+   var midCart=Cesium.Cartesian3.fromRadians(mid.longitude,mid.latitude,Math.max(ca.height,cb.height)+0.4);
+   segLabelEntities.push(viewer.entities.add({position:midCart,
+     label:{text:"Side "+String.fromCharCode(64+i)+" \u00B7 "+Math.round(ft)+" ft",font:"bold 12px Arial",fillColor:Cesium.Color.WHITE,
+       backgroundColor:Cesium.Color.BLACK.withAlpha(0.62),showBackground:true,
+       pixelOffset:new Cesium.Cartesian2(0,-14),
+       disableDepthTestDistance:Number.POSITIVE_INFINITY}}));
+   var sections=Math.max(1,Math.ceil(ft/spacing));
+   for(var k=0;k<=sections;k++){
+     var fr=k/sections;
+     var c=geo.interpolateUsingFraction(fr);
+     var pc=Cesium.Cartesian3.fromRadians(c.longitude,c.latitude,(ca.height+(cb.height-ca.height)*fr)+0.25);
+     postEntities.push(viewer.entities.add({position:pc,
+       point:{pixelSize:8,color:Cesium.Color.fromCssColorString("#1c2733"),outlineColor:Cesium.Color.WHITE,outlineWidth:2,disableDepthTestDistance:Number.POSITIVE_INFINITY}}));
+   }
+ }
+ var sd=document.getElementById("segments");
+ if(sd){ sd.innerHTML+="<div style='margin-top:4px;color:#cfe3ff'>Materials (est.): "+bomLine(computeBOM())+"</div>"; }
+}
+var _refresh2=refreshLine;
+refreshLine=function(){ _refresh2(); refreshOverlays(); };
+document.addEventListener("DOMContentLoaded",function(){});
+function wireFence(){
+ document.getElementById("gateBtn").addEventListener("click",function(){
+   gateMode=!gateMode; window.__gateMode=gateMode;
+   this.textContent=gateMode?"Done adding gates":"Add a gate";
+   document.getElementById("hint").textContent=gateMode?"Click on your fence line where each gate goes. Each gate adds $"+gatePrice()+" to the estimate.":"";
+   syncPanelVisibility();
+ });
+ var gateHandler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+ gateHandler.setInputAction(function(click){
+   if(!gateMode){return;}
+   var cart=pickGround(click);
+   if(cart){addGate(cart);}
+ },Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ document.getElementById("fenceBtn").addEventListener("click",function(){
+   fenceOn=!fenceOn;
+   this.textContent=fenceOn?"Hide the fence (before)":"See your new fence";
+   buildFence();
+ });
+ document.querySelectorAll(".matBtn").forEach(function(b){
+   b.addEventListener("click",function(){ fenceMat=b.getAttribute("data-mat"); refreshLine(); if(!fenceOn){fenceOn=true;document.getElementById("fenceBtn").textContent="Hide the fence (before)";} buildFence(); });
+ });
+}
+
+setInterval(function(){
+  try{
+    if(viewer&&!window.__draggingPoint){
+      var c=viewer.scene.screenSpaceCameraController;
+      if(c.enableInputs===false||c.enableZoom===false){ c.enableTranslate=true; c.enableZoom=true; c.enableLook=true; c.enableInputs=true; }
+    }
+  }catch(e){}
+},2500);
+
+function clearAllDrawing(){
+ points=[]; pointEntities.forEach(function(e){viewer.entities.remove(e);}); pointEntities=[];
+ gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
+ refreshLine();
+}
+function yardArrive(lat,lng,formatted){
+ document.getElementById("addrTitle").textContent=formatted;
+ document.getElementById("frontDoor").style.display="none";
+ document.getElementById("hud").style.opacity="1";
+ if(window.__fdReset){window.__fdReset();} // re-enable the submit button so Change address works again
+ clearAllDrawing();
+ var fly=window.frameHouse(lat,lng,false);
+ fly();
+}
+function openYard(q){
+ fetch("https://maps.googleapis.com/maps/api/geocode/json?address="+encodeURIComponent(q)+"&key=AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc")
+  .then(function(r){return r.json();})
+  .then(function(j){
+    if(!j.results||!j.results.length){ var e=document.getElementById("fdErr"); if(e){e.style.display="block";} if(window.__fdReset){window.__fdReset();} return; }
+    var loc=j.results[0].geometry.location;
+    yardArrive(loc.lat,loc.lng,j.results[0].formatted_address);
+  })
+  .catch(function(e){ var er=document.getElementById("fdErr"); if(er){er.style.display="block";} if(window.__fdReset){window.__fdReset();} });
+}
+document.getElementById("fdGo").addEventListener("click",function(){
+ var q=document.getElementById("fdAddr").value.trim(); if(!q){ return; }
+ acHide();
+ var b=this; b.textContent="Flying to your house..."; b.disabled=true;
+ window.__fdReset=function(){ b.textContent="Design Your Fence"; b.disabled=false; };
+ var sel=window.__acSelectedPlace;
+ if(sel&&q===sel.formatted){ yardArrive(sel.lat,sel.lng,sel.formatted); return; }
+ openYard(q);
+});
+document.getElementById("fdAddr").addEventListener("keydown",function(e){ if(e.key==="Enter"){ document.getElementById("fdGo").click(); } });
+document.getElementById("changeAddr").addEventListener("click",function(ev){
+ ev.preventDefault();
+ document.getElementById("frontDoor").style.display="flex";
+ document.getElementById("fdErr").style.display="none";
+});
+
+// ---- Address autocomplete: Google Places API (New) over REST, with session
+// tokens. Pure enhancement layered on top of the geocode flow: if Places is
+// unavailable for any reason (API not enabled, network, quota), suggestions
+// simply never appear and Design Your Fence geocodes the typed text exactly
+// as before, including the same failure copy. Picking a suggestion stores
+// the place's verified location, and submit then flies straight to it with
+// no geocode round trip. The Change address link reopens this same front
+// door, so both entry points share this one input and this behavior.
+var AC_KEY="AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc";
+var acInput=document.getElementById("fdAddr"), acBox=document.getElementById("fdAc");
+var acTimer=null, acToken=null, acItems=[], acActive=-1, acSeq=0;
+window.__acSelectedPlace=null;
+window.__acLastStatus=0; // last autocomplete HTTP status, diagnostics only
+function acUuid(){
+ if(window.crypto&&typeof crypto.randomUUID==="function"){ return crypto.randomUUID(); }
+ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){ var r=(Math.random()*16)|0; return (c==="x"?r:((r&0x3)|0x8)).toString(16); });
+}
+function acHide(){ if(acBox){ acBox.style.display="none"; acBox.innerHTML=""; } acItems=[]; acActive=-1; }
+function acPaint(){
+ if(!acBox){ return; }
+ for(var i=0;i<acBox.children.length;i++){ acBox.children[i].className=(i===acActive)?"acItem acActive":"acItem"; }
+}
+function acRender(sugs){
+ acHide();
+ var list=[];
+ (sugs||[]).forEach(function(s){
+   var pp=s&&s.placePrediction; if(!pp||!pp.placeId){ return; }
+   var sf=pp.structuredFormat||{};
+   var main=sf.mainText&&sf.mainText.text?sf.mainText.text:"";
+   var sec=sf.secondaryText&&sf.secondaryText.text?sf.secondaryText.text:"";
+   if(!main&&pp.text&&pp.text.text){ main=pp.text.text; }
+   if(!main){ return; }
+   list.push({placeId:pp.placeId,main:main,sec:sec});
+ });
+ if(!list.length||!acBox){ return; }
+ acItems=list;
+ list.forEach(function(it,idx){
+   var d=document.createElement("div"); d.className="acItem";
+   var m=document.createElement("span"); m.className="acMain"; m.textContent=it.main; d.appendChild(m);
+   if(it.sec){ var s2=document.createElement("span"); s2.className="acSec"; s2.textContent=" "+it.sec; d.appendChild(s2); }
+   d.addEventListener("mousedown",function(ev){ ev.preventDefault(); acSelect(idx); });
+   acBox.appendChild(d);
+ });
+ acBox.style.display="block";
+}
+function acFetch(q){
+ if(!acToken){ acToken=acUuid(); }
+ var mySeq=++acSeq;
+ fetch("https://places.googleapis.com/v1/places:autocomplete",{method:"POST",
+   headers:{"Content-Type":"application/json","X-Goog-Api-Key":AC_KEY,"X-Goog-FieldMask":"suggestions.placePrediction.placeId,suggestions.placePrediction.structuredFormat"},
+   body:JSON.stringify({input:q,sessionToken:acToken,languageCode:"en",includedRegionCodes:["US"],includedPrimaryTypes:["street_address","premise","subpremise"]})})
+  .then(function(r){ window.__acLastStatus=r.status; if(!r.ok){ throw new Error("autocomplete "+r.status); } return r.json(); })
+  .then(function(j){ if(mySeq===acSeq){ acRender(j.suggestions||[]); } })
+  .catch(function(){ if(mySeq===acSeq){ acHide(); } });
+}
+function acSelect(idx){
+ var it=acItems[idx]; if(!it){ return; }
+ acHide();
+ var tok=acToken; acToken=null; // a selection ends the Places session
+ fetch("https://places.googleapis.com/v1/places/"+encodeURIComponent(it.placeId)+"?fields=location,formattedAddress"+(tok?"&sessionToken="+encodeURIComponent(tok):""),{
+   headers:{"X-Goog-Api-Key":AC_KEY,"X-Goog-FieldMask":"location,formattedAddress"}})
+  .then(function(r){ if(!r.ok){ throw new Error("details "+r.status); } return r.json(); })
+  .then(function(j){
+    if(j&&j.location&&typeof j.location.latitude==="number"&&typeof j.location.longitude==="number"){
+      var formatted=j.formattedAddress||(it.main+(it.sec?", "+it.sec:""));
+      acInput.value=formatted;
+      window.__acSelectedPlace={lat:j.location.latitude,lng:j.location.longitude,formatted:formatted,placeId:it.placeId};
+    }
+  })
+  .catch(function(){ /* details failed: the typed text stays, submit geocodes as before */ });
+}
+if(acInput&&acBox){
+ acInput.addEventListener("input",function(){
+   var sel=window.__acSelectedPlace;
+   if(sel&&acInput.value.trim()!==sel.formatted){ window.__acSelectedPlace=null; }
+   if(acTimer){ clearTimeout(acTimer); acTimer=null; }
+   var q=acInput.value.trim();
+   if(q.length<3){ acHide(); return; }
+   acTimer=setTimeout(function(){ acFetch(q); },220);
+ });
+ document.addEventListener("click",function(e){
+   if(e.target!==acInput&&acBox&&!acBox.contains(e.target)){ acHide(); }
+ });
+ document.addEventListener("keydown",function(e){
+   if(e.target!==acInput||!acBox||acBox.style.display==="none"||!acItems.length){ return; }
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+     e.preventDefault();
+     acActive=(acActive+(e.key==="ArrowDown"?1:-1)+acItems.length)%acItems.length;
+     acPaint();
+   } else if(e.key==="Enter"&&acActive>=0){
+     e.preventDefault(); e.stopPropagation();
+     acSelect(acActive);
+   } else if(e.key==="Escape"){ acHide(); }
+ },true);
+}
+
+
+// Custom orbit: left-drag rotates around the target house (anchored frame),
+// replacing Cesium's default earth-center rotate, which reads as panning.
+window.ORBIT={h:0,p:-42};
+var orbiting=null;
+function applyOrbit(){
+  if(!window.TARGET){return;}
+  var center=Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0);
+  var enu=Cesium.Transforms.eastNorthUpToFixedFrame(center);
+  var range=55;
+  try{ range=Cesium.Cartesian3.distance(viewer.camera.positionWC,center); }catch(e){}
+  range=Math.max(25,Math.min(500,range));
+  viewer.camera.lookAtTransform(enu,new Cesium.HeadingPitchRange(
+    Cesium.Math.toRadians(window.ORBIT.h),Cesium.Math.toRadians(window.ORBIT.p),range));
+}
+function setupOrbit(){
+  var h=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+  h.setInputAction(function(down){ if(window.__flying||window.__imageryMode==="esri"){orbiting=null;return;} orbiting={x:down.position.x,y:down.position.y}; },Cesium.ScreenSpaceEventType.LEFT_DOWN);
+  h.setInputAction(function(move){
+    if(!orbiting||window.__flying){return;}
+    if(window.__draggingPoint||window.__drawing||window.__gateMode||window.__imageryMode==="esri"){return;}
+    var dx=move.endPosition.x-orbiting.x, dy=move.endPosition.y-orbiting.y;
+    orbiting={x:move.endPosition.x,y:move.endPosition.y};
+    window.ORBIT.h-=dx*0.30;
+    window.ORBIT.p=Math.max(-80,Math.min(-15,window.ORBIT.p+dy*0.20));
+    applyOrbit();
+  },Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+  h.setInputAction(function(){ orbiting=null; },Cesium.ScreenSpaceEventType.LEFT_UP);
+}
+
+
+function specText(){
+ var matName=fenceMat.charAt(0).toUpperCase()+fenceMat.slice(1);
+ if(fenceMat==="iron"){ return matName+", "+window.DESIGN.height+" ft"; }
+ return matName+", "+window.DESIGN.height+" ft, "+({side:"side by side",board:"board on board",shadow:"shadowbox",horizontal:"horizontal"})[window.DESIGN.style];
+}
+function buildSummary(){
+ var rate=priceRate(); var rows=""; var totLo=0, totHi=0, totFt=0, totPoint=0;
+ for(var i=1;i<points.length;i++){
+   var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
+   var rft=Math.round(g.surfaceDistance*3.28084); totFt+=rft;
+   var sp=rft*rate; totPoint+=sp; var sb=estimateBand(sp); totLo+=sb.lo; totHi+=sb.hi;
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>Side "+String.fromCharCode(64+i)+"</b>&nbsp; "+rft+" ft fence</span><span>$"+sb.lo.toLocaleString()+" - $"+sb.hi.toLocaleString()+"</span></div>";
+ }
+ if(gates.length){ var gp=gates.length*gatePrice(); totPoint+=gp; var gb=estimateBand(gp); totLo+=gb.lo; totHi+=gb.hi;
+   rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+gates.length+" gate"+(gates.length>1?"s":"")+" &times; $"+gatePrice().toLocaleString()+"</span><span>$"+gb.lo.toLocaleString()+" - $"+gb.hi.toLocaleString()+"</span></div>"; }
+ rows+="<div style='display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800'><span>"+specText()+" &middot; "+totFt+" ft total</span><span>$"+totLo.toLocaleString()+" - $"+totHi.toLocaleString()+"</span></div>";
+ rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Measured from your drawing on aerial imagery. Your contractor verifies exact measurements on site before any work is scheduled.</div>";
+ if(points.length>1){
+   var bom=computeBOM(); var mrows="";
+   takeoffGroups(bom).forEach(function(g){
+     mrows+="<div style='font-weight:700;margin-top:8px'>"+g.title+"</div>";
+     g.rows.forEach(function(r){ mrows+="<div style='display:flex;justify-content:space-between'><span>"+r[0]+"</span><span>"+r[1]+"</span></div>"; });
+   });
+   mrows+="<div style='display:flex;justify-content:space-between;margin-top:8px'><span>Estimated crew time</span><span>"+bom.crewHours.toFixed(1)+" hrs</span></div>";
+   rows+="<div style='margin-top:12px;border-top:1px solid #e3e9ee;padding-top:10px'><div style='font-weight:700;margin-bottom:4px'>Materials takeoff</div>"+mrows+"<div style='font-size:12px;color:#7c8b98;margin-top:6px'>Counts include a waste allowance and are planning estimates from your drawing. Final quantities are confirmed on site before work starts.</div></div>";
+ }
+ rows+="<div id='smTerrain'></div>";
+ document.getElementById("smBody").innerHTML=rows;
+ renderTerrain();
+ ensureTerrain();
+ var addrNow=document.getElementById("addrTitle").textContent;
+ var meta=document.getElementById("smEstMeta");
+ if(meta){ meta.textContent="Estimate "+estimateNumber()+" \u00B7 "+estimateDateText(); }
+ var recap=document.getElementById("smRecap");
+ if(recap){ recap.textContent=addrNow+" \u00B7 "+totFt+" ft \u00B7 $"+totLo.toLocaleString()+" - $"+totHi.toLocaleString(); }
+ return {ft:totFt, lo:totLo, hi:totHi, point:totPoint};
+}
+document.getElementById("finishBtn").addEventListener("click",function(){
+ buildSummary();
+ document.getElementById("summaryModal").style.display="flex";
+});
+document.getElementById("smClose").addEventListener("click",function(ev){
+ ev.preventDefault(); document.getElementById("summaryModal").style.display="none";
+});
+window.__timeline=null;
+document.querySelectorAll(".tlchip").forEach(function(b){
+ b.addEventListener("click",function(){
+   window.__timeline=b.getAttribute("data-tl");
+   document.querySelectorAll(".tlchip").forEach(function(x){ x.classList.toggle("active", x===b); });
+ });
+});
+document.getElementById("smSaveToggle").addEventListener("click",function(ev){
+ ev.preventDefault();
+ var f=document.getElementById("smSaveForm");
+ f.style.display=(f.style.display==="block")?"none":"block";
+});
+document.getElementById("smSaveBtn").addEventListener("click",function(){
+ var em=document.getElementById("smEmail").value.trim();
+ var done=document.getElementById("smSaveDone");
+ if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.textContent="Enter the email you want the estimate sent to."; return; }
+ var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.textContent="Saving...";
+ window.FC.saveLead(em).then(function(ok){
+  btn.disabled=false;
+  if(!ok){ done.style.color="#b3261e"; done.textContent="Something went wrong saving your estimate. Check your connection and try again."; return; }
+  done.style.color="#1e7d32";
+  done.textContent="Saved. Your estimate and drawing are on the way to "+em+".";
+  window.__converted="save";
+  document.getElementById("smPhotos").style.display="block";
+ });
+});
+document.getElementById("smSendBtn").addEventListener("click",function(){
+ var nm=document.getElementById("smName").value.trim();
+ var ph=document.getElementById("smPhone").value.trim();
+ var em=document.getElementById("smSendEmail").value.trim();
+ var done=document.getElementById("smSendDone");
+ if(!nm || ph.replace(/\D/g,"").length<10){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your name and a mobile number so the contractor can reach you."; return; }
+ if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your email so we can send your copy of the estimate."; return; }
+ if(!window.__timeline){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="One more tap: tell us when you want this built, so your contractor can plan."; return; }
+ var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
+ window.FC.sendLead(nm,ph,em,window.__timeline).then(function(ok){
+  btn.disabled=false;
+  if(!ok){ done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
+  var s=buildSummary();
+  done.style.color="#1c2733";
+  done.innerHTML="<b>Done.</b> Here is exactly what your contractor receives:<br>" +
+   "&middot; Fences Texas estimate "+estimateNumber()+" &middot; "+estimateDateText()+"<br>" +
+   "&middot; Your drawing on your yard, "+s.ft+" ft in "+(points.length-1)+" runs<br>" +
+   "&middot; Design: "+specText()+"<br>" +
+   "&middot; "+gates.length+" gate"+(gates.length===1?"":"s")+" placed on the line<br>" +
+   "&middot; Estimate you approved: $"+s.lo.toLocaleString()+" - $"+s.hi.toLocaleString()+"<br>" +
+   "&middot; Timeline: "+window.__timeline+"<br>" +
+   (currentTerrain() ? "&middot; "+terrainLineText(currentTerrain())+"<br>" : "") +
+   (window.__photoCount>0 ? "&middot; "+window.__photoCount+" photo"+(window.__photoCount>1?"s":"")+" of your current fence, showing condition and access<br>" : "") +
+   "&middot; Your name and this number, and nothing else. Your number is never sold or shared with anyone else.";
+  window.__converted="send";
+  document.getElementById("smPhotos").style.display="block";
+ });
+});
+
+
+window.__photoCount=0;
+document.getElementById("photoInput").addEventListener("change",function(ev){
+ var files=ev.target.files||[]; var strip=document.getElementById("photoThumbs");
+ for(var i=0;i<files.length;i++){
+   if(window.__photoCount>=4){ break; }
+   window.__photoCount++;
+   var img=document.createElement("img");
+   img.src=URL.createObjectURL(files[i]);
+   img.style.cssText="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #c8d2da";
+   strip.appendChild(img);
+ }
+ if(window.__photoCount>0){
+   document.getElementById("photoNote").textContent = window.__converted==="send"
+    ? window.__photoCount+" photo"+(window.__photoCount>1?"s":"")+" added to your contractor packet. Your finished backyard views will be emailed to you."
+    : window.__photoCount+" photo"+(window.__photoCount>1?"s":"")+" added. Your new backyard views will be rendered from "+(window.__photoCount>1?"these":"this")+" and sent as a follow-up email.";
+ }
+ ev.target.value="";
+});
+
+tryCdn(0);
+</script>
+<style>.dbtn.active{background:#2b6cb0 !important;color:#fff !important}.tlchip{border:1.5px solid #c8d2da;background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer;color:#1c2733}.tlchip.active{background:#1c2733;color:#fff;border-color:#1c2733}</style>
+<script>
+window.__fence3dStarted=false;
+window.__initFence3D=function(){
+  if(window.__fence3dStarted){ return; }
+  window.__fence3dStarted=true;
+  var urls=["https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js",
+            "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"];
+  var i=0;
+  (function load(){
+    if(window.THREE){ initFence3D(); return; }
+    if(i>=urls.length){ return; }
+    var s=document.createElement("script"); s.src=urls[i++];
+    s.onload=function(){ initFence3D(); }; s.onerror=load;
+    document.head.appendChild(s);
+  })();
+};
+window.__showPanel=function(){ var dp=document.getElementById("designPanel"); if(dp){ dp.style.display="block"; } window.__initFence3D(); };
+
+function woodTex(base, streak){
+  var c=document.createElement("canvas"); c.width=128; c.height=256;
+  var g=c.getContext("2d"); g.fillStyle=base; g.fillRect(0,0,128,256);
+  for(var i=0;i<46;i++){ g.strokeStyle="rgba(60,35,15,"+(0.05+Math.random()*0.13)+")"; g.lineWidth=1+Math.random()*2;
+    var x=Math.random()*128; g.beginPath(); g.moveTo(x,0);
+    g.bezierCurveTo(x+4,80,x-4,170,x+2,256); g.stroke(); }
+  for(var k=0;k<5;k++){ g.fillStyle="rgba(50,30,10,0.25)"; var kx=20+Math.random()*88, ky=30+Math.random()*196;
+    g.beginPath(); g.ellipse(kx,ky,2.5,4.5,0,0,7); g.fill(); }
+  var t=new THREE.CanvasTexture(c); return t;
+}
+
+function initFence3D(){
+  var canvas=document.getElementById("fenceCanvas");
+  if(!canvas || !window.THREE){ return; }
+  var renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true});
+  renderer.setSize(300,200); renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  var scene=new THREE.Scene(); scene.background=new THREE.Color(0xe9edf0);
+  var camera=new THREE.PerspectiveCamera(38, 300/200, 0.1, 100);
+  camera.position.set(2.7,1.8,3.5); camera.lookAt(0,0.75,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8d99a3,0.95));
+  var dl=new THREE.DirectionalLight(0xffffff,0.55); dl.position.set(3,5,2); scene.add(dl);
+  var ground=new THREE.Mesh(new THREE.CircleGeometry(3.4,40), new THREE.MeshLambertMaterial({color:0xdde3e7}));
+  ground.rotation.x=-Math.PI/2; scene.add(ground);
+  var grid=new THREE.GridHelper(6.4,26,0xc2ccd3,0xccd4da); grid.position.y=0.002; scene.add(grid);
+  var shade=new THREE.Mesh(new THREE.CircleGeometry(2.1,32), new THREE.MeshBasicMaterial({color:0x3a4550,transparent:true,opacity:0.13}));
+  shade.rotation.x=-Math.PI/2; shade.position.y=0.004; shade.scale.set(1,0.42,1); scene.add(shade);
+  var group=new THREE.Group(); scene.add(group);
+
+  var cedarTex=woodTex("#a26c38"), pineTex=woodTex("#c9a35f");
+  function build(){
+    while(group.children.length){ var ch=group.children.pop(); group.remove(ch); }
+    var H=window.DESIGN.height*0.3048, mat=fenceMat, style=window.DESIGN.style;
+    var dark=new THREE.MeshLambertMaterial({color:0x2e2a26});
+    var postMat, picketMats;
+    if(mat==="iron"){ postMat=new THREE.MeshLambertMaterial({color:0x23272b}); }
+    else{
+      var tex = mat==="cedar"?cedarTex:pineTex;
+      postMat=new THREE.MeshLambertMaterial({map:tex,color:0xb99f7d});
+      picketMats=[0,1,2].map(function(v){ return new THREE.MeshLambertMaterial({map:tex, color:[0xffffff,0xf2e4cf,0xe6d3b3][v]}); });
+    }
+    function box(w,h,d,m,x,y,z,parent){ var ms=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m); ms.position.set(x,y,z); (parent||group).add(ms); return ms; }
+    // posts at segment boundaries (gate opening in the middle, 1.1 wide)
+    [-1.8,-0.55,0.55,1.8].forEach(function(x){ box(0.12,H+0.06,0.12,postMat,x,(H+0.06)/2,0); box(0.17,0.04,0.17,postMat,x,H+0.08,0); });
+    function picketRun(x0,x1,parent,gate){
+      var len=x1-x0;
+      if(mat==="iron"){
+        var n=Math.max(3,Math.floor(len/0.11));
+        for(var i=0;i<=n;i++){ var bx=x0+ (len*i/n);
+          var bar=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,H-0.1,6), postMat); bar.position.set(bx,(H-0.1)/2+0.03,0); (parent||group).add(bar);
+          var tip=new THREE.Mesh(new THREE.ConeGeometry(0.026,0.07,4), postMat); tip.position.set(bx,H-0.015,0); (parent||group).add(tip); }
+        box(len,0.05,0.03,postMat,(x0+x1)/2,H-0.14,0,parent); box(len,0.05,0.03,postMat,(x0+x1)/2,0.16,0,parent);
+        return;
+      }
+      if(style==="horizontal"){
+        var chh=0.135, yOff=0.03, ci=0;
+        while(yOff+chh<H+0.02){ box(len,chh,0.024,picketMats[ci%3],(x0+x1)/2,yOff+chh/2,0,parent); yOff+=chh+0.012; ci++; }
+        return;
+      }
+      var pw=0.14, step= style==="board"?0.105 : style==="shadow"?0.15 : 0.148;
+      var idx=0;
+      for(var x=x0+pw/2; x<x1-0.02; x+=step, idx++){
+        var z=0; if(style==="board"){ z = idx%2? 0.024 : -0.024; } if(style==="shadow"){ z = idx%2? 0.032 : -0.032; }
+        var pk=box(pw,H,0.024, picketMats[idx%3], x, H/2, z, parent);
+        if(gate){ pk.position.x = x - (x0+x1)/2; }
+      }
+      if(!gate){ box(len,0.09,0.02,new THREE.MeshLambertMaterial({map:postMat.map,color:0x9a8468}),(x0+x1)/2,H*0.78,-0.045);
+                 box(len,0.09,0.02,new THREE.MeshLambertMaterial({map:postMat.map,color:0x9a8468}),(x0+x1)/2,H*0.25,-0.045); }
+    }
+    picketRun(-1.78,-0.57); picketRun(0.57,1.78);
+    // gate leaf, swung slightly open
+    var gate=new THREE.Group(); gate.position.set(-0.55,0,0); gate.rotation.y=-0.30; group.add(gate);
+    var inner=new THREE.Group(); inner.position.x=0.55; gate.add(inner);
+    if(mat==="iron"){ picketRun(-0.52,0.52,inner,true); }
+    else{
+      picketRun(-0.52,0.52,inner,true);
+      var braceMat=new THREE.MeshLambertMaterial({map:postMat.map,color:0xcbb28e});
+    }
+    // gate frame + brace + hardware (wood) drawn over inner group local coords
+    if(mat!=="iron"){
+      var fm=new THREE.MeshLambertMaterial({map:postMat.map,color:0x8f7554});
+      box(1.06,0.09,0.03,fm,0,H*0.80,0.035,inner); box(1.06,0.09,0.03,fm,0,H*0.20,0.035,inner);
+      var brace=box(1.18,0.085,0.02,fm,0,H/2,0.04,inner); brace.rotation.z=0.72;
+    }
+    box(0.05,0.10,0.05,dark,-0.47,H*0.78,0.06,inner); box(0.05,0.10,0.05,dark,-0.47,H*0.22,0.06,inner);
+    var latch=new THREE.Mesh(new THREE.SphereGeometry(0.028,10,10),dark); latch.position.set(0.46,H*0.55,0.06); inner.add(latch);
+  }
+  build();
+
+  function markActive(){
+    document.querySelectorAll("[data-dmat]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-dmat")===fenceMat); });
+    document.querySelectorAll("[data-dh]").forEach(function(b){ b.classList.toggle("active", +b.getAttribute("data-dh")===window.DESIGN.height); });
+    document.querySelectorAll("[data-ds]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ds")===window.DESIGN.style); });
+    var sr=document.getElementById("styleRow"); if(sr){ sr.style.display = fenceMat==="iron" ? "none" : "flex"; }
+  }
+  document.querySelectorAll("[data-dmat]").forEach(function(b){ b.addEventListener("click",function(){
+    fenceMat=b.getAttribute("data-dmat"); build(); markActive(); try{ refreshLine(); }catch(e){} }); });
+  document.querySelectorAll("[data-dh]").forEach(function(b){ b.addEventListener("click",function(){
+    window.DESIGN.height=+b.getAttribute("data-dh"); build(); markActive(); try{ refreshLine(); }catch(e){} }); });
+  document.querySelectorAll("[data-ds]").forEach(function(b){ b.addEventListener("click",function(){
+    window.DESIGN.style=b.getAttribute("data-ds"); build(); markActive(); try{ refreshLine(); }catch(e){} }); });
+  markActive();
+
+  var dragging=false,lastX=0,idleFor=9999;
+  canvas.addEventListener("pointerdown",function(e){ dragging=true; lastX=e.clientX; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove",function(e){ if(!dragging){return;} var dx=e.clientX-lastX; lastX=e.clientX; group.rotation.y+=dx*0.012; idleFor=0; });
+  canvas.addEventListener("pointerup",function(){ dragging=false; });
+  (function tick(){ requestAnimationFrame(tick); idleFor++; if(!dragging && idleFor>150){ group.rotation.y+=0.0045; } renderer.render(scene,camera); })();
+}
+</script>
+
+
+<script>
+// Fence Calculator production wiring (Dec 4, 2026). The demo simulated
+// Save and Send; here they write to the same Supabase project and leads
+// table as every other Fences Texas form, through the public REST API
+// with the site's anon key (insert only, row level security enforced).
+// Funnel depth is tracked as append-only stage events in
+// public.lead_stage_events: S0 address, S2 draw started, S3 draw
+// completed, S4 gates and design set, S5 estimate viewed, S6 saved,
+// S7 sent, PHOTO post-conversion photos. Lead rows carry the session
+// id and the furthest stage reached.
+window.FC = (function(){
+ var SB_URL = "https://yybkjsuqcihqzlbnjjtk.supabase.co";
+ var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5Ymtqc3VxY2locXpsYm5qanRrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTczNDgsImV4cCI6MjExMTEzMzM0OH0.KljNXJYN6G1hyw04caXm9Lt1jBrH_BbA7qcDjD4jQoo";
+ var SOURCE_PAGE = "https://fencestexas.com/fence-calculator";
+ var MAT_MAP = { cedar: "Cedar (Most Common)", pine: "Economy (Pine)", iron: "Iron" };
+
+ function uuid(){
+   if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+   return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+     var r = Math.random()*16|0, v = c==="x" ? r : (r&0x3|0x8); return v.toString(16);
+   });
+ }
+ var SID = null, SID_ADDR = null;
+ try {
+   SID = localStorage.getItem("fc_sid"); SID_ADDR = localStorage.getItem("fc_sid_addr");
+   if (!SID) { SID = uuid(); localStorage.setItem("fc_sid", SID); }
+ } catch(e) { SID = uuid(); }
+ function rotateSession(addr){
+   // One session per property: a new address starts a new session.
+   if (SID_ADDR && addr && SID_ADDR !== addr) {
+     SID = uuid();
+     try { localStorage.setItem("fc_sid", SID); } catch(e) {}
+     fired = {};
+   }
+   if (addr) { SID_ADDR = addr; try { localStorage.setItem("fc_sid_addr", addr); } catch(e) {} }
+ }
+
+ function post(path, body){
+   return fetch(SB_URL + "/rest/v1/" + path, {
+     method: "POST",
+     headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+                "Content-Type": "application/json", "Prefer": "return=minimal" },
+     body: JSON.stringify(body)
+   }).then(function(r){ return r.ok; }).catch(function(){ return false; });
+ }
+
+ // reCAPTCHA Enterprise parity with the main LeadForm (Dec 7, 2026).
+ // Same v3 site key, same "lead_submission" action, same verify-recaptcha
+ // Supabase Edge Function doing the server-side check with Google, same
+ // v2 checkbox fallback when the v3 verdict fails, and the verified
+ // token and server score ride on the lead row in the same columns
+ // LeadForm writes (recaptcha_v3_token, recaptcha_v3_score,
+ // recaptcha_v2_token). One deliberate difference: LeadForm's hook
+ // decides the v2 fallback from a client-side placeholder score, so its
+ // v2 challenge never actually renders; here the v2 challenge is driven
+ // by the server verdict, which is the check that counts.
+ // Enforcement is armed only on the production domain. The site key is
+ // registered to fencestexas.com, so execute() cannot succeed anywhere
+ // else (the vercel.app preview and the local sandbox included). Off the
+ // production domain the gate records itself as skipped and lets the
+ // submit through, which keeps the demo and the probes working without
+ // weakening production. On the production domain any failure closes
+ // the gate: no verification, no insert, exactly like LeadForm.
+ var RC_V3_KEY = "6LeEdQkrAAAAAI1P7Tj_bNCck6aXpH9cZxFszIA2";
+ var RC_V2_KEY = "6LcFewkrAAAAAA_wOLvhaJDi81i_-Y6_-ONwIpnz";
+ var RC_ENFORCE = /(^|\.)fencestexas\.com$/.test(window.location.hostname);
+ var rcResult = null;
+ window.__fcRecaptchaGate = "idle";
+ function rcWaitLoaded(){
+   return new Promise(function(resolve){
+     var tries = 0;
+     (function poll(){
+       if (window.grecaptcha && window.grecaptcha.enterprise && window.grecaptcha.enterprise.execute) return resolve(true);
+       if (++tries > 30) return resolve(false);
+       setTimeout(poll, 200);
+     })();
+   });
+ }
+ function rcVerify(body){
+   return fetch(SB_URL + "/functions/v1/verify-recaptcha", {
+     method: "POST",
+     headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+     body: JSON.stringify(body)
+   }).then(function(r){
+     return r.json().catch(function(){ return null; }).then(function(j){ return { status: r.status, body: j }; });
+   }).catch(function(){ return { status: 0, body: null }; });
+ }
+ function rcShowV2(){
+   return new Promise(function(resolve){
+     var wrap = document.getElementById("fcV2");
+     var slot = document.getElementById("fcV2Widget");
+     if (!wrap || !slot || !window.grecaptcha || !window.grecaptcha.enterprise) return resolve(null);
+     wrap.style.display = "block";
+     var wid = null;
+     try { wid = window.grecaptcha.enterprise.render(slot, { sitekey: RC_V2_KEY }); } catch(e) { return resolve(null); }
+     var tries = 0;
+     (function poll(){
+       var resp = "";
+       try { resp = window.grecaptcha.enterprise.getResponse(wid) || ""; } catch(e) {}
+       if (resp) { wrap.style.display = "none"; return resolve(resp); }
+       if (++tries > 300) { wrap.style.display = "none"; return resolve(null); }
+       setTimeout(poll, 1000);
+     })();
+   });
+ }
+ function fcRecaptcha(){
+   window.__fcRecaptchaGate = "called";
+   if (!RC_ENFORCE) {
+     window.__fcRecaptchaGate = "skipped-nonprod";
+     return Promise.resolve({ ok: true, skipped: true, v3Token: null, score: null, v2Token: null });
+   }
+   return rcWaitLoaded().then(function(loaded){
+     if (!loaded) return { ok: false, v3Token: null, score: null, v2Token: null };
+     return window.grecaptcha.enterprise.execute(RC_V3_KEY, { action: "lead_submission" }).then(function(token){
+       return rcVerify({ v3Token: token, v2Token: null }).then(function(res){
+         if (res.body && res.body.success) {
+           return { ok: true, v3Token: token, score: (typeof res.body.score === "number" ? res.body.score : null), v2Token: null };
+         }
+         return rcShowV2().then(function(v2Token){
+           if (!v2Token) return { ok: false, v3Token: token, score: null, v2Token: null };
+           return rcVerify({ v3Token: null, v2Token: v2Token }).then(function(res2){
+             if (res2.body && res2.body.success) return { ok: true, v3Token: token, score: (typeof res2.body.score === "number" ? res2.body.score : 1.0), v2Token: v2Token };
+             return { ok: false, v3Token: token, score: null, v2Token: v2Token };
+           });
+         });
+       });
+     });
+   }).then(function(out){
+     window.__fcRecaptchaGate = out.ok ? (out.skipped ? "skipped-nonprod" : "verified") : "blocked";
+     return out;
+   }).catch(function(){
+     window.__fcRecaptchaGate = "blocked";
+     return { ok: false, v3Token: null, score: null, v2Token: null };
+   });
+ }
+
+ function addrText(){ var el = document.getElementById("addrTitle"); return el ? el.textContent.trim() : ""; }
+ function parseCityZip(addr){
+   var parts = addr.split(",").map(function(s){ return s.trim(); });
+   var city = "", zip = "";
+   if (parts.length >= 3) {
+     city = parts[parts.length-3] || "";
+     var m = (parts[parts.length-2] || "").match(/(\d{5})(-\d{4})?/);
+     if (m) zip = m[1];
+   }
+   return { city: city, zip: zip };
+ }
+ function money(n){ return "$" + n.toLocaleString("en-US"); }
+ function snapshot(){
+   var s = { ft: 0, lo: 0, hi: 0 };
+   try { if (points.length > 1) s = buildSummary(); } catch(e) {}
+   return { total_ft: s.ft, band_lo: s.lo, band_hi: s.hi, material: fenceMat,
+            height_ft: window.DESIGN.height, style: window.DESIGN.style,
+            gates: gates.length, points: points.length };
+ }
+ function designDetails(snap){
+   var segs = [];
+   try {
+     for (var i = 1; i < points.length; i++) {
+       segs.push({ side: "Side " + String.fromCharCode(64+i), ft: Math.round(segFeet(i)) });
+     }
+   } catch(e) {}
+   var bom = null;
+   try { bom = computeBOM(); } catch(e) {}
+   return { material: fenceMat, height_ft: window.DESIGN.height, style: window.DESIGN.style,
+            spec: specText(), gates: gates.length, total_ft: snap.total_ft,
+            band_lo: snap.band_lo, band_hi: snap.band_hi, segments: segs, bom: bom,
+            terrain: currentTerrain(), photos: window.__photoCount || 0,
+            timeline: lastTimeline,
+            estimate_number: (typeof estimateNumber === "function" ? estimateNumber() : null) };
+ }
+ function utm(){
+   var p = new URLSearchParams(window.location.search);
+   return { utm_source: p.get("utm_source") || null, utm_medium: p.get("utm_medium") || null,
+            utm_campaign: p.get("utm_campaign") || null };
+ }
+ function leadRow(contact, stage){
+   var snap = snapshot();
+   var addr = addrText();
+   var cz = parseCityZip(addr);
+   var band = money(snap.band_lo) + " - " + money(snap.band_hi);
+   var dd = designDetails(snap);
+   var estNo = (typeof estimateNumber === "function") ? estimateNumber() : "";
+   var estDate = (typeof estimateDateText === "function") ? estimateDateText() : "";
+   var msgLines = [
+     "Fences Texas",
+     "fencestexas.com · team@fencestexas.com",
+     "Estimate " + estNo + " · " + estDate,
+     "",
+     "Fence Calculator project from fencestexas.com/fence-calculator.",
+     "Design: " + dd.spec + ".",
+     "Drawn on the homeowner's yard: " + snap.total_ft + " ft in " + Math.max(0, points.length-1) + " runs, " + snap.gates + " gate" + (snap.gates===1?"":"s") + ".",
+     "Materials estimate: " + bomLine(computeBOM()) + "."
+   ];
+   if (dd.terrain) msgLines.push(terrainLineText(dd.terrain));
+   if (lastTimeline) msgLines.push("Timeline: " + lastTimeline + ".");
+   msgLines.push("Estimate shown to the homeowner: " + band + ".");
+   msgLines.push("Measured from the homeowner's drawing on aerial imagery. Verify exact measurements on site before work is scheduled.");
+   var msg = msgLines.join("\n");
+   var u = utm();
+   return {
+     name: contact.name || "", email: contact.email || "", phone: contact.phone || "",
+     address: addr, service_type: "Residential Fencing", message: msg,
+     city: cz.city, zip_code: cz.zip,
+     linear_feet: snap.total_ft || null,
+     fence_material: MAT_MAP[fenceMat] || fenceMat,
+     "Estimated Cost Quote": band, estimate_shown: band,
+     source_page: SOURCE_PAGE,
+     utm_source: u.utm_source, utm_medium: u.utm_medium, utm_campaign: u.utm_campaign,
+     funnel_session_id: SID, furthest_stage: stage, design_details: dd,
+     recaptcha_v3_token: rcResult ? rcResult.v3Token : null,
+     recaptcha_v3_score: rcResult ? rcResult.score : null,
+     recaptcha_v2_token: rcResult ? rcResult.v2Token : null
+   };
+ }
+
+ var fired = {};
+ function fireStage(stage, extra){
+   if (fired[stage]) return;
+   fired[stage] = true;
+   var payload = snapshot();
+   payload.client_ts = new Date().toISOString();
+   if (extra) { for (var k in extra) payload[k] = extra[k]; }
+   post("lead_stage_events", { session_id: SID, stage: stage, address: addrText(),
+                               source_page: SOURCE_PAGE, payload: payload });
+   if (stage === "S5" && typeof window.gtag === "function") {
+     try { gtag("event", "estimate_calculated", { service_type: "Residential Fencing", source: "fence_calculator" }); } catch(e) {}
+   }
+ }
+
+ var savedEmail = "";
+ var lastTimeline = null;
+ function saveLead(em){
+   savedEmail = em;
+   return fcRecaptcha().then(function(rc){
+     rcResult = rc;
+     if (!rc.ok) { window.__fcLastSave = "error"; return false; }
+     return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
+       window.__fcLastSave = ok ? "ok" : "error";
+       if (ok) fireStage("S6", { email_captured: true });
+       return ok;
+     });
+   });
+ }
+ function sendLead(nm, ph, em, tl){
+   if (em) savedEmail = em;
+   lastTimeline = tl || null;
+   return fcRecaptcha().then(function(rc){
+     rcResult = rc;
+     if (!rc.ok) { window.__fcLastSend = "error"; return false; }
+     return terrainReady(6000).then(function(){ return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")); }).then(function(ok){
+     window.__fcLastSend = ok ? "ok" : "error";
+     if (ok) {
+       fireStage("S7", { sent: true });
+       if (typeof window.gtag === "function") {
+         var cz = parseCityZip(addrText());
+         try { gtag("event", "generate_lead", { city: cz.city, service_type: "Residential Fencing", project_type: "Fence Calculator" }); } catch(e) {}
+       }
+     }
+     return ok;
+     });
+   });
+ }
+
+ // Stage watcher: polls the tool's own state and records each stage
+ // the first time it is reached. Monotonic by construction.
+ var everDrew = false;
+ setInterval(function(){
+   try {
+     var fd = document.getElementById("frontDoor");
+     var addr = addrText();
+     if (fd && fd.style.display === "none" && addr && addr !== "Your yard") {
+       rotateSession(addr);
+       fireStage("S0");
+     }
+     if (window.__drawing && points.length >= 1) everDrew = true;
+     if (points.length >= 1) fireStage("S2");
+     if (everDrew && !window.__drawing && points.length >= 2) fireStage("S3");
+     if (fired["S3"] && (gates.length > 0 || window.DESIGN.height !== 6 ||
+         window.DESIGN.style !== "side" || fenceMat !== "cedar")) fireStage("S4");
+     var sm = document.getElementById("summaryModal");
+     if (sm && sm.style.display === "flex") fireStage("S5");
+     if ((window.__photoCount || 0) > 0) fireStage("PHOTO", { photo_count: window.__photoCount });
+   } catch(e) {}
+ }, 900);
+
+ return { saveLead: saveLead, sendLead: sendLead, fireStage: fireStage, verifyRecaptcha: fcRecaptcha,
+          recaptchaEnforced: function(){ return RC_ENFORCE; },
+          sessionId: function(){ return SID; } };
+})();
+</script>
+</body></html>
