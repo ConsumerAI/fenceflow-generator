@@ -135,14 +135,17 @@ const Index = () => {
                     <span className="text-texas-terracotta"> DFW fence</span>
                   </h1>
                   <p className="text-muted-foreground mt-4 max-w-3xl text-lg">
-                    Fence leaning, gate dragging, or a bare yard and a dog on a leash? Run the calculator and get a real range for your fence first. Send the form, and one local contractor calls to schedule your free measurement and write the itemized quote. No phone number needed for the estimate, and no list of companies calling you after.
+                    Fence leaning, gate dragging, or a bare yard and a dog on a leash? Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build. If the number works, send the form, and one local contractor calls to schedule your measurement and write the itemized quote. No phone number needed for the estimate, and no list of companies calling you after.
                   </p>
                   <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
-                    <Button className="w-full sm:w-[240px] h-[48px] text-base bg-texas-terracotta text-white hover:bg-texas-earth transition-colors" onClick={(e: React.MouseEvent<HTMLButtonElement>) => scrollToQuote(e)}>
-                      Estimate my fence cost
-                    </Button>
-                    <span className="text-sm text-muted-foreground">Rough footage is fine. No phone number needed for the estimate.</span>
+                    <a href="/fence-calculator" className="inline-flex items-center justify-center w-full sm:w-[240px] h-[48px] rounded-md text-base font-medium bg-texas-terracotta text-white hover:bg-texas-earth transition-colors">
+                      Design Your Fence
+                    </a>
+                    <a href="#quote" onClick={scrollToQuote} className="inline-flex items-center justify-center w-full sm:w-auto h-[48px] px-6 rounded-md text-base font-medium border border-texas-terracotta text-texas-terracotta hover:bg-texas-terracotta/10 transition-colors">
+                      Prefer to skip the drawing? Use the standard form
+                    </a>
                   </div>
+                  <p className="text-sm text-muted-foreground">No sign up. No email. No phone number. See your estimate.</p>
 
                   <div className="flex flex-col sm:flex-row flex-wrap gap-4 mt-6">
                     <div className="flex items-center gap-2 px-4 py-2 bg-texas-terracotta/10 rounded-full">
@@ -181,6 +184,24 @@ const Index = () => {
                 <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
                   <LeadForm />
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Fence calculator: draw the fence on your actual yard */}
+          <section className="py-16 bg-texas-terracotta/5">
+            <div className="container mx-auto px-4 md:px-8">
+              <div className="max-w-3xl mx-auto text-center">
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">Draw your fence. See your estimate.</h2>
+                <p className="text-muted-foreground text-lg mb-4">
+                  Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, place your gates, and see your estimate update as you build.
+                </p>
+                <p className="text-muted-foreground mb-8">
+                  Your drawing becomes your estimate: footage, materials, and gates, priced line by line. No sign up, no email, and no phone number to see it.
+                </p>
+                <a href="/fence-calculator" className="inline-flex items-center justify-center gap-2 rounded-md bg-texas-terracotta px-8 py-4 text-lg font-medium text-white hover:bg-texas-earth transition-colors">
+                  Design Your Fence
+                </a>
               </div>
             </div>
           </section>
