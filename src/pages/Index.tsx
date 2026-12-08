@@ -206,17 +206,17 @@ const Index = () => {
             </div>
           </section>
 
-          {/* Why the estimate is a range */}
+          {/* One price, and what sets it */}
           <section className="py-16 bg-white">
             <div className="container mx-auto px-4 md:px-8">
               <div className="max-w-4xl mx-auto">
-                <h2 className="text-3xl font-bold text-center mb-4">Why the estimate is a range, not a number</h2>
+                <h2 className="text-3xl font-bold text-center mb-4">One price, set by what you draw and what you pick</h2>
                 <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-10">
-                  The calculator prices what you type in: footage, material, and gates. Where your job lands inside the range depends on the yard itself, and that is exactly what the free measurement settles.
+                  The calculator gives you one price, not a range. It prices what you draw: footage, material, and gates, each at its own rate, line by line on the estimate card. These are the choices and conditions that set it.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div className="bg-secondary/20 rounded-lg p-6">
-                    <h3 className="font-semibold mb-3">What pushes a job toward the low end</h3>
+                    <h3 className="font-semibold mb-3">What keeps the price lower</h3>
                     <ul className="space-y-2 text-muted-foreground">
                       <li>Pine instead of cedar. Pine runs about half the per-foot cost of cedar, and for a fence you plan to stain and keep, it is a fair budget answer.</li>
                       <li>A straight, level run with easy access for the crew and materials.</li>
@@ -225,7 +225,7 @@ const Index = () => {
                     </ul>
                   </div>
                   <div className="bg-secondary/20 rounded-lg p-6">
-                    <h3 className="font-semibold mb-3">What pushes a job toward the high end</h3>
+                    <h3 className="font-semibold mb-3">What raises the price</h3>
                     <ul className="space-y-2 text-muted-foreground">
                       <li>Cedar, board-on-board, with trim and cap: the premium backyard build, and the priciest of the wood options.</li>
                       <li>Gates. Every gate is its own line item, and wide or automated gates add hardware and labor.</li>
@@ -235,7 +235,7 @@ const Index = () => {
                   </div>
                 </div>
                 <p className="text-muted-foreground text-center max-w-2xl mx-auto mt-10">
-                  The range is a planning number, not a promise. The written quote after the measurement is the real price, with tear-out, gates, and permit on their own lines, so you can see exactly where the money goes.
+                  Your estimate is priced at the rate shown on the card. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes. The written quote after the measurement carries tear-out, gates, and permit on their own lines, so you can see exactly where the money goes.
                 </p>
               </div>
             </div>
@@ -276,7 +276,7 @@ const Index = () => {
 
                   <div className="w-8 h-8 bg-texas-terracotta rounded-full flex items-center justify-center text-white text-xl font-bold mx-auto mb-4">1</div>
                   <h3 className="font-semibold mb-2">Run your estimate</h3>
-                  <p className="text-muted-foreground">Footage, material, and gates get you a real range in about 60 seconds. No phone number needed for the estimate.</p>
+                  <p className="text-muted-foreground">Footage, material, and gates get you one real price in about 60 seconds. No phone number needed for the estimate.</p>
                 </div>
 
                 <div className="text-center bg-white rounded-lg p-6 shadow-sm">
@@ -461,7 +461,7 @@ const Index = () => {
                 <div className="space-y-6">
                   <h2 className="text-3xl md:text-4xl font-bold">Ready to price your fence?</h2>
                   <p className="text-lg text-muted-foreground">
-                    Start with the free estimate. If the range works for you, send the form, and your contractor calls within one business day to schedule the free measurement.
+                    Start with the free estimate. If the price works for you, send the form, and your contractor calls within one business day to schedule the free measurement.
                   </p>
                   <ul className="space-y-3">
                     <li className="flex items-center gap-3">
