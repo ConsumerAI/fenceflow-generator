@@ -4,7 +4,7 @@
 <meta name="description" content="Draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate. Free fence calculator from Fences Texas.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GRJ25LVL9R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GRJ25LVL9R',{send_page_view:false});</script>
-<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:Arial,sans-serif}
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1c2c;font-family:Arial,sans-serif}
 #c{position:absolute;inset:0}
 #hud{position:absolute;top:12px;left:12px;z-index:10;background:rgba(0,0,0,.68);color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.5;max-width:340px}
 #hud b{font-size:15px}
@@ -12,7 +12,7 @@
 #hud button.secondary{background:#444;color:#fff}
 #readout{margin-top:8px;font-size:14px;color:#ffd75e;min-height:20px}
 #veil{position:absolute;inset:0;z-index:20;background:#0b1c2c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-direction:column;gap:10px}
-#err{position:absolute;inset:auto 12px 12px 12px;z-index:30;background:rgba(140,0,0,.88);color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+.cesium-widget-errorPanel{display:none!important}
 .drawing #c{cursor:crosshair}
 #fdAc .acItem{padding:12px 14px;cursor:pointer;border-top:1px solid #eef2f5;font-size:14.5px;line-height:1.4;color:#1c2733;-webkit-tap-highlight-color:transparent}
 #fdAc .acItem:first-child{border-top:0}
@@ -33,7 +33,7 @@
 <body><div id="c"></div>
 <div id="veil"><div>Loading your yard in 3D...</div><div style="font-size:13px;opacity:.75">Streaming Google's photorealistic model of your property</div></div>
 
-<div id="frontDoor" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,14,18,0.45)">
+<div id="frontDoor" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,14,18,0.30)">
  <div style="background:#fff;border-radius:16px;padding:28px 26px;max-width:420px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,0.35);color:#1c2733;font-family:inherit">
   <div style="font-size:27px;font-weight:800;line-height:1.2">Draw your fence.<br>See your estimate.</div>
   <div style="font-size:15px;color:#4a5a68;margin-top:10px;line-height:1.5">Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build.</div>
@@ -131,7 +131,6 @@
  </div>
 </div>
 <div id="hint" style="font-size:12px;opacity:.8"></div></div>
-<div id="err"></div>
 <script>
 var CDNS=[
  "https://cdn.jsdelivr.net/npm/cesium@1.118.2/Build/Cesium/",
@@ -146,7 +145,7 @@ function tryCdn(i){
  s.onload=function(){start(base);}; s.onerror=function(){tryCdn(i+1);};
  document.head.appendChild(s);
 }
-function showErr(m){var e=document.getElementById("err");e.textContent=m;e.style.display="block";}
+function showErr(m){ try{ window.__fbLog=window.__fbLog||[]; window.__fbLog.push({ev:"error",msg:String(m)}); }catch(e){} try{ console.log("[fb] error:",String(m)); }catch(e){} }
 var viewer,tileset,handler;
 var IS_MOBILE=false;
 try{ IS_MOBILE=!!(window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 700px)").matches)); }catch(e){ IS_MOBILE=(window.innerWidth<=700); }
@@ -158,18 +157,82 @@ function start(base){
  try{
  window.CESIUM_BASE_URL=base;
  Cesium.Ion.defaultAccessToken="";
+ // Cesium ion is not part of this stack (Dec 8, 2026): the token stays
+ // empty, no ion imagery, terrain, geocoder, or asset is ever requested,
+ // and the library default ion logo credit is replaced with an empty
+ // credit before any viewer exists, so the ion logo never renders.
+ // Credits on screen stay limited to our own layers: Google Maps, Esri,
+ // Google.
+ try{ Cesium.CreditDisplay.cesiumCredit=new Cesium.Credit(""); }catch(e){}
+ // The photorealistic tileset Google attribution otherwise ships as an
+ // image hosted on a Cesium ion domain; swap it for a plain text credit,
+ // the same style the flat layer already uses, so no asset is fetched
+ // from an ion host at any point in a session.
+ try{ Cesium.GoogleMaps.getDefaultCredit=function(){ return new Cesium.Credit("Google"); }; }catch(e){}
  viewer=new Cesium.Viewer("c",{timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,baseLayer:false});
  try{ viewer.resolutionScale=Math.min(window.devicePixelRatio||1,2); }catch(e){}
+ // No Cesium error UI may ever reach a visitor: render-loop errors stay
+ // silent and the widget error panel is a no-op in both viewers.
+ try{ viewer.cesiumWidget.showRenderLoopErrors=false; viewer.cesiumWidget.showErrorPanel=function(){}; }catch(e){}
+ // Front door Earth backdrop (Dec 8, 2026): the main viewer is the front
+ // door backdrop. Texture the globe with Esri World Imagery at globe
+ // scale (maximumLevel 8 is plenty from orbit and costs a handful of
+ // low-zoom tiles) so the card floats over a real Earth with visible
+ // continents instead of the bare base-color ellipsoid. The layer exists
+ // only while the front door is up: frameHouse removes it on arrival,
+ // so it can never sit under the lot-level layers or be mistaken for
+ // imagery by the pixel watch.
+ var backdropLayer=null;
+ try{ backdropLayer=viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",maximumLevel:8,credit:"Esri World Imagery"})); }catch(e){}
+ window.__removeBackdrop=function(){ if(backdropLayer){ try{ viewer.imageryLayers.remove(backdropLayer,true); }catch(e){} backdropLayer=null; } };
+ try{ if(viewer.scene.globe){ viewer.scene.globe.showGroundAtmosphere=true; } if(viewer.scene.skyAtmosphere){ viewer.scene.skyAtmosphere.show=true; } }catch(e){}
  viewer.clock.currentTime=Cesium.JulianDate.fromIso8601("2026-12-02T18:30:00Z");
  if(viewer.scene.globe){viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString("#77815f");}
  var ctl=viewer.scene.screenSpaceCameraController;
  ctl.minimumZoomDistance=25; ctl.maximumZoomDistance=500;
  ctl.enableRotate=false; ctl.enableTilt=false;
  try{ g2dGetSession().catch(function(){}); }catch(e){}
- Cesium.createGooglePhotorealistic3DTileset("AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc",{maximumScreenSpaceError:(IS_MOBILE?12:6),cacheBytes:268435456,maximumCacheOverflowBytes:134217728}).then(function(ts){
-   tileset=ts; viewer.scene.primitives.add(ts);
-   window.__tileFailedCount=0;
-   ts.tileFailed.addEventListener(function(){ window.__tileFailedCount++; });
+ window.__tileFailedCount=0;
+ // Deferred main tileset (Dec 8, 2026, error-surface fix): the
+ // photorealistic tileset used to be created here, at page load, in
+ // front of the front door, and its promise gated ALL of the tool
+ // wiring below. Its root request (tile.googleapis.com v1 3dtiles
+ // root.json) is referer-gated by the Maps key website restrictions:
+ // any surface whose referer does not match (a preview host, an
+ // unregistered alias, a stripped referer) gets a 403 PERMISSION_DENIED,
+ // the creation promise rejected, and the old code painted the raw
+ // error in a red banner while the wiring never ran, leaving the whole
+ // calculator dead behind the card. Now the wiring runs
+ // unconditionally, and the tileset is created lazily by
+ // ensureMainTileset(): first on arrival (frameHouse), and on any
+ // explicit switch into 3D. A failure is logged to window.__fbLog
+ // only; the flat stage is the product surface and 3D stays a silent
+ // upgrade attempt. The background verifier keeps its own tileset.
+ window.__mainTilesetState="idle";
+ function ensureMainTileset(){
+   if(window.__mainTilesetState==="pending"||window.__mainTilesetState==="ready"){ return; }
+   window.__mainTilesetState="pending";
+   Cesium.createGooglePhotorealistic3DTileset("AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc",{maximumScreenSpaceError:(IS_MOBILE?12:6),cacheBytes:268435456,maximumCacheOverflowBytes:134217728}).then(function(ts){
+     window.__mainTilesetState="ready";
+     tileset=ts; viewer.scene.primitives.add(ts);
+     ts.tileFailed.addEventListener(function(){ window.__tileFailedCount++; });
+     ts.allTilesLoaded.addEventListener(function(){ window.__flightTilesLoaded=true; });
+     if(window.__imageryMode==="esri"){ ts.show=false; }
+   }).catch(function(e){
+     window.__mainTilesetState="failed";
+     try{ window.__fbLog=window.__fbLog||[]; window.__fbLog.push({ev:"tileset-error",where:"main",msg:String(e)}); }catch(e2){}
+     try{ console.log("[fb] main tileset failed:",String(e)); }catch(e2){}
+   });
+ }
+ window.__ensureMainTileset=ensureMainTileset;
+ wireTool();
+ // Front door framing (Dec 8, 2026): the wiring pre-positions the
+ // camera over Keller for the old 3D backdrop; the front door instead
+ // holds a full Earth view centered on the middle of the country, so
+ // the card floats over the textured globe. Arrival repositions the
+ // camera as before; nothing else moves it while the front door is up.
+ try{ viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(-97,33,13500000),orientation:{heading:0,pitch:Cesium.Math.toRadians(-90),roll:0}}); }catch(e){}
+ function wireTool(){
    // Olive-void safety net, v2 (Dec 8, 2026): the v1 guard trusted the
    // allTilesLoaded latch and checked exactly once, about 7 seconds after the
    // anchor. That event is a latch, not a measurement: Cesium fires it whenever
@@ -349,6 +412,7 @@ function start(base){
        document.body.appendChild(div); b.div=div;
        var v2=new Cesium.Viewer(div,{timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,baseLayer:false});
        b.viewer=v2;
+       try{ v2.cesiumWidget.showRenderLoopErrors=false; v2.cesiumWidget.showErrorPanel=function(){}; }catch(e){}
        try{ v2.resolutionScale=1; }catch(e){}
        v2.clock.currentTime=Cesium.JulianDate.fromIso8601("2026-12-02T18:30:00Z");
        if(v2.scene.globe){ v2.scene.globe.baseColor=Cesium.Color.fromCssColorString("#77815f"); }
@@ -449,6 +513,8 @@ function start(base){
          if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
          if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
          window.__arriveFlatH=70;
+         if(window.__removeBackdrop){ window.__removeBackdrop(); }
+         if(window.__ensureMainTileset){ window.__ensureMainTileset(); }
          setImageryMode("esri");
          fbLog({seq:seq,id:"arr"},{ev:"arrive",mode:"flat"});
          if(window.__startBg3dVerify){ window.__startBg3dVerify(seq,lat,lng); }
@@ -467,10 +533,12 @@ function start(base){
    var flyIn=fly0;
    window.__pendingFly=function(){ flyIn(); };
    var veilDone=false;
-   ts.allTilesLoaded.addEventListener(function(){ window.__flightTilesLoaded=true; if(!veilDone){veilDone=true; document.getElementById("veil").style.display="none";} });
    setTimeout(function(){ if(!veilDone){veilDone=true; document.getElementById("veil").style.display="none";} },45000);
    setupDrawing(); wireFence(); setupOrbit();
- }).catch(function(e){showErr("3D tiles failed to load: "+e); document.getElementById("veil").style.display="none";});
+   // Flat-first: nothing about the working tool waits on the 3D tileset
+   // anymore, so the loading veil lifts as soon as the wiring is live.
+   veilDone=true; document.getElementById("veil").style.display="none";
+ }
  }catch(e){showErr("Viewer error: "+e);}
 }
 function pickGround(movement){
@@ -855,6 +923,7 @@ function setImageryMode(m){
  } else {
    var wasFlat=(imageryMode==="esri");
    imageryMode="3d"; window.__imageryMode="3d";
+   if(window.__ensureMainTileset){ window.__ensureMainTileset(); }
    window.__fbVisited3d=true;
    if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
    if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
