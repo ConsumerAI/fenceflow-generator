@@ -480,7 +480,21 @@ function start(base){
        b.latchStreak=0;
        if(verdict==="void"||verdict==="voidish"){ b.voidStreak++; } else { b.voidStreak=0; }
        if(b.voidStreak>=2 && elapsed>=3600){ bgFinish(b,"unavailable","void-persistent",probe); return; }
-       if(last){ bgFinish(b,"unavailable","never-verified",probe); return; }
+       if(last){
+         // Resilience (Dec 8, 2026, defect D4): the fixed check schedule
+         // can be consumed entirely by loading reads when tile delivery
+         // or the render loop runs slow, closing the case at about 26 s
+         // while the tileset is still arriving (one E2E run verified at
+         // 7.5 s, the next never verified in 90 s on the same build).
+         // Keep re-checking on a short cadence until a verdict lands or
+         // a hard 120 s deadline passes. Verdict rules, pixel
+         // thresholds, and the no-auto-switch rule are unchanged.
+         if(elapsed < 120000){
+           b.timers.push(setTimeout(function(){ runBgCheck(b, k+1, true); }, 4000));
+           return;
+         }
+         bgFinish(b,"unavailable","never-verified",probe); return;
+       }
      });
    }
    window.TARGET={lat:32.9342,lng:-97.2296};
@@ -1389,7 +1403,7 @@ function openYard(q){
   .catch(function(e){ var er=document.getElementById("fdErr"); if(er){er.style.display="block";} if(window.__fdReset){window.__fdReset();} });
 }
 document.getElementById("fdGo").addEventListener("click",function(){
- var q=document.getElementById("fdAddr").value.trim(); if(!q){ return; }
+ var q=(document.getElementById("fdAddr").value || "").trim(); if(!q){ return; }
  acHide();
  var b=this; b.textContent="Flying to your house..."; b.disabled=true;
  window.__fdReset=function(){ b.textContent="Design Your Fence"; b.disabled=false; };
@@ -1478,9 +1492,9 @@ function acSelect(idx){
 if(acInput&&acBox){
  acInput.addEventListener("input",function(){
    var sel=window.__acSelectedPlace;
-   if(sel&&acInput.value.trim()!==sel.formatted){ window.__acSelectedPlace=null; }
+   if(sel&&(acInput.value || "").trim()!==sel.formatted){ window.__acSelectedPlace=null; }
    if(acTimer){ clearTimeout(acTimer); acTimer=null; }
-   var q=acInput.value.trim();
+   var q=(acInput.value || "").trim();
    if(q.length<3){ acHide(); return; }
    acTimer=setTimeout(function(){ acFetch(q); },220);
  });
@@ -1564,6 +1578,7 @@ function buildSummary(){
  if(meta){ meta.textContent="Estimate "+estimateNumber()+" \u00B7 "+estimateDateText(); }
  var recap=document.getElementById("smRecap");
  if(recap){ recap.textContent=addrNow+" \u00B7 "+est.ft+" ft \u00B7 $"+est.price.toLocaleString(); }
+ try { if (window.FC && window.FC.captureFrozen) window.FC.captureFrozen(est); } catch(e) {}
  return {ft:est.ft, price:est.price, point:est.point};
 }
 document.getElementById("finishBtn").addEventListener("click",function(){
@@ -1586,7 +1601,7 @@ document.getElementById("smSaveToggle").addEventListener("click",function(ev){
  f.style.display=(f.style.display==="block")?"none":"block";
 });
 document.getElementById("smSaveBtn").addEventListener("click",function(){
- var em=document.getElementById("smEmail").value.trim();
+ var em=(document.getElementById("smEmail").value || "").trim();
  var done=document.getElementById("smSaveDone");
  if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.textContent="Enter the email you want the estimate sent to."; return; }
  var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.textContent="Saving...";
@@ -1600,18 +1615,17 @@ document.getElementById("smSaveBtn").addEventListener("click",function(){
  });
 });
 document.getElementById("smSendBtn").addEventListener("click",function(){
- var nm=document.getElementById("smName").value.trim();
- var ph=document.getElementById("smPhone").value.trim();
- var em=document.getElementById("smSendEmail").value.trim();
+ var nm=(document.getElementById("smName").value || "").trim();
+ var ph=(document.getElementById("smPhone").value || "").trim();
+ var em=(document.getElementById("smSendEmail").value || "").trim();
  var done=document.getElementById("smSendDone");
  if(!nm || ph.replace(/\D/g,"").length<10){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your name and a mobile number so the contractor can reach you."; return; }
  if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your email so we can send your copy of the estimate."; return; }
  if(!window.__timeline){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="One more tap: tell us when you want this built, so your contractor can plan."; return; }
  var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
  window.FC.sendLead(nm,ph,em,window.__timeline).then(function(ok){
-  btn.disabled=false;
-  if(!ok){ done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
-  var s=buildSummary();
+  if(!ok){ btn.disabled=false; done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
+  var s=(window.FC && window.FC.frozenSnapshot && window.FC.frozenSnapshot()) || buildSummary();
   done.style.color="#1c2733";
   done.innerHTML="<b>Done.</b> Here is exactly what your contractor receives:<br>" +
    "&middot; Fences Texas estimate "+estimateNumber()+" &middot; "+estimateDateText()+"<br>" +
@@ -1794,6 +1808,12 @@ window.FC = (function(){
  var SB_URL = "https://yybkjsuqcihqzlbnjjtk.supabase.co";
  var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5Ymtqc3VxY2locXpsYm5qanRrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTczNDgsImV4cCI6MjExMTEzMzM0OH0.KljNXJYN6G1hyw04caXm9Lt1jBrH_BbA7qcDjD4jQoo";
  var SOURCE_PAGE = "https://fencestexas.com/fence-calculator";
+ // Page-error recorder (Dec 8, 2026, defect D6): uncaught errors are
+ // recorded in window.__fbLog with message and line so a future
+ // occurrence is attributable. Nothing is ever shown to the visitor.
+ window.addEventListener("error", function(ev){
+   try { window.__fbLog.push({ ev: "page-error", msg: String((ev && ev.message) || ""), line: (ev && ev.lineno) || 0 }); } catch(e) {}
+ });
  var MAT_MAP = { cedar: "Cedar (Most Common)", pine: "Economy (Pine)", iron: "Iron" };
 
  function uuid(){
@@ -1802,19 +1822,21 @@ window.FC = (function(){
      var r = Math.random()*16|0, v = c==="x" ? r : (r&0x3|0x8); return v.toString(16);
    });
  }
- var SID = null, SID_ADDR = null;
- try {
-   SID = localStorage.getItem("fc_sid"); SID_ADDR = localStorage.getItem("fc_sid_addr");
-   if (!SID) { SID = uuid(); localStorage.setItem("fc_sid", SID); }
- } catch(e) { SID = uuid(); }
+ // Session identity (fixed Dec 8, 2026, defect D1): one session id per
+ // tool load, minted here and never changed for the life of the page.
+ // The previous design persisted the id in localStorage and rotated it
+ // whenever the stage watcher saw different address text, which reset
+ // the stage fired-set mid-session and let activity from one homeowner
+ // write under two identities (in the Dec 8 E2E run, two S7 lead rows
+ // at two different prices). Identity is no longer read from or written
+ // to localStorage at all: a second tab, a returning visit, or an
+ // address edit can never split or merge a live session.
+ var SID = uuid();
+ var SID_ADDR = null;
  function rotateSession(addr){
-   // One session per property: a new address starts a new session.
-   if (SID_ADDR && addr && SID_ADDR !== addr) {
-     SID = uuid();
-     try { localStorage.setItem("fc_sid", SID); } catch(e) {}
-     fired = {};
-   }
-   if (addr) { SID_ADDR = addr; try { localStorage.setItem("fc_sid_addr", addr); } catch(e) {} }
+   // Address bookkeeping only. Identity never rotates within a load,
+   // and the fired-set is never reset after load.
+   if (addr) SID_ADDR = addr;
  }
 
  function post(path, body){
@@ -1916,7 +1938,7 @@ window.FC = (function(){
    });
  }
 
- function addrText(){ var el = document.getElementById("addrTitle"); return el ? el.textContent.trim() : ""; }
+ function addrText(){ var el = document.getElementById("addrTitle"); return el ? String(el.textContent || "").trim() : ""; }
  function parseCityZip(addr){
    var parts = addr.split(",").map(function(s){ return s.trim(); });
    var city = "", zip = "";
@@ -1928,12 +1950,55 @@ window.FC = (function(){
    return { city: city, zip: zip };
  }
  function money(n){ return "$" + n.toLocaleString("en-US"); }
- function snapshot(){
-   var s = { ft: 0, price: 0, point: 0 };
-   try { if (points.length > 1) s = buildSummary(); } catch(e) {}
+ function segListOf(est){
+   var segs = [];
+   (est.sides || []).forEach(function(sd){ segs.push(sd.ft); });
+   return segs;
+ }
+ function liveSnapshot(){
+   var s = { ft: 0, price: 0, point: 0, sides: [] };
+   try { if (points.length > 1) s = computeEstimate(); } catch(e) {}
    return { total_ft: s.ft, price: s.price, point_estimate: s.point, material: fenceMat,
             height_ft: window.DESIGN.height, style: window.DESIGN.style,
-            gates: gates.length, points: points.length };
+            gates: gates.length, points: points.length, segs: segListOf(s) };
+ }
+ // Frozen estimate (Dec 8, 2026, defects D1 and D3): the estimate is
+ // computed once, at the moment it is presented to the homeowner
+ // (buildSummary calls captureFrozen with the exact figures it just
+ // rendered), and every downstream artifact copies the frozen values:
+ // stage event payloads, the lead row, and the estimate email. Nothing
+ // recomputes a price at insert time. If the drawing changes after a
+ // presentation, the state signature stops matching and the next
+ // presentation freezes a new estimate under a new freeze id.
+ var FROZEN = null, freezeSeq = 0;
+ function stateSig(snap){
+   return [snap.total_ft, snap.price, snap.point_estimate, snap.gates, snap.material,
+           snap.height_ft, snap.style, snap.points, (snap.segs || []).join(",")].join("|");
+ }
+ function captureFrozen(est){
+   var snap;
+   if (est) {
+     snap = { total_ft: est.ft, price: est.price, point_estimate: est.point, material: fenceMat,
+              height_ft: window.DESIGN.height, style: window.DESIGN.style,
+              gates: gates.length, points: points.length, segs: segListOf(est) };
+   } else {
+     snap = liveSnapshot();
+   }
+   if (!snap.total_ft) { return FROZEN; }
+   var sig = stateSig(snap);
+   if (FROZEN && FROZEN.sig === sig) return FROZEN;
+   freezeSeq++;
+   FROZEN = { id: freezeSeq, sig: sig, snap: snap, dd: designDetails(snap) };
+   return FROZEN;
+ }
+ function frozenCurrent(){
+   if (!FROZEN) return null;
+   return stateSig(liveSnapshot()) === FROZEN.sig ? FROZEN : null;
+ }
+ function snapshot(){
+   var f = frozenCurrent();
+   if (f) { var c = {}; for (var k in f.snap) c[k] = f.snap[k]; return c; }
+   return liveSnapshot();
  }
  function designDetails(snap){
    var segs = [];
@@ -1961,7 +2026,19 @@ window.FC = (function(){
    var addr = addrText();
    var cz = parseCityZip(addr);
    var price = money(snap.price);
-   var dd = designDetails(snap);
+   var ddFrozen = frozenCurrent();
+   var dd;
+   if (ddFrozen) {
+     dd = {}; for (var dk in ddFrozen.dd) dd[dk] = ddFrozen.dd[dk];
+     // Price-bearing fields stay frozen. Only descriptive fields that
+     // legitimately settle after presentation are refreshed at insert:
+     // the timeline (picked in the modal after the estimate is shown)
+     // and terrain (measured async, never priced).
+     dd.timeline = lastTimeline;
+     try { var terrNow = currentTerrain(); if (terrNow) dd.terrain = terrNow; } catch(e) {}
+   } else {
+     dd = designDetails(snap);
+   }
    var estNo = (typeof estimateNumber === "function") ? estimateNumber() : "";
    var estDate = (typeof estimateDateText === "function") ? estimateDateText() : "";
    var msgLines = [
@@ -1990,6 +2067,7 @@ window.FC = (function(){
      source_page: SOURCE_PAGE,
      utm_source: u.utm_source, utm_medium: u.utm_medium, utm_campaign: u.utm_campaign,
      funnel_session_id: SID, furthest_stage: stage, design_details: dd,
+     preferred_timeline: (stage === "S7" ? (lastTimeline || null) : null),
      recaptcha_v3_token: rcResult ? rcResult.v3Token : null,
      recaptcha_v3_score: rcResult ? rcResult.score : null,
      recaptcha_v2_token: rcResult ? rcResult.v2Token : null
@@ -2012,28 +2090,70 @@ window.FC = (function(){
 
  var savedEmail = "";
  var lastTimeline = null;
+ // Exactly-once submit (Dec 8, 2026, defect D1): a Save or Send action
+ // inserts at most one lead row per frozen estimate. Calls that arrive
+ // while a submit is in flight return the in-flight promise; calls that
+ // arrive after a successful submit for the same frozen estimate (and,
+ // for Save, the same email address) return the completed result
+ // without inserting again. A failed submit clears the flight so the
+ // homeowner can retry. A changed drawing freezes a new estimate with
+ // a new key, which may legitimately insert a new row.
+ var saveFlight = null, saveDoneKey = null;
+ var sendFlight = null, sendDoneKey = null;
+ function submitKey(extra){
+   if (!FROZEN) { try { captureFrozen(); } catch(e) {} }
+   return (FROZEN ? "F" + FROZEN.id : "live") + "|" + (extra || "");
+ }
+ function requestEstimateEmail(stage){
+   // Asks the send-estimate-email Edge Function to email the homeowner
+   // their copy of the estimate (Dec 8, 2026, defect D2). The function
+   // composes from the stored lead row, so the email always matches
+   // the row exactly. Fire and forget: any failure is recorded in
+   // __fbLog and never surfaces to the visitor or blocks the funnel.
+   try {
+     fetch(SB_URL + "/functions/v1/send-estimate-email", {
+       method: "POST",
+       headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+       body: JSON.stringify({ session_id: SID, stage: stage })
+     }).then(function(r){
+       try { window.__fbLog.push({ ev: "estimate-email", stage: stage, status: r.status }); } catch(e) {}
+     }).catch(function(){
+       try { window.__fbLog.push({ ev: "estimate-email", stage: stage, status: 0 }); } catch(e) {}
+     });
+   } catch(e) {}
+ }
  function saveLead(em){
    savedEmail = em;
-   return fcRecaptcha().then(function(rc){
+   var key = submitKey(em);
+   if (saveDoneKey === key) { window.__fcLastSave = "ok"; return Promise.resolve(true); }
+   if (saveFlight) return saveFlight;
+   saveFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSave = "error"; return false; }
      return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
        window.__fcLastSave = ok ? "ok" : "error";
-       if (ok) fireStage("S6", { email_captured: true });
+       if (ok) { saveDoneKey = key; fireStage("S6", { email_captured: true }); requestEstimateEmail("S6"); }
        return ok;
      });
-   });
+   }).then(function(ok){ saveFlight = null; return ok; }, function(){ saveFlight = null; return false; });
+   return saveFlight;
  }
  function sendLead(nm, ph, em, tl){
    if (em) savedEmail = em;
    lastTimeline = tl || null;
-   return fcRecaptcha().then(function(rc){
+   var key = submitKey("");
+   if (sendDoneKey === key) { window.__fcLastSend = "ok"; return Promise.resolve(true); }
+   if (sendFlight) return sendFlight;
+   var contact = { name: nm, phone: ph, email: savedEmail };
+   sendFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSend = "error"; return false; }
-     return terrainReady(6000).then(function(){ return post("leads", leadRow({ name: nm, phone: ph, email: savedEmail }, "S7")); }).then(function(ok){
+     return terrainReady(6000).then(function(){ return post("leads", leadRow(contact, "S7")); }).then(function(ok){
      window.__fcLastSend = ok ? "ok" : "error";
      if (ok) {
+       sendDoneKey = key;
        fireStage("S7", { sent: true });
+       requestEstimateEmail("S7");
        if (typeof window.gtag === "function") {
          var cz = parseCityZip(addrText());
          try { gtag("event", "generate_lead", { city: cz.city, service_type: "Residential Fencing", project_type: "Fence Calculator" }); } catch(e) {}
@@ -2041,7 +2161,8 @@ window.FC = (function(){
      }
      return ok;
      });
-   });
+   }).then(function(ok){ sendFlight = null; return ok; }, function(){ sendFlight = null; return false; });
+   return sendFlight;
  }
 
  // Stage watcher: polls the tool's own state and records each stage
@@ -2067,6 +2188,8 @@ window.FC = (function(){
  }, 900);
 
  return { saveLead: saveLead, sendLead: sendLead, fireStage: fireStage, verifyRecaptcha: fcRecaptcha,
+          captureFrozen: captureFrozen,
+          frozenSnapshot: function(){ var f = frozenCurrent(); return f ? { ft: f.snap.total_ft, price: f.snap.price, point: f.snap.point_estimate } : null; },
           recaptchaEnforced: function(){ return RC_ENFORCE; },
           sessionId: function(){ return SID; } };
 })();
