@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import PoolComplianceChecker from '@/components/PoolComplianceChecker';
 
 // Landing page for the Texas pool fence compliance checker (embed
@@ -164,7 +164,7 @@ const ToolsPoolCompliancePage = () => {
               <p className="text-center text-muted-foreground mb-8">
                 Describe the property once. Your contractor will call within one business day to schedule the visit, confirm the barrier reading for your address, and quote the work in writing.
               </p>
-              <LeadForm city="Dallas Fort Worth" />
+              <CalculatorFunnel city="Dallas Fort Worth" />
             </div>
           </div>
         </section>

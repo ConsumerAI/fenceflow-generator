@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import PermitChecker from '@/components/PermitChecker';
 
 // Landing page for the DFW fence permit checker (Dec 1, 2026). The tool
@@ -160,7 +160,7 @@ const ToolsPermitCheckerPage = () => {
               <p className="text-center text-muted-foreground mb-8">
                 Describe the job once. Your contractor will call within one business day to schedule your free measurement, confirm the permit reading for your address, and quote the work in writing.
               </p>
-              <LeadForm city="Dallas Fort Worth" />
+              <CalculatorFunnel city="Dallas Fort Worth" />
             </div>
           </div>
         </section>
