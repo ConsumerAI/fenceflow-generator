@@ -5,7 +5,7 @@ import PartnerProof from '@/components/PartnerProof';
 
 // Fence Calculator landing page (Dec 4, 2026). The lead magnet: a
 // homeowner lands here, draws the fence line on their own yard, and
-// sees a real estimate range before any contact information is asked
+// sees a real estimate, one price, before any contact information is asked
 // for. The tool itself ships as a self-contained static file
 // (public/fence-calculator-tool.html) and runs in the iframe below;
 // this page is the indexable shell around it: search-facing copy, the
@@ -122,9 +122,9 @@ const FenceCalculatorPage = () => {
                 <div className="bg-secondary/20 rounded-lg p-6">
                   <p className="font-bold text-texas-terracotta mb-2">2. See your estimate</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Pick cedar, pine, or iron, a height, and a style, and see the estimate
-                    range for your exact footage. Save it by email if you want it sent to
-                    you. Nothing is required to look.
+                    Pick cedar, pine, or iron, a height, and a style, and see one price
+                    for your exact footage, priced line by line. Save it by email if you
+                    want it sent to you. Nothing is required to look.
                   </p>
                 </div>
                 <div className="bg-secondary/20 rounded-lg p-6">
@@ -139,10 +139,11 @@ const FenceCalculatorPage = () => {
 
               <div className="mt-10 space-y-3 text-muted-foreground leading-relaxed">
                 <p>
-                  The estimate is measured from your drawing on aerial imagery, so treat it
-                  as a planning range, not a final price. Your contractor verifies exact
-                  measurements on site before any work is scheduled, and the written quote
-                  is the number you approve.
+                  The estimate is measured from your drawing on aerial imagery, and it is
+                  one price at the rate shown. Your contractor verifies the measurements
+                  on site before work starts; if the measured footage differs, the total
+                  adjusts at that same rate, nothing else changes. The written quote after
+                  the measurement is the number you approve.
                 </p>
                 <p>
                   Your drawing, measurements, and design go to that one contractor only.
