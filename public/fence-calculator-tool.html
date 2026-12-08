@@ -165,6 +165,7 @@ function start(base){
  var ctl=viewer.scene.screenSpaceCameraController;
  ctl.minimumZoomDistance=25; ctl.maximumZoomDistance=500;
  ctl.enableRotate=false; ctl.enableTilt=false;
+ try{ g2dGetSession().catch(function(){}); }catch(e){}
  Cesium.createGooglePhotorealistic3DTileset("AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc",{maximumScreenSpaceError:(IS_MOBILE?12:6),cacheBytes:268435456,maximumCacheOverflowBytes:134217728}).then(function(ts){
    tileset=ts; viewer.scene.primitives.add(ts);
    window.__tileFailedCount=0;
@@ -177,7 +178,7 @@ function start(base){
    // the bare globe (baseColor #77815f) and nothing ever looked again. This
    // version verifies the rendered canvas itself. After each flight anchor it
    // samples a grid of pixels from the WebGL drawing buffer on a recheck loop
-   // (about 3.5, 8, 14, 22 and 32 seconds, plus the first canvas interaction):
+   // (round 2 schedule: about 1.8, 3.6, 5.6, 8, 12, 20 and 32 seconds, plus the first canvas interaction; two consecutive void verdicts at or after 3.6 seconds fire the rescue, so a hands-off user sees at most about 4 seconds of void after the anchor instead of about 8 to 14):
    // if the samples are dominated by the globe base color, the 3D view is a
    // void no matter what the event log says, and the tool drops to the flat
    // satellite stage with the note shown. A false fallback costs the user the
@@ -225,7 +226,7 @@ function start(base){
      if(fbWatch){ stopFbWatch(fbWatch); }
      fbWatch=w;
      window.__fbWatch=w;
-     var delays=[3500,8000,14000,22000,32000];
+     var delays=[1800,3600,5600,8000,12000,20000,32000];
      for(var i=0;i<delays.length;i++){
        (function(k){
          w.timers.push(setTimeout(function(){ runFbCheck(w,k,false); },delays[k]));
@@ -237,7 +238,7 @@ function start(base){
          w.interactArmed=true;
          var onDown=function(){
            try{ cv.removeEventListener("pointerdown",onDown); }catch(e){}
-           if(fbWatch===w && !w.verified && !w.fired && (Date.now()-w.startT)>5000){ runFbCheck(w,99,true); }
+           if(fbWatch===w && !w.verified && !w.fired && (Date.now()-w.startT)>3000){ runFbCheck(w,99,true); }
          };
          cv.addEventListener("pointerdown",onDown);
          w.timers.push(setTimeout(function(){ try{ cv.removeEventListener("pointerdown",onDown); }catch(e){} },34000));
@@ -297,7 +298,7 @@ function start(base){
          w.latchStreak=0;
          if(verdict==="void"||verdict==="voidish"){ w.voidStreak++; } else { w.voidStreak=0; }
          if(verdict==="void" && fails>10){ fireFbFallback(w,"void+failures",probe); return; }
-         if(w.voidStreak>=2 && elapsed>=8000){ fireFbFallback(w,"void-persistent",probe); return; }
+         if(w.voidStreak>=2 && elapsed>=3600){ fireFbFallback(w,"void-persistent",probe); return; }
          if(last){ fireFbFallback(w,"never-verified",probe); return; }
        });
      }catch(e){}
@@ -658,6 +659,43 @@ refreshLine=function(){ _refresh(); document.getElementById("fenceCtl").style.di
 // Counts only: pricing comes from the footage x Price Sheet rate (see
 // PRICE_BOOK above), never from these counts.
 var imageryMode="3d", esriLayer=null;
+// Flat draw-stage imagery, round 2 (Dec 8, 2026): the flat stage is the
+// drawing stage, and the map is the product, so the flat layer is Google 2D
+// satellite (Map Tiles API, the same imagery as Google Maps satellite view,
+// z20 = about 0.13 m/px at DFW latitudes). Esri World Imagery (z19 max, about
+// 0.25 m/px tiles over a softer source) stays as the automatic backup layer,
+// used for first paint while a Google session resolves and permanently if a
+// session cannot be created (quota exhausted, offline). Sessions are
+// pre-warmed in start() so the Google layer is normally ready before arrival.
+var g2dSession=null, g2dPromise=null, g2dLayer=null;
+function g2dGetSession(){
+  if(g2dSession){ return Promise.resolve(g2dSession); }
+  if(g2dPromise){ return g2dPromise; }
+  g2dPromise=fetch("https://tile.googleapis.com/v1/createSession?key="+AC_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mapType:"satellite",language:"en-US",region:"US"})})
+    .then(function(r){ if(!r.ok){ throw new Error("g2d session "+r.status); } return r.json(); })
+    .then(function(j){ g2dSession=j.session; g2dPromise=null; return g2dSession; })
+    .catch(function(e){ g2dPromise=null; throw e; });
+  return g2dPromise;
+}
+function makeEsriBackupLayer(){
+  return viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+    url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    maximumLevel:19, credit:"Esri World Imagery"
+  }));
+}
+function ensureFlatLayer(){
+  if(esriLayer){ esriLayer.show=true; return; }
+  esriLayer=makeEsriBackupLayer();
+  g2dGetSession().then(function(sess){
+    if(g2dLayer){ return; }
+    g2dLayer=viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+      url:"https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session="+sess+"&key="+AC_KEY,
+      maximumLevel:20, credit:"Google Maps"
+    }));
+    g2dLayer.show=(imageryMode==="esri");
+    if(esriLayer && esriLayer!==g2dLayer){ try{ viewer.imageryLayers.remove(esriLayer,true); }catch(e){} esriLayer=g2dLayer; }
+  }).catch(function(){ /* Esri backup already in place */ });
+}
 function setImageryMode(m){
  if(!viewer){return;}
  if(window.__flying){ // taking over the camera: retire any in-flight fly-to first,
@@ -670,12 +708,7 @@ function setImageryMode(m){
    var needCam=(imageryMode!=="esri");
    imageryMode="esri"; window.__imageryMode="esri";
    if(tileset){tileset.show=false;}
-   if(!esriLayer){
-     esriLayer=viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
-       url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-       maximumLevel:19, credit:"Esri World Imagery"
-     }));
-   } else { esriLayer.show=true; }
+   ensureFlatLayer();
    if(btn){btn.style.background="#2b6cb0";btn.style.color="#fff";btn.textContent="Back to 3D view";}
    // Flat stage: pan and zoom only, no tilt or rotate, camera straight down over the house.
    ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=false;
