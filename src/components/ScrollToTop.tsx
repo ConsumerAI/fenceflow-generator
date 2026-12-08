@@ -49,27 +49,27 @@ export default function ScrollToTop() {
   // Get page-specific metadata
   const getPageMetadata = () => {
     // Default description
-    let description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+    let description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     
     // Customize based on current page
     if (pathname === '/') {
-      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+      description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('residential')) {
-      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+      description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('commercial')) {
-      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+      description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('sports')) {
-      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+      description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('automatic-gates')) {
-      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+      description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('near-me')) {
-      description = "Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
+      description = "Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.";
     } else if (pathname.includes('/')) {
       // Extract city name from pathname for city-specific pages
       const cityMatch = pathname.match(/\/([^\/]+)(?:\/|$)/);
       if (cityMatch && cityMatch[1]) {
         const city = cityMatch[1].replace(/-/g, ' ');
-        description = `Run your ${city} fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.`;
+        description = `Draw your ${city} fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.`;
       }
     }
     

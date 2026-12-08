@@ -124,7 +124,7 @@ export const generateCityContent = async (city: string): Promise<CityContent> =>
     // For now, return static content with the city name
     const content: CityContent = {
       metaTitle: `Fence Companies in ${city}`,
-      metaDescription: `Fence installation in ${city} for homes and businesses, from backyards to commercial sites. Run the calculator for a real range, send one form, and one local contractor calls within one business day to schedule your free measurement.`,
+      metaDescription: `Fence installation in ${city} for homes and businesses, from backyards to commercial sites. Run the calculator for one price, send one form, and one local contractor calls within one business day to schedule your free measurement.`,
       h1: `Quality Fence Installation Services in ${city}`,
       intro: `Quality fence installation in ${city}: cozy residential privacy fences, strong commercial security fencing, and sleek automated gates, measured on site and quoted in writing. Transform your space with a fence you'll love!`,
       serviceSections: {
@@ -142,7 +142,7 @@ export const generateCityContent = async (city: string): Promise<CityContent> =>
         `One-year workmanship warranty in writing on new installations`
       ],
       faq: `Quality fences in ${city} provide enhanced security, privacy, and significant property value increase. With our climate-specific materials and professional installation techniques, our fences deliver lasting performance while complementing ${city}'s architectural styles, making it an excellent investment for any property.`,
-      cta: `Ready for your new fence in ${city}? Run the calculator for a real range, then complete our quick form. One local contractor calls within one business day to schedule your free measurement and write the itemized quote.`,
+      cta: `Ready for your new fence in ${city}? Run the calculator for one price, then complete our quick form. One local contractor calls within one business day to schedule your free measurement and write the itemized quote.`,
       keywords: [
         `fence companies ${city}`,
         `fence installation ${city}`,
@@ -178,7 +178,7 @@ export const generateCityContent = async (city: string): Promise<CityContent> =>
     // Return basic content if generation fails
     return {
       metaTitle: `Fence Services in ${city}`,
-      metaDescription: `Fence installation in ${city}. Run the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.`,
+      metaDescription: `Fence installation in ${city}. Draw your fence in the calculator and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote.`,
       h1: `Fence Services in ${city}`,
       intro: `Quality fence installation in ${city}.`,
       serviceSections: {

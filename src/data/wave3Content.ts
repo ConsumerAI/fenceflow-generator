@@ -10,7 +10,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Trophy Club",
     "kind": "residential",
     "metaTitle": "Fence Installation in Trophy Club, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Fairway side or street side, a Trophy Club fence answers to the town, the HOA, and the golf course. Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the paperwork. No obligation.",
+    "metaDescription": "Fairway side or street side, a Trophy Club fence answers to the town, the HOA, and the golf course. Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the paperwork. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -144,7 +144,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a fence cost me in Trophy Club?",
-                "a": "Three things decide it: footage, material, and whether any of your line faces a fairway. Put your yard's figures into the calculator; the range it returns is built on those, not a town average."
+                "a": "Three things decide it: footage, material, and whether any of your line faces a fairway. Put your yard's figures into the calculator; the price it returns is built on those, not a town average."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -201,7 +201,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Highland Village",
     "kind": "residential",
     "metaTitle": "Fence Installation in Highland Village, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Under the oaks in Highland Village, shade keeps boards damp and fences age from the ground up. Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the city permit and the surveys. No obligation.",
+    "metaDescription": "Under the oaks in Highland Village, shade keeps boards damp and fences age from the ground up. Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the city permit and the surveys. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -335,7 +335,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a Highland Village fence cost?",
-                "a": "It is set by footage and material, which is why the calculator waits at the top of this page. For scale: cedar is the expensive end, iron sits beneath it, pine lands near half of cedar's figure, and gates carry a line people often forget."
+                "a": "It is set by footage and material, which is why the calculator exists: draw your fence and see one price for it. For scale: cedar is the expensive end, iron sits beneath it, pine lands near half of cedar's figure, and gates carry a line people often forget."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -392,7 +392,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Argyle",
     "kind": "residential",
     "metaTitle": "Fence Installation in Argyle, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "On Argyle acreage the fence is measured in hundreds of feet, and the quote lives or dies on the footage. Run your line through the calculator for a real range, then get a free quote from a local contractor who knows pasture runs and subdivision lots alike. No obligation.",
+    "metaDescription": "On Argyle acreage the fence is measured in hundreds of feet, and the quote lives or dies on the footage. Run your line through the calculator for one price, then get a free quote from a local contractor who knows pasture runs and subdivision lots alike. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -526,7 +526,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does fencing cost in Argyle?",
-                "a": "Most of the answer is footage, and Argyle footage runs long. Use the calculator for a range based on your line."
+                "a": "Most of the answer is footage, and Argyle footage runs long. Use the calculator for one price based on your line."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -583,7 +583,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Fairview",
     "kind": "residential",
     "metaTitle": "Fence Installation in Fairview, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "On a one-acre Fairview lot the back line is the whole job, and town rules favor open fencing over solid walls. Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the town permit and the plat. No obligation.",
+    "metaDescription": "On a one-acre Fairview lot the back line is the whole job, and town rules favor open fencing over solid walls. Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the town permit and the plat. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -717,7 +717,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will my Fairview fence cost?",
-                "a": "Footage multiplied by material is most of the story, and Fairview footage tends to be long. Feed your figures to the calculator for a range based on them."
+                "a": "Footage multiplied by material is most of the story, and Fairview footage tends to be long. Feed your figures to the calculator for one price based on them."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -774,7 +774,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Melissa",
     "kind": "residential",
     "metaTitle": "Fence Installation in Melissa, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Half the yards on a new Melissa street are fenced and half are still builder dirt. Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the city permit and the HOA packet. No obligation.",
+    "metaDescription": "Half the yards on a new Melissa street are fenced and half are still builder dirt. Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the city permit and the HOA packet. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -908,7 +908,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence in Melissa cost?",
-                "a": "The range comes from running your footage and material through the calculator. Relatively, cedar is the top figure, iron sits beneath it, pine comes in near half of cedar per foot, and gates are priced on their own."
+                "a": "Your price comes from drawing your fence and picking your material in the calculator. Relatively, cedar is the top figure, iron sits beneath it, pine comes in near half of cedar per foot, and gates are priced on their own."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -965,7 +965,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Heath",
     "kind": "residential",
     "metaTitle": "Fence Installation in Heath, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "On the east shore of Lake Ray Hubbard, a Heath fence has to protect the yard without stealing the lake view the lot was bought for. Run your lot through the calculator for a real range, then get a free quote from a local contractor who knows the city code. No obligation.",
+    "metaDescription": "On the east shore of Lake Ray Hubbard, a Heath fence has to protect the yard without stealing the lake view the lot was bought for. Run your lot through the calculator for one price, then get a free quote from a local contractor who knows the city code. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -1099,7 +1099,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a fence cost in Heath?",
-                "a": "It comes down to your footage and the mix of materials chosen, a mix the Heath code helps to shape. Use the calculator for a range from your own line."
+                "a": "It comes down to your footage and the mix of materials chosen, a mix the Heath code helps to shape. Use the calculator for one price from your own line."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -1156,7 +1156,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Lucas",
     "kind": "residential",
     "metaTitle": "Fence Installation in Lucas, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "In Lucas a fence has two jobs: keep your dog in, and stay honest with the horses, pasture, and acre-plus lots around you. Run your line through the calculator for a real range, then get a free quote from a local contractor who knows the setback transparency rule. No obligation.",
+    "metaDescription": "In Lucas a fence has two jobs: keep your dog in, and stay honest with the horses, pasture, and acre-plus lots around you. Run your line through the calculator for one price, then get a free quote from a local contractor who knows the setback transparency rule. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -1347,7 +1347,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Corinth",
     "kind": "residential",
     "metaTitle": "Fence Installation in Corinth, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "The back fence you see from the kitchen window every morning has finally gone gray enough to act on. Run your Corinth lot through the calculator for a real range, then get a free quote from a local contractor who handles the city permit through the new portal. No obligation.",
+    "metaDescription": "The back fence you see from the kitchen window every morning has finally gone gray enough to act on. Run your Corinth lot through the calculator for one price, then get a free quote from a local contractor who handles the city permit through the new portal. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -1481,7 +1481,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a Corinth fence cost me?",
-                "a": "Mostly footage and material. The calculator will build a range out of your own yard's numbers if you run them through it."
+                "a": "Mostly footage and material. The calculator will build one price out of your own yard's numbers when you draw your fence in it."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -1538,7 +1538,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Lake Dallas",
     "kind": "residential",
     "metaTitle": "Fence Installation in Lake Dallas, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "A weekend house fence in Lake Dallas can take lake wind all winter before anyone notices. Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit the city requires for every fence job. No obligation.",
+    "metaDescription": "A weekend house fence in Lake Dallas can take lake wind all winter before anyone notices. Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit the city requires for every fence job. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -1672,7 +1672,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does fencing cost in Lake Dallas?",
-                "a": "Footage and material set it, and the calculator converts yours into a range in roughly thirty seconds. As a relative guide, cedar sits at the top, iron beneath it, and pine near half of cedar, with gates as a line item apart."
+                "a": "Footage and material set it, and the calculator converts the fence you draw into one price in about a minute. As a relative guide, cedar sits at the top, iron beneath it, and pine near half of cedar, with gates as a line item apart."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -1729,7 +1729,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Roanoke",
     "kind": "residential",
     "metaTitle": "Fence Installation in Roanoke, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Leaning fence two streets off Oak Street? Run your Roanoke lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Leaning fence two streets off Oak Street? Run your Roanoke lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -1863,7 +1863,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will my Roanoke fence cost?",
-                "a": "Two inputs decide it: your footage and your material. That pairing is exactly what the calculator on this page works from. Give it your yard and roughly thirty seconds later a usable range is in front of you. Roughly: cedar tops the list, pine comes in near half its per foot cost, iron falls between, and gates ride as a line item people tend to forget. The exact price only settles on site, once the contractor has measured."
+                "a": "Two inputs decide it: your footage and your material. That pairing is exactly what the calculator works from. Draw your fence and about a minute later one price is in front of you. Roughly: cedar tops the list, pine comes in near half its per foot cost, iron falls between, and gates ride as a line item people tend to forget. Your contractor verifies the measurements on site; if the measured footage differs, the total adjusts at that same rate, nothing else changes."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -1920,7 +1920,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Saginaw",
     "kind": "residential",
     "metaTitle": "Fence Installation in Saginaw, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Doing the fence math in a Saginaw driveway? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Doing the fence math in a Saginaw driveway? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -2106,7 +2106,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Benbrook",
     "kind": "residential",
     "metaTitle": "Fence Installation in Benbrook, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Back line under the pecans going soft? Run your Benbrook lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Back line under the pecans going soft? Run your Benbrook lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -2240,7 +2240,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "How much does a Benbrook fence run?",
-                "a": "Footage and material turn the answer. Feed both to the calculator on this page and a range for your yard comes back in about thirty seconds. Relatively: pine at roughly half of cedar per foot, iron landing between them, gates billed apart from the run. On site, once measuring is done, the exact price gets confirmed."
+                "a": "Footage and material turn the answer. Draw both in the calculator and one price for your yard comes back in about a minute. Relatively: pine at roughly half of cedar per foot, iron landing between them, gates billed apart from the run. On site, once measuring is done, your contractor verifies the price at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -2297,7 +2297,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Aledo",
     "kind": "residential",
     "metaTitle": "Fence Installation in Aledo, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Five acres, a new house, and a perimeter to settle? Run your Aledo lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Five acres, a new house, and a perimeter to settle? Run your Aledo lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -2483,7 +2483,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Granbury",
     "kind": "residential",
     "metaTitle": "Fence Installation in Granbury, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Fence near the square where the house predates the store styles? Run your Granbury lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Fence near the square where the house predates the store styles? Run your Granbury lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -2617,7 +2617,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "How much should a Granbury fence cost?",
-                "a": "Footage and material together decide it. The calculator on this page converts yours into a range in about thirty seconds. The rough order: pine at about half of cedar per foot, iron landing between, gates itemized separately from the run. The exact price is confirmed by the contractor once measuring on site is done."
+                "a": "Footage and material together decide it. The calculator converts the fence you draw into one price in about a minute. The rough order: pine at about half of cedar per foot, iron landing between, gates itemized separately from the run. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -2674,7 +2674,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Sunnyvale",
     "kind": "residential",
     "metaTitle": "Fence Installation in Sunnyvale, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Long side line, open ground, nothing to break the wind? Run your Sunnyvale lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Long side line, open ground, nothing to break the wind? Run your Sunnyvale lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -2808,7 +2808,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost on Sunnyvale acreage?",
-                "a": "Footage and material set the price, with acreage inflating the footage side of the pair. A range for your property comes out of the calculator on this page in about thirty seconds. Relative terms put pine at about half of cedar per foot and iron in the middle ground, while gates price on their own. The exact price is confirmed once your line has been measured."
+                "a": "Footage and material set the price, with acreage inflating the footage side of the pair. One price for your property comes out of the calculator in about a minute. Relative terms put pine at about half of cedar per foot and iron in the middle ground, while gates price on their own. Your contractor verifies the price once your line has been measured, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -2865,7 +2865,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Richland Hills",
     "kind": "residential",
     "metaTitle": "Fence Installation in Richland Hills, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Small backyard where the fence is the whole view? Run your Richland Hills lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Small backyard where the fence is the whole view? Run your Richland Hills lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -2999,7 +2999,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost on a Richland Hills lot?",
-                "a": "Footage and material decide the price here, and modest lots keep the footage honest by nature. This page's calculator turns that into a range in about thirty seconds. Roughly: pine near half of cedar per foot, iron in the middle, gates as a line apart. The exact price gets confirmed on site, after the measuring is done."
+                "a": "Footage and material decide the price here, and modest lots keep the footage honest by nature. The calculator turns the fence you draw into one price in about a minute. Roughly: pine near half of cedar per foot, iron in the middle, gates as a line apart. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -3056,7 +3056,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Fate",
     "kind": "residential",
     "metaTitle": "Fence Installation in Fate, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Brand new street, same bare rectangle as every other yard? Run your Fate lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Brand new street, same bare rectangle as every other yard? Run your Fate lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -3190,7 +3190,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "How much is a fence in Fate?",
-                "a": "It comes down to footage and material. The calculator on this page gives yours back as a range in about thirty seconds. In rough terms: pine at about half of cedar per foot, iron in the middle ground, gates itemized as a line of their own. Measuring on site comes first; the exact price is confirmed after it."
+                "a": "It comes down to footage and material. The calculator gives yours back as one price in about a minute. In rough terms: pine at about half of cedar per foot, iron in the middle ground, gates itemized as a line of their own. Your contractor verifies the measurements on site; the price adjusts at that same rate if the footage differs."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -3247,7 +3247,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Princeton",
     "kind": "residential",
     "metaTitle": "Fence Installation in Princeton, TX: First Fence for a New Princeton Yard | Fences Texas",
-    "metaDescription": "Closing on a new Princeton home with a bare backyard? Run the calculator for a real range, then get a free itemized quote from a local Princeton contractor who handles the permit, the HOA, and the steel posts Princeton requires. No obligation.",
+    "metaDescription": "Closing on a new Princeton home with a bare backyard? Run the calculator for one price, then get a free itemized quote from a local Princeton contractor who handles the permit, the HOA, and the steel posts Princeton requires. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -3377,7 +3377,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a fence run in Princeton?",
-                "a": "Length plus lumber choice are nearly the whole story, and the calculator above turns them into an estimated range in thirty seconds or so. For comparison, figure pine at close to fifty percent of cedar per foot, iron somewhere under cedar, and gates counted apart from the run. A firm total only comes after he has measured the lot himself, standing on Princeton ground."
+                "a": "Length plus lumber choice are nearly the whole story, and the calculator turns them into one price in about a minute. For comparison, figure pine at close to fifty percent of cedar per foot, iron somewhere under cedar, and gates counted apart from the run. Your contractor verifies the measurements on site, standing on Princeton ground, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -3434,7 +3434,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Lavon",
     "kind": "residential",
     "metaTitle": "Fence Installation in Lavon, TX: A Fence That Holds Up to Lake Wind | Fences Texas",
-    "metaDescription": "Gate rattling in the lake wind again? Run your Lavon lot through the calculator for a real range, then get a free itemized quote from a local Lavon contractor who handles the permit and builds for Lavon Lake weather. No obligation.",
+    "metaDescription": "Gate rattling in the lake wind again? Run your Lavon lot through the calculator for one price, then get a free itemized quote from a local Lavon contractor who handles the permit and builds for Lavon Lake weather. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -3564,7 +3564,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "How much should I expect a Lavon fence to cost?",
-                "a": "Two inputs drive the number: how far the fence travels and what covers it. Plug both into the calculator and a range pops back in thirty seconds or so. To compare materials, set pine near fifty percent of cedar per foot and iron between the two; gates carry a charge apart from the run. The contractor confirms the firm price on site after measuring."
+                "a": "Two inputs drive the number: how far the fence travels and what covers it. Draw both in the calculator and one price comes back in about a minute. To compare materials, set pine near fifty percent of cedar per foot and iron between the two; gates carry a charge apart from the run. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -3621,7 +3621,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Royse City",
     "kind": "residential",
     "metaTitle": "Fence Installation in Royse City, TX: Built to the City Post Standard | Fences Texas",
-    "metaDescription": "New subdivision fence going up within sight of the old Royse City water tower? Run the calculator for a real range, then get a free itemized quote from a local contractor who builds to Royse City steel post rules and handles the permit. No obligation.",
+    "metaDescription": "New subdivision fence going up within sight of the old Royse City water tower? Run the calculator for one price, then get a free itemized quote from a local contractor who builds to Royse City steel post rules and handles the permit. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -3751,7 +3751,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What should I budget for a Royse City fence?",
-                "a": "Feed the calculator your footage and a material pick, and thirty seconds later you have a range to plan around. For comparison, pine sits near fifty percent of cedar per-foot price, iron between them, gates billed apart from the fence. Only after his own tape has crossed your lot does he commit to a figure."
+                "a": "Draw your fence in the calculator with a material pick, and about a minute later you have one price to plan around. For comparison, pine sits near fifty percent of cedar per-foot price, iron between them, gates billed apart from the fence. Your contractor verifies the measurements with his own tape on site before he commits to the written figure, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -3808,7 +3808,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Red Oak",
     "kind": "residential",
     "metaTitle": "Fence Installation in Red Oak, TX: Replacing the Twenty Year Builder Fence | Fences Texas",
-    "metaDescription": "Original builder fence hitting year twenty in Red Oak? Run the calculator for a real range, then get a free itemized quote from a local Red Oak contractor who handles the permit, including the picket replacement rule. No obligation.",
+    "metaDescription": "Original builder fence hitting year twenty in Red Oak? Run the calculator for one price, then get a free itemized quote from a local Red Oak contractor who handles the permit, including the picket replacement rule. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -3995,7 +3995,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Glenn Heights",
     "kind": "residential",
     "metaTitle": "Fence Installation in Glenn Heights, TX: The Corner Lot Side Fence, Done Right | Fences Texas",
-    "metaDescription": "Corner lot in Glenn Heights with the whole street reading your side fence? Run the calculator for a real range, then get a free itemized quote from a local Glenn Heights contractor who handles the permit and the corner rules. No obligation.",
+    "metaDescription": "Corner lot in Glenn Heights with the whole street reading your side fence? Run the calculator for one price, then get a free itemized quote from a local Glenn Heights contractor who handles the permit and the corner rules. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -4125,7 +4125,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does fencing a Glenn Heights yard cost?",
-                "a": "The calculator above turns your footage and material pick into a range in thirty seconds or so. Compare them this way: pine near fifty percent of cedar per foot, iron between the two, gates billed on separate lines, and old fence removal added on a replacement. The contractor confirms the firm figure after measuring your Glenn Heights lot."
+                "a": "The calculator turns your drawn fence and material pick into one price in about a minute. Compare them this way: pine near fifty percent of cedar per foot, iron between the two, gates billed on separate lines, and old fence removal added on a replacement. Your contractor verifies the measurements on your Glenn Heights lot, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -4182,7 +4182,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Ennis",
     "kind": "residential",
     "metaTitle": "Fence Installation in Ennis, TX: A Fence That Fits a Bluebonnet Street | Fences Texas",
-    "metaDescription": "Fencing a home on an Ennis bluebonnet trail street, historic bungalow or new build? Run the calculator for a real range, then get a free itemized quote from a local Ennis contractor who knows the vinyl ban, the historic review, and the inspection rule. No obligation.",
+    "metaDescription": "Fencing a home on an Ennis bluebonnet trail street, historic bungalow or new build? Run the calculator for one price, then get a free itemized quote from a local Ennis contractor who knows the vinyl ban, the historic review, and the inspection rule. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -4312,7 +4312,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "How much will my Ennis fence cost?",
-                "a": "The calculator takes your footage and material and builds a range in thirty seconds or so. Pine lands near fifty percent of cedar per-foot price, iron between the two, and gates and old fence removal show up as their own lines on the written quote. His exact total waits until he has measured the yard himself."
+                "a": "The calculator takes the fence you draw and your material and builds one price in about a minute. Pine lands near fifty percent of cedar per-foot price, iron between the two, and gates and old fence removal show up as their own lines on the written quote. He verifies the measurements in the yard himself, at the same rate, before the total is final."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -4369,7 +4369,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Kaufman",
     "kind": "residential",
     "metaTitle": "Fence Installation in Kaufman, TX: Priced From a Photo, Built on a Survey | Fences Texas",
-    "metaDescription": "Pricing a Kaufman fence from a photo a renter sent, or for your own yard? Run the calculator for a real range, then get a free itemized quote from a local Kaufman contractor who handles the permit, the survey, and the strict front yard rules. No obligation.",
+    "metaDescription": "Pricing a Kaufman fence from a photo a renter sent, or for your own yard? Run the calculator for one price, then get a free itemized quote from a local Kaufman contractor who handles the permit, the survey, and the strict front yard rules. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -4556,7 +4556,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Greenville",
     "kind": "residential",
     "metaTitle": "Fence Installation in Greenville, TX: Replacing the Chain Link Era Fence | Fences Texas",
-    "metaDescription": "Chain link era fence on a Greenville brick ranch street? Run the calculator for a real range, then get a free itemized quote from a local Greenville contractor who handles the permit and the metal post rule. No obligation.",
+    "metaDescription": "Chain link era fence on a Greenville brick ranch street? Run the calculator for one price, then get a free itemized quote from a local Greenville contractor who handles the permit and the metal post rule. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -4686,7 +4686,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "How much does a Greenville fence run?",
-                "a": "Footage and material go into the calculator; a range comes out in thirty seconds or so. In relative terms, set pine near fifty percent of cedar per foot and iron between the two; chain link removal and gates appear as charges of their own. He commits to a total only after measuring the lot himself."
+                "a": "Your drawn fence and material go into the calculator; one price comes out in about a minute. In relative terms, set pine near fifty percent of cedar per foot and iron between the two; chain link removal and gates appear as charges of their own. He verifies the measurements on the lot himself, at the same rate, before committing to a total."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -4743,7 +4743,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Denison",
     "kind": "residential",
     "metaTitle": "Fence Installation in Denison, TX: A Fence Decision in Lake Texoma Country | Fences Texas",
-    "metaDescription": "Fencing an older Denison home, or a place that splits time with Lake Texoma? Run the calculator for a real range, then get a free itemized quote from a local Denison contractor who handles the permit and the twenty foot repair line. No obligation.",
+    "metaDescription": "Fencing an older Denison home, or a place that splits time with Lake Texoma? Run the calculator for one price, then get a free itemized quote from a local Denison contractor who handles the permit and the twenty foot repair line. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -4873,7 +4873,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a Denison fence cost me?",
-                "a": "How far the fence runs and what covers it decide the price, and the calculator above converts both into a range in thirty seconds. Set pine near fifty percent of cedar per foot, iron between them; gates bill apart from the run, and a replacement adds taking the old fence out. A binding price only follows his own measuring visit."
+                "a": "How far the fence runs and what covers it decide the price, and the calculator converts both into one price in about a minute. Set pine near fifty percent of cedar per foot, iron between them; gates bill apart from the run, and a replacement adds taking the old fence out. Your contractor verifies the measurements on his own site visit, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -4930,7 +4930,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Gainesville",
     "kind": "residential",
     "metaTitle": "Fence Installation in Gainesville, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Wind working on a tired back fence in Gainesville? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the plot plan, and the haul-off. No obligation.",
+    "metaDescription": "Wind working on a tired back fence in Gainesville? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the plot plan, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -5068,7 +5068,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a Gainesville fence cost me?",
-                "a": "Two choices set your Gainesville total: how much fence, and what it is made of. The calculator prices exactly those two. Give it your yard; half a minute later, a range comes back. For a Gainesville rule of thumb, pine sits near half of cedar per foot, iron between them, and gates ride as a line owners often forget. Once he has measured at your place, he confirms the exact figure."
+                "a": "Two choices set your Gainesville total: how much fence, and what it is made of. The calculator prices exactly those two. Draw your fence; about a minute later, one price comes back. For a Gainesville rule of thumb, pine sits near half of cedar per foot, iron between them, and gates ride as a line owners often forget. Once he has measured at your place, he verifies the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -5125,7 +5125,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Decatur",
     "kind": "residential",
     "metaTitle": "Fence Installation in Decatur, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Backyard fence meeting a field fence at one corner in Decatur? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Backyard fence meeting a field fence at one corner in Decatur? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -5263,7 +5263,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a fence run me in Decatur?",
-                "a": "Your Decatur number rests on footage and material, and this page's calculator turns that pair into a yard specific range in roughly thirty seconds. Side by side for Decatur work, pine sits near half of cedar's per-foot figure, iron occupies the middle, and gates get priced apart. After measuring at your property, he confirms the precise figure."
+                "a": "Your Decatur number rests on footage and material, and the calculator turns that pair into one price for your exact yard in about a minute. Side by side for Decatur work, pine sits near half of cedar's per-foot figure, iron occupies the middle, and gates get priced apart. After measuring at your property, he verifies the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -5320,7 +5320,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Azle",
     "kind": "residential",
     "metaTitle": "Fence Installation in Azle, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Sloped lot dropping toward Eagle Mountain Lake in Azle? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit checks and the haul-off. No obligation.",
+    "metaDescription": "Sloped lot dropping toward Eagle Mountain Lake in Azle? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit checks and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -5458,7 +5458,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will an Azle fence cost?",
-                "a": "Footage plus material drives any Azle price, and the calculator here converts them into a range for your yard in roughly thirty seconds. Side by side for Azle: pine near half of cedar's per-foot cost, iron in the middle, gates billed apart. Sloped lots can add stepped-build labor, which the contractor prices after walking the grade."
+                "a": "Footage plus material drives any Azle price, and the calculator converts them into one price for your yard in about a minute. Side by side for Azle: pine near half of cedar's per-foot cost, iron in the middle, gates billed apart. Sloped lots can add stepped-build labor, which the contractor prices after walking the grade."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -5515,7 +5515,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Crowley",
     "kind": "residential",
     "metaTitle": "Fence Installation in Crowley, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "A subdivision fence in Crowley hitting the same age as every fence on the street? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "A subdivision fence in Crowley hitting the same age as every fence on the street? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -5653,7 +5653,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a new fence cost me in Crowley?",
-                "a": "Footage and material decide a Crowley fence, and this page's calculator turns yours into a range in roughly thirty seconds. In Crowley terms, pine prices at about half of cedar per foot, iron sits in the middle, and gates sit as a line apart. Your line gets measured; only then does the contractor confirm an exact price."
+                "a": "Footage and material decide a Crowley fence, and the calculator turns the fence you draw into one price in about a minute. In Crowley terms, pine prices at about half of cedar per foot, iron sits in the middle, and gates sit as a line apart. Your contractor verifies your line on site; the price adjusts at that same rate if the measured footage differs."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -5710,7 +5710,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Everman",
     "kind": "residential",
     "metaTitle": "Fence Installation in Everman, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Repair or replace in Everman, with a fixed income doing the deciding? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Repair or replace in Everman, with a fixed income doing the deciding? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -5848,7 +5848,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What should an Everman fence cost?",
-                "a": "An Everman price is decided by how much fence and what it is built from, and this page's calculator turns yours into a real range in about thirty seconds. Relatively, for Everman work: pine near half of cedar's per-foot figure, iron in the middle, gates billed separately. After measuring, the contractor confirms an exact Everman price, with removal and permit on lines of their own."
+                "a": "An Everman price is decided by how much fence and what it is built from, and the calculator turns the fence you draw into one price in about a minute. Relatively, for Everman work: pine near half of cedar's per-foot figure, iron in the middle, gates billed separately. After measuring, the contractor confirms the Everman price at the same rate, with removal and permit on lines of their own."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -5905,7 +5905,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Forest Hill",
     "kind": "residential",
     "metaTitle": "Fence Installation in Forest Hill, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "A leaning section in Forest Hill propped for one season too many? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "A leaning section in Forest Hill propped for one season too many? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -6043,7 +6043,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a Forest Hill fence cost me?",
-                "a": "A Forest Hill price is set by footage and material, and the calculator here converts those into a range for your yard within about thirty seconds. Relatively in Forest Hill, pine sits near half of cedar's per-foot figure, iron between them, and gates appear as their own item. Measuring finished, the contractor confirms the exact Forest Hill price."
+                "a": "A Forest Hill price is set by footage and material, and the calculator converts those into one price for your yard in about a minute. Relatively in Forest Hill, pine sits near half of cedar's per-foot figure, iron between them, and gates appear as their own item. Measuring finished, the contractor verifies the Forest Hill price at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -6100,7 +6100,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "White Settlement",
     "kind": "residential",
     "metaTitle": "Fence Installation in White Settlement, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "A fence in White Settlement older than the plant career of the person replacing it? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "A fence in White Settlement older than the plant career of the person replacing it? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -6238,7 +6238,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a White Settlement fence cost?",
-                "a": "Two things decide a White Settlement price, footage and material, and this page's calculator turns them into a real range in about thirty seconds. As a White Settlement guide: pine near half of cedar's per-foot figure, iron in the middle, gates carried as their own line item. On site, after measuring, the contractor confirms the exact price."
+                "a": "Two things decide a White Settlement price, footage and material, and the calculator turns them into one price in about a minute. As a White Settlement guide: pine near half of cedar's per-foot figure, iron in the middle, gates carried as their own line item. On site, after measuring, the contractor verifies the price at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -6295,7 +6295,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Lake Worth",
     "kind": "residential",
     "metaTitle": "Fence Installation in Lake Worth, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "A cottage lot in Lake Worth where weekend water traffic watches your yard? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "A cottage lot in Lake Worth where weekend water traffic watches your yard? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -6433,7 +6433,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a Lake Worth fence cost?",
-                "a": "Your Lake Worth figure depends on footage and material, and the calculator here converts them into a yard specific range in roughly half a minute. Relatively for Lake Worth: pine near half of cedar's per-foot figure, iron in the middle, gates priced on their own line. Once measuring is done, your contractor confirms the exact figure."
+                "a": "Your Lake Worth figure depends on footage and material, and the calculator converts them into one price for your exact yard in about a minute. Relatively for Lake Worth: pine near half of cedar's per-foot figure, iron in the middle, gates priced on their own line. Once measuring is done, your contractor verifies the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -6490,7 +6490,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Aubrey",
     "kind": "residential",
     "metaTitle": "Fence Installation in Aubrey, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "New subdivision on one side, horse pasture on the other? Run your Aubrey lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the HOA. No obligation.",
+    "metaDescription": "New subdivision on one side, horse pasture on the other? Run your Aubrey lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the HOA. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -6789,7 +6789,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a fence run me in Pilot Point?",
-                "a": "Two things decide it: how many feet, and which material. This page's calculator turns both into a genuine range for your yard in roughly thirty seconds. Roughly speaking, cedar costs about twice what pine does per foot, iron sits between the two, and gates hide on their own line, the one people forget. The exact price gets confirmed on site after the contractor measures."
+                "a": "Two things decide it: how many feet, and which material. The calculator turns both into one price for your yard in about a minute. Roughly speaking, cedar costs about twice what pine does per foot, iron sits between the two, and gates hide on their own line, the one people forget. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -6842,7 +6842,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Ponder",
     "kind": "residential",
     "metaTitle": "Fence Installation in Ponder, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "A first subdivision street in a town that had none a decade ago. Run your Ponder lot through the calculator for a real range, then get a free quote from a local contractor. No obligation.",
+    "metaDescription": "A first subdivision street in a town that had none a decade ago. Run your Ponder lot through the calculator for one price, then get a free quote from a local contractor. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -6984,7 +6984,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does fencing a Ponder yard cost?",
-                "a": "It hinges on footage and material. Feed both to this page's calculator and your yard gets a genuine range back in about thirty seconds. Relatively speaking, a foot of pine costs about half a foot of cedar, iron occupies the middle ground, and gates get priced as a line item apart. The contractor confirms the firm number on site after measuring."
+                "a": "It hinges on footage and material. Draw both in the calculator and your yard gets one price back in about a minute. Relatively speaking, a foot of pine costs about half a foot of cedar, iron occupies the middle ground, and gates get priced as a line item apart. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -7162,7 +7162,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will fencing my Justin yard cost?",
-                "a": "Footage decides it, material decides it, and this page's calculator converts the pair into a genuine range in about thirty seconds. Expect pine at roughly half cedar's per-foot cost, iron occupying the middle, and gates carried on a line of their own in the quote. The exact price gets confirmed by the contractor once he has measured your Justin yard."
+                "a": "Footage decides it, material decides it, and the calculator converts the pair into one price in about a minute. Expect pine at roughly half cedar's per-foot cost, iron occupying the middle, and gates carried on a line of their own in the quote. Your contractor verifies the measurements on your Justin yard, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -7215,7 +7215,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Sanger",
     "kind": "residential",
     "metaTitle": "Fence Installation in Sanger, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "You can hear I-35 over that fence, and it is finally due. Run your Sanger lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit. No obligation.",
+    "metaDescription": "You can hear I-35 over that fence, and it is finally due. Run your Sanger lot through the calculator for one price, then get a free quote from a local contractor who handles the permit. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -7357,7 +7357,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will a Sanger fence cost me?",
-                "a": "Two inputs decide it, your footage and your material, and this page's calculator gives your yard a genuine range in roughly thirty seconds. Pine costs roughly half what cedar does per foot; iron occupies the middle ground; gates get priced on a separate line. Once he has measured on site, the contractor confirms the exact figure."
+                "a": "Two inputs decide it, your footage and your material, and the calculator gives your yard one price in about a minute. Pine costs roughly half what cedar does per foot; iron occupies the middle ground; gates get priced on a separate line. Once he has measured on site, the contractor verifies the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -7410,7 +7410,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Bridgeport",
     "kind": "residential",
     "metaTitle": "Fence Installation in Bridgeport, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Wind off Lake Bridgeport does not negotiate. Run your Bridgeport lot through the calculator for a real range, then get a free quote from a local contractor. No obligation.",
+    "metaDescription": "Wind off Lake Bridgeport does not negotiate. Run your Bridgeport lot through the calculator for one price, then get a free quote from a local contractor. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -7548,7 +7548,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will my Bridgeport fence cost?",
-                "a": "It is decided by footage and by material. Feed both to the calculator on this page and your yard gets a genuine range back, in about thirty seconds. Cedar runs about double pine per foot, iron occupies the middle ground, and gates price out as a line item apart. After measuring on site, the contractor confirms the exact price."
+                "a": "It is decided by footage and by material. Draw both in the calculator and your yard gets one price back, in about a minute. Cedar runs about double pine per foot, iron occupies the middle ground, and gates price out as a line item apart. After measuring on site, the contractor verifies the price at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -7601,7 +7601,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Rhome",
     "kind": "residential",
     "metaTitle": "Fence Installation in Rhome, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "An acre lot where the fence run outlasts the street. Run your Rhome lot through the calculator for a real range, then get a free quote from a local contractor. No obligation.",
+    "metaDescription": "An acre lot where the fence run outlasts the street. Run your Rhome lot through the calculator for one price, then get a free quote from a local contractor. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -7743,7 +7743,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will fencing my Rhome place cost?",
-                "a": "First scope, then footage, then material: this page's calculator turns those entries into a genuine range in about thirty seconds. Cedar per foot runs about double pine, iron lands in the middle ground, and gates carry a line of their own. The contractor confirms the exact figure after walking your Rhome ground."
+                "a": "First scope, then footage, then material: the calculator turns those entries into one price in about a minute. Cedar per foot runs about double pine, iron lands in the middle ground, and gates carry a line of their own. The contractor verifies the measurements after walking your Rhome ground, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -7938,7 +7938,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What will my Springtown fence cost?",
-                "a": "Footage and material are what decide it. Run them through this page's calculator and a genuine range for your property comes back in about thirty seconds. Per foot, pine costs about half of cedar; iron lands mid range; gates get priced on a line apart. The contractor confirms the exact number on site after measuring."
+                "a": "Footage and material are what decide it. Run them through the calculator and one price for your property comes back in about a minute. Per foot, pine costs about half of cedar; iron lands mid range; gates get priced on a line apart. The contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -7991,7 +7991,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Alvarado",
     "kind": "residential",
     "metaTitle": "Fence Installation in Alvarado, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Fence down at a rental, or a new Alvarado backyard with no fence at all? Run the lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Fence down at a rental, or a new Alvarado backyard with no fence at all? Run the lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -8129,7 +8129,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Alvarado?",
-                "a": "Two things set it: your footage and your material. Hence the calculator at the top of the page. Enter rough numbers for your yard and the range appears almost at once. For a rough ordering: cedar costs the most, iron less, pine about half of cedar, and do not forget gates, which price on their own line. The contractor locks the exact figure after measuring on site."
+                "a": "Two things set it: your footage and your material. Hence the calculator. Draw your fence and one price appears in about a minute. For a rough ordering: cedar costs the most, iron less, pine about half of cedar, and do not forget gates, which price on their own line. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -8186,7 +8186,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Joshua",
     "kind": "residential",
     "metaTitle": "Fence Installation in Joshua, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Builder fence giving up early in a young Joshua subdivision? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Builder fence giving up early in a young Joshua subdivision? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -8320,7 +8320,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Joshua?",
-                "a": "It hinges on two inputs, footage and material, and the calculator above exists to convert yours into a yard specific range in thirty seconds or so. Ranked by cost, cedar leads, then iron, then pine at roughly half of cedar per foot, with gates carrying a line all their own. The exact figure gets confirmed by the contractor after he measures."
+                "a": "It hinges on two inputs, footage and material, and the calculator exists to convert the fence you draw into one price in about a minute. Ranked by cost, cedar leads, then iron, then pine at roughly half of cedar per foot, with gates carrying a line all their own. Your contractor verifies the measurements on site, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -8377,7 +8377,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Keene",
     "kind": "residential",
     "metaTitle": "Fence Installation in Keene, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "On a quiet Keene street, a neat fence is part of how a house presents itself. Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "On a quiet Keene street, a neat fence is part of how a house presents itself. Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -8511,7 +8511,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Keene?",
-                "a": "Two inputs govern it, footage and material, and the calculator above turns yours into a range sized to your yard within thirty seconds. Put side by side: cedar at the top, iron in the gap below it, pine near half of cedar per foot, and gates adding a separate line again. Once he has measured at your place, he confirms the precise figure."
+                "a": "Two inputs govern it, footage and material, and the calculator turns the fence you draw into one price sized to your yard in about a minute. Put side by side: cedar at the top, iron in the gap below it, pine near half of cedar per foot, and gates adding a separate line again. Once he has measured at your place, he verifies the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -8568,7 +8568,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Kennedale",
     "kind": "residential",
     "metaTitle": "Fence Installation in Kennedale, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Half-acre pocket of country with a Kennedale address? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
+    "metaDescription": "Half-acre pocket of country with a Kennedale address? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit, the HOA, and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -8702,7 +8702,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Kennedale?",
-                "a": "Two things govern it here: the footage your lot needs and the material you pick. The calculator above was built to turn both into a lot specific range within thirty seconds. As a rough ranking, cedar costs most, iron comes next, pine lands at about half of cedar per foot, and gates bill separately. The contractor confirms the exact number after measuring the property."
+                "a": "Two things govern it here: the footage your lot needs and the material you pick. The calculator was built to turn both into one price for your exact lot in about a minute. As a rough ranking, cedar costs most, iron comes next, pine lands at about half of cedar per foot, and gates bill separately. The contractor verifies the measurements on the property, at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -8759,7 +8759,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Hutchins",
     "kind": "residential",
     "metaTitle": "Fence Installation in Hutchins, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Warehouses rising all around your Hutchins street, and your fence is the thing falling down? Run your lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Warehouses rising all around your Hutchins street, and your fence is the thing falling down? Run your lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -8893,7 +8893,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Hutchins?",
-                "a": "It comes down to footage and material. Yours go into the calculator above and come out as a range in thirty seconds flat. On site, tape in hand, he locks the figure down."
+                "a": "It comes down to footage and material. Draw yours in the calculator and one price comes out in about a minute. On site, tape in hand, he verifies the measurements at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -8950,7 +8950,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Seagoville",
     "kind": "residential",
     "metaTitle": "Fence Installation in Seagoville, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Long back line on a lot bigger than the house suggests? Run your Seagoville yard through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Long back line on a lot bigger than the house suggests? Run your Seagoville yard through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -9084,7 +9084,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Seagoville?",
-                "a": "Footage plus material: those two decide it. The calculator above exists to turn yours into a range fitted to your lot, in thirty seconds or so. Side by side, cedar is dearest, iron cheaper, pine cheapest at roughly half of cedar per foot, and gates carry their own line still. Measuring the property is what lets him confirm the exact figure."
+                "a": "Footage plus material: those two decide it. The calculator exists to turn the fence you draw into one price fitted to your lot, in about a minute. Side by side, cedar is dearest, iron cheaper, pine cheapest at roughly half of cedar per foot, and gates carry their own line still. Measuring the property is what lets him verify the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -9141,7 +9141,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "Venus",
     "kind": "residential",
     "metaTitle": "Fence Installation in Venus, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "New streets arriving in a town that kept the same streets for decades? Run your Venus lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "New streets arriving in a town that kept the same streets for decades? Run your Venus lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -9275,7 +9275,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Venus?",
-                "a": "Footage and material together decide it. Pricing those two is exactly what the calculator above is there for. After measuring on site, he confirms the exact price there."
+                "a": "Footage and material together decide it. Pricing those two is exactly what the calculator is there for. After measuring on site, he verifies the price at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -9332,7 +9332,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
     "cityName": "River Oaks",
     "kind": "residential",
     "metaTitle": "Fence Installation in River Oaks, TX: What a New Fence Costs on a Lot Like Yours | Fences Texas",
-    "metaDescription": "Cottage backyard under big river-bottom oaks, and the fence is rotting in the shade? Run your River Oaks lot through the calculator for a real range, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
+    "metaDescription": "Cottage backyard under big river-bottom oaks, and the fence is rotting in the shade? Run your River Oaks lot through the calculator for one price, then get a free quote from a local contractor who handles the permit and the haul-off. No obligation.",
     "hasProofSlot": true,
     "sections": [
       {
@@ -9466,7 +9466,7 @@ export const wave3Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in River Oaks?",
-                "a": "What decides it is your footage paired with your material. The calculator above turns that pairing into a lot fitted range in thirty seconds or so. At your property, after measuring, he confirms the exact figure himself."
+                "a": "What decides it is your footage paired with your material. The calculator turns that pairing into one price fitted to your lot in about a minute. At your property, after measuring, he verifies the figure at the same rate."
               },
               {
                 "q": "How long does the whole thing take?",

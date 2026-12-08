@@ -18,7 +18,7 @@ export default function ResidentialFencing() {
     <>
       <Helmet>
         <title>Residential Fence Installation in Dallas/Fort Worth - FencesTexas</title>
-        <meta name="description" content="Residential fence installation in Dallas/Fort Worth. Expert installation of wood, iron, vinyl, and chain link fences. Run the calculator for a real range, then one local contractor calls within one business day to schedule your free measurement." />
+        <meta name="description" content="Residential fence installation in Dallas/Fort Worth. Expert installation of wood, iron, vinyl, and chain link fences. Run the calculator for one price, then one local contractor calls within one business day to schedule your free measurement." />
       </Helmet>
 
       <Navbar />
@@ -40,7 +40,7 @@ export default function ResidentialFencing() {
                 Tired of the time-consuming hassle of researching countless residential fencing contractors in DFW, sifting through conflicting quotes, and wondering if you've made the right choice? FencesTexas eliminates that frustration.
               </p>
               <p className="text-muted-foreground mb-8 text-lg text-justify">
-                Run your fence through the calculator for a real range first. Then send one form, and one local residential fence contractor calls within one business day to schedule your free measurement and write the itemized quote. Say goodbye to wasted hours and hello to a clear path to the right fence for your home.
+                Draw your fence in the calculator and see one price first. Then send one form, and one local residential fence contractor calls within one business day to schedule your free measurement and write the itemized quote. Say goodbye to wasted hours and hello to a clear path to the right fence for your home.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
