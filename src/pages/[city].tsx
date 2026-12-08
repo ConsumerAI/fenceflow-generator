@@ -8,7 +8,7 @@ import { isCityValid } from '../lib/cities';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import NotFound from './NotFound';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import { Button } from "@/components/ui/button";
 import CityGrid from '@/components/CityGrid';
 import ServiceCard from '@/components/ServiceCard';
@@ -149,7 +149,7 @@ const CityPage = () => {
         <title>{`Fence Installation in ${formattedCity} | Fences Texas`}</title>
         <meta 
           name="description" 
-          content={`Expert fence installation in ${formattedCity}. Run the calculator for a real range, send one form, and one local contractor calls within one business day to schedule your free measurement.`}
+          content={`Expert fence installation in ${formattedCity}. Run the calculator for one price, send one form, and one local contractor calls within one business day to schedule your free measurement.`}
         />
         <link rel="canonical" href={`https://fencestexas.com/${city.toLowerCase()}`} />
       </Helmet>
@@ -171,7 +171,7 @@ const CityPage = () => {
                     <span className="text-texas-terracotta"> {formattedCity}</span>
                   </h1>
                   <p className="text-muted-foreground mt-4 max-w-3xl mx-auto text-center">
-                    {`${formattedCity} homeowners start with a price, not a sales pitch. Run the calculator for a real range, send one form, and one local contractor calls within one business day to schedule your free measurement. From residential privacy fences to commercial security installations, there are no competing calls and no quote list to sort through, just one contractor and one itemized written quote.`}
+                    {`${formattedCity} homeowners start with a price, not a sales pitch. Run the calculator for one price, send one form, and one local contractor calls within one business day to schedule your free measurement. From residential privacy fences to commercial security installations, there are no competing calls and no quote list to sort through, just one contractor and one itemized written quote.`}
                   </p>
                   <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <Button 
@@ -209,7 +209,7 @@ const CityPage = () => {
                 </div>
                 
                 <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-                  <LeadForm city={formattedCity} />
+                  <CalculatorFunnel city={formattedCity} />
                 </div>
               </div>
             </div>
@@ -428,7 +428,7 @@ const CityPage = () => {
                   </ul>
                 </div>
                 <div className="lg:ml-auto w-full max-w-lg">
-                  <LeadForm city={formattedCity} variant="cta" />
+                  <CalculatorFunnel city={formattedCity} variant="cta" />
                 </div>
               </div>
             </div>

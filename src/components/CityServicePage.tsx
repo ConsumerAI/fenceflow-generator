@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import { Helmet } from 'react-helmet-async';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import ServiceCard from '@/components/ServiceCard';
 import Navbar from '@/components/Navbar';
 import { ServiceType } from '@/lib/types';
@@ -65,7 +65,7 @@ const CityServicePage: React.FC<CityServicePageProps> = ({ city, service }) => {
           headline: `Effortless Residential Fencing in ${formattedCity}`,
           subHeadline: `One Contractor Call Within One Business Day`,
           paragraph1: `Tired of the time-consuming hassle of researching countless residential fence contractors in ${formattedCity}, sifting through conflicting quotes, and wondering if you've made the right choice? FencesTexas eliminates that frustration.`,
-          paragraph2: `Run your fence through the calculator for a real range first. Then send one form, and one local residential fence contractor in ${formattedCity} calls within one business day to schedule your free measurement. Say goodbye to wasted hours and hello to a clear, written quote for the right fence for your home.`
+          paragraph2: `Run your fence through the calculator for one price first. Then send one form, and one local residential fence contractor in ${formattedCity} calls within one business day to schedule your free measurement. Say goodbye to wasted hours and hello to a clear, written quote for the right fence for your home.`
         };
       case ServiceType.AthleticCourts:
         return {
@@ -120,7 +120,7 @@ const CityServicePage: React.FC<CityServicePageProps> = ({ city, service }) => {
         <title>{`${serviceType} in ${formattedCity} | Fences Texas`}</title>
         <meta
           name="description"
-          content={`Expert fence installation in ${formattedCity}. Transform your space with ${String(serviceType).toLowerCase()} services from one local contractor. Run the calculator for a real range, then send one form for a free measurement.`}
+          content={`Expert fence installation in ${formattedCity}. Transform your space with ${String(serviceType).toLowerCase()} services from one local contractor. Run the calculator for one price, then send one form for a free measurement.`}
         />
         <link rel="canonical" href={`https://fencestexas.com/${city}/${service}`} />
       </Helmet>
@@ -181,7 +181,7 @@ const CityServicePage: React.FC<CityServicePageProps> = ({ city, service }) => {
                 </div>
                 
                 <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-                  <LeadForm city={formattedCity} />
+                  <CalculatorFunnel city={formattedCity} />
                 </div>
               </div>
             </div>

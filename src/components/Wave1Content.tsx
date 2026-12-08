@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import PartnerProof from '@/components/PartnerProof';
 import { CityBreadcrumbs, CityLinkBlocks } from '@/components/CityLinkBlocks';
 import {
@@ -185,7 +186,11 @@ function Hero({ page }: { page: Wave1Page }) {
             )}
           </div>
           <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-            <LeadForm city={page.cityName} pageKind={page.kind} screenParas={page.screenBlock?.paras ?? null} stickyBar stickyLabel={heroCtaLabel} />
+            {page.kind === 'courts' ? (
+              <LeadForm city={page.cityName} pageKind={page.kind} screenParas={page.screenBlock?.paras ?? null} stickyBar stickyLabel={heroCtaLabel} />
+            ) : (
+              <CalculatorFunnel city={page.cityName} stickyBar stickyLabel={heroCtaLabel} />
+            )}
           </div>
         </div>
       </div>
@@ -228,8 +233,8 @@ function wavePageSchema(page: Wave1Page, canonicalPath: string): string {
     : {
         name: 'Residential Fencing',
         description:
-          `Residential fence installation in ${page.cityName}. Run your footage through ` +
-          'the calculator on this page for a planning range, then send the form. ' +
+          `Residential fence installation in ${page.cityName}. Draw your fence in ` +
+          'the calculator for one price at the rate shown, or send the form and skip the drawing. ' +
           'Your contractor will call within one business day to schedule your free measurement. ' +
           'After he measures, you get a free, written, itemized quote and you decide.',
       };
@@ -274,7 +279,11 @@ function Wave1Layout({ page, canonicalPath }: { page: Wave1Page; canonicalPath: 
           <section className="py-16 md:py-20 bg-texas-terracotta/10">
             <div className="container mx-auto px-4">
               <div className="max-w-lg mx-auto">
-                <LeadForm city={page.cityName} pageKind={page.kind} screenParas={page.screenBlock?.paras ?? null} variant="cta" />
+                {page.kind === 'courts' ? (
+                  <LeadForm city={page.cityName} pageKind={page.kind} screenParas={page.screenBlock?.paras ?? null} variant="cta" />
+                ) : (
+                  <CalculatorFunnel city={page.cityName} variant="cta" />
+                )}
               </div>
             </div>
           </section>

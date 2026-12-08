@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import PartnerProof from '@/components/PartnerProof';
 import { renderInline } from '@/components/Wave1Content';
 import {
@@ -174,7 +174,7 @@ function Hero({ page }: { page: SeoPage }) {
             })}
           </div>
           <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-            <LeadForm city={page.leadCity} service_type={page.serviceType} stickyBar stickyLabel={heroCtaLabel} />
+            <CalculatorFunnel city={page.leadCity} service_type={page.serviceType} stickyBar stickyLabel={heroCtaLabel} />
           </div>
         </div>
       </div>
@@ -253,7 +253,7 @@ export function SeoPageLayout({ page }: { page: SeoPage }) {
           <section className="py-16 md:py-20 bg-texas-terracotta/10">
             <div className="container mx-auto px-4">
               <div className="max-w-lg mx-auto">
-                <LeadForm city={page.leadCity} service_type={page.serviceType} variant="cta" />
+                <CalculatorFunnel city={page.leadCity} service_type={page.serviceType} variant="cta" />
               </div>
             </div>
           </section>

@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import StainScheduleCalculator from '@/components/StainScheduleCalculator';
 
 // Landing page for the fence stain schedule calculator (embed wave
@@ -162,7 +162,7 @@ const ToolsStainSchedulePage = () => {
               <p className="text-center text-muted-foreground mb-8">
                 Staining is work a contractor can simply do. Describe it as a stain job on an existing fence, and your contractor will call within one business day to schedule the visit and quote it in writing.
               </p>
-              <LeadForm city="Dallas Fort Worth" />
+              <CalculatorFunnel city="Dallas Fort Worth" />
             </div>
           </div>
         </section>

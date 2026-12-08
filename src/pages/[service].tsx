@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import CityGrid from '@/components/CityGrid';
 import ServiceCard from '@/components/ServiceCard';
 import ImageCarousel from '@/components/ImageCarousel';
@@ -213,7 +213,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
                       case ServiceType.CommercialFencing:
                         return `Send one form and one local contractor calls within one business day to schedule your free measurement and write the itemized quote. While others spend days comparison shopping, DFW businesses move directly to project execution.`;
                       case ServiceType.ResidentialFencing:
-                        return `Run your fence through the calculator for a real range first. Then send one form, and one local residential fence contractor in ${cityName || 'DFW'} calls within one business day to schedule your free measurement.`;
+                        return `Run your fence through the calculator for one price first. Then send one form, and one local residential fence contractor in ${cityName || 'DFW'} calls within one business day to schedule your free measurement.`;
                       case ServiceType.AthleticCourts:
                         return `From tennis courts to pickleball facilities, one local contractor who understands the unique requirements of athletic court construction calls within one business day to schedule your free measurement.`;
                       case ServiceType.AccessControl:
@@ -253,7 +253,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
               </div>
               
               <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-                <LeadForm />
+                <CalculatorFunnel />
               </div>
             </div>
           </div>
@@ -481,7 +481,7 @@ const ServicePage: React.FC<ServicePageProps> = ({
               </div>
               
               <div className="lg:ml-auto w-full max-w-lg">
-                <LeadForm city="DFW" variant="cta" className="shadow-xl border border-white/30" />
+                <CalculatorFunnel city="DFW" variant="cta" className="shadow-xl border border-white/30" />
               </div>
             </div>
           </div>

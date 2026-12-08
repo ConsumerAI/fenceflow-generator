@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import RepairReplaceChecker from '@/components/RepairReplaceChecker';
 
 // Landing page for the repair or replace decision tool (Dec 1, 2026).
@@ -147,7 +147,7 @@ const ToolsRepairReplacePage = () => {
               <p className="text-center text-muted-foreground mb-8">
                 Both paths can be quoted, and asking for both is a normal request. Your contractor will call within one business day to schedule your free measurement, walk the line with you, and price the repair, the replacement, or both side by side.
               </p>
-              <LeadForm city="Dallas Fort Worth" />
+              <CalculatorFunnel city="Dallas Fort Worth" />
             </div>
           </div>
         </section>

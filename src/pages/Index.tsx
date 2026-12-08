@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import LeadForm from '@/components/LeadForm';
+import CalculatorFunnel from '@/components/CalculatorFunnel';
 import CityGrid from '@/components/CityGrid';
 import ServiceCard from '@/components/ServiceCard';
 import ImageCarousel from '@/components/ImageCarousel';
@@ -142,7 +142,7 @@ const Index = () => {
                       Design Your Fence
                     </a>
                     <a href="#quote" onClick={scrollToQuote} className="inline-flex items-center justify-center w-full sm:w-auto h-[48px] px-6 rounded-md text-base font-medium border border-texas-terracotta text-texas-terracotta hover:bg-texas-terracotta/10 transition-colors">
-                      Prefer to skip the drawing? Use the standard form
+                      Rather just talk to someone?
                     </a>
                   </div>
                   <p className="text-sm text-muted-foreground">No sign up. No email. No phone number. See your estimate.</p>
@@ -182,7 +182,7 @@ const Index = () => {
                 </div>
 
                 <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-                  <LeadForm />
+                  <CalculatorFunnel />
                 </div>
               </div>
             </div>
@@ -500,7 +500,7 @@ const Index = () => {
                 </div>
 
                 <div className="lg:ml-auto w-full max-w-lg">
-                  <LeadForm city="DFW" variant="cta" className="shadow-xl border border-white/30" />
+                  <CalculatorFunnel city="DFW" variant="cta" className="shadow-xl border border-white/30" />
                 </div>
               </div>
             </div>
