@@ -94,7 +94,7 @@ const Index = () => {
   return <>
       <Helmet>
         <title>Fences Texas | Get a Price for Your DFW Fence</title>
-        <meta name="description" content="Run your DFW fence through the calculator for a real range in about 60 seconds, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote." />
+        <meta name="description" content="Draw your fence on your yard and see one price in about a minute, no phone number needed. Then one local contractor calls within one business day to schedule your free measurement and write the itemized quote." />
         {/* Claims-safe structured data (schema-spec, src/lib/schema.ts).
             The legacy GeoCircle LocalBusiness block was deleted: its "#1"
             description, 100 mi radius and self-referencing sameAs all fail
