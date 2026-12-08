@@ -101,7 +101,7 @@
 <div id="hud" style="opacity:0;transition:opacity 0.6s"><b id="addrTitle">Your yard</b><br><span id="hudHelp">Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</span>
 <div id="changeAddrRow" style="margin-top:2px"><a href="#" id="changeAddr" style="color:#ffd75e;font-size:12px;text-decoration:underline">Not your house? Change address</a></div>
 <div><button id="drawBtn">Draw my fence line</button><button id="undoBtn" class="secondary">Undo last point</button><button id="clearBtn" class="secondary">Clear</button></div>
-<div id="imageryRow"><button id="imageryBtn" class="secondary" style="font-size:11px;padding:5px 9px;opacity:.85">Flat satellite</button></div>
+<style>@keyframes fbPulseK{0%{box-shadow:0 0 0 0 rgba(255,215,94,.55)}70%{box-shadow:0 0 0 10px rgba(255,215,94,0)}100%{box-shadow:0 0 0 0 rgba(255,215,94,0)}}.fbPulse{animation:fbPulseK 1.5s ease-out 3}</style><div id="imageryRow"><button id="imageryBtn" class="secondary" style="font-size:11px;padding:5px 9px;opacity:.85">Flat satellite</button><span id="fb3dReady" style="display:none;font-size:11px;color:#ffd75e;margin-left:6px">3D view ready</span></div>
 <div id="fb3dNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">3D is not available at this address yet. You are drawing on the latest satellite view.</div>
 <div id="readout"></div><div id="segments" style="margin-top:4px;font-size:13px;line-height:1.45;color:#fff"></div><div id="designPanel" style="display:none;margin-top:10px;background:#f4f6f7;border-radius:10px;padding:8px;color:#222;max-width:316px">
 <div style="font-weight:700;font-size:14px;margin:2px 2px 6px">Design your fence</div>
@@ -188,11 +188,11 @@ function start(base){
    // window.__fbDisable=true turns the watch into a log-only observer.
    window.__fbLog=[];
    function fbLog(w,entry){ entry.seq=w.seq; entry.watch=w.id; try{ window.__fbLog.push(entry); }catch(e){} try{ console.log("[fb]",JSON.stringify(entry)); }catch(e){} }
-   function probeCanvasPixels(done){
+   function probeScenePixels(scn,done){
      // One-shot readback hooked into postRender so the drawing buffer still
      // holds the frame. Returns {oliveFrac, n} or null when unreadable.
      var finished=false;
-     function finish(v){ if(finished){ return; } finished=true; try{ viewer.scene.postRender.removeEventListener(listener); }catch(e){} done(v); }
+     function finish(v){ if(finished){ return; } finished=true; try{ scn.postRender.removeEventListener(listener); }catch(e){} done(v); }
      function listener(scene, time){
        try{
          var W=scene.drawingBufferWidth||0, H=scene.drawingBufferHeight||0;
@@ -214,10 +214,11 @@ function start(base){
          finish({oliveFrac:olive/n, n:n});
        }catch(e){ finish(null); }
      }
-     try{ viewer.scene.postRender.addEventListener(listener); viewer.scene.requestRender(); }
+     try{ scn.postRender.addEventListener(listener); scn.requestRender(); }
      catch(e){ finish(null); }
      setTimeout(function(){ finish(null); },1500);
    }
+   function probeCanvasPixels(done){ probeScenePixels(viewer.scene,done); }
    var fbWatch=null, fbWatchSeq=0;
    function scheduleTileFallback(seq){
      var w={ id:++fbWatchSeq, seq:seq, timers:[], startT:Date.now(), idx:0,
@@ -257,6 +258,7 @@ function start(base){
               fails:(window.__tileFailedCount||0)-(window.__flightFailBase||0)});
      var note=document.getElementById("fb3dNote");
      if(note){ note.style.display="block"; }
+     if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
      setImageryMode("esri");
    }
    function runFbCheck(w,k,fromInteract){
@@ -289,12 +291,15 @@ function start(base){
            // the weakest acceptable health signal, and it takes two in a row.
            verdict=(window.__flightTilesLoaded && fails<=10)?"latch":"unknown";
          }
+         var tsBusy=false;
+         try{ var st=tileset.statistics; tsBusy=((st.numberOfPendingRequests||0)>0)||((st.numberOfTilesProcessing||0)>0); }catch(e){}
+         if((verdict==="void"||verdict==="voidish") && (!window.__flightTilesLoaded || tsBusy) && fails<=10){ verdict="loading"; }
          fbLog(w,{ev:"check",k:k,elapsed:Math.round(elapsed/100)/10,verdict:verdict,
                   oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
                   fails:fails,latched:!!window.__flightTilesLoaded});
          if(window.__fbDisable){ return; }
-         if(verdict==="imagery"){ w.verified=true; window.__fbVerifiedSeq=w.seq; stopFbWatch(w); return; }
-         if(verdict==="latch"){ w.latchStreak++; if(w.latchStreak>=2){ w.verified=true; window.__fbVerifiedSeq=w.seq; stopFbWatch(w); } return; }
+         if(verdict==="imagery"){ w.verified=true; window.__fbVerifiedSeq=w.seq; window.__fb3dReady=true; stopFbWatch(w); return; }
+         if(verdict==="latch"){ w.latchStreak++; if(w.latchStreak>=2){ w.verified=true; window.__fbVerifiedSeq=w.seq; window.__fb3dReady=true; stopFbWatch(w); } return; }
          w.latchStreak=0;
          if(verdict==="void"||verdict==="voidish"){ w.voidStreak++; } else { w.voidStreak=0; }
          if(verdict==="void" && fails>10){ fireFbFallback(w,"void+failures",probe); return; }
@@ -304,6 +309,116 @@ function start(base){
      }catch(e){}
    }
    window.__scheduleTileFallback=scheduleTileFallback;
+   // Flat-first background 3D verification (Dec 8, 2026): arrival lands on
+   // the flat Google 2D stage (see frameHouse/fly), so whether real 3D
+   // exists at a lot is proven OFF the user's screen. A small hidden Cesium
+   // viewer renders the same orbit view of the lot from the same
+   // photorealistic tileset, graded with the same olive-fraction pixel
+   // method as the in-view watch. A verified verdict raises the "3D view
+   // ready" hint on the toggle; the tiles the user then pulls are the same
+   // URLs, already in the browser cache, so the switch is fast. An
+   // unavailable verdict changes nothing the user sees: they are already on
+   // the sharp flat view, and the not-available note stays reserved for an
+   // explicit 3D try that the in-view watch has to rescue. The verifier is
+   // torn down on any verdict, on a new flight, and when the user enters 3D
+   // themselves. Telemetry lands in window.__fbLog like the in-view watch.
+   var bgv=null;
+   function bgLog(seq,entry){ entry.seq=seq; entry.watch="bg"; try{ window.__fbLog.push(entry); }catch(e){} try{ console.log("[fb]",JSON.stringify(entry)); }catch(e){} }
+   function stopBg3dVerify(){
+     if(!bgv){ return; }
+     var b=bgv; bgv=null;
+     if(b.timers){ for(var i=0;i<b.timers.length;i++){ clearTimeout(b.timers[i]); } }
+     try{ if(b.viewer){ b.viewer.destroy(); } }catch(e){}
+     try{ if(b.div&&b.div.parentNode){ b.div.parentNode.removeChild(b.div); } }catch(e){}
+   }
+   window.__stopBg3dVerify=stopBg3dVerify;
+   function startBg3dVerify(seq,lat,lng){
+     stopBg3dVerify();
+     if(window.__fbDisable){ bgLog(seq,{ev:"bg-skip",reason:"disabled"}); return; }
+     var b={ seq:seq, timers:[], startT:Date.now(), voidStreak:0, latchStreak:0, imgStreak:0, done:false, viewer:null, div:null, tilesLoaded:false, fails:0 };
+     bgv=b;
+     // The 3D tile traffic waits briefly so the flat view's tiles, the
+     // first impression, are requested first.
+     b.timers.push(setTimeout(function(){ if(bgv===b&&!b.done){ buildBgViewer(b,lat,lng); } },1200));
+   }
+   window.__startBg3dVerify=startBg3dVerify;
+   function buildBgViewer(b,lat,lng){
+     try{
+       var div=document.createElement("div");
+       div.style.cssText="position:absolute;left:-12000px;top:0;width:320px;height:240px;overflow:hidden";
+       document.body.appendChild(div); b.div=div;
+       var v2=new Cesium.Viewer(div,{timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,baseLayer:false});
+       b.viewer=v2;
+       try{ v2.resolutionScale=1; }catch(e){}
+       v2.clock.currentTime=Cesium.JulianDate.fromIso8601("2026-12-02T18:30:00Z");
+       if(v2.scene.globe){ v2.scene.globe.baseColor=Cesium.Color.fromCssColorString("#77815f"); }
+       try{ v2.scene.screenSpaceCameraController.enableInputs=false; }catch(e){}
+       Cesium.createGooglePhotorealistic3DTileset("AIzaSyD_ITVKV7eKAAEjhmKZI42zZB1Q1scSMnc",{maximumScreenSpaceError:(IS_MOBILE?12:6),cacheBytes:268435456,maximumCacheOverflowBytes:134217728}).then(function(ts2){
+         if(bgv!==b||b.done){ try{ v2.destroy(); }catch(e){} return; }
+         b.ts=ts2;
+         v2.scene.primitives.add(ts2);
+         ts2.tileFailed.addEventListener(function(){ b.fails++; });
+         ts2.allTilesLoaded.addEventListener(function(){ b.tilesLoaded=true; });
+         try{
+           var center=Cesium.Cartesian3.fromDegrees(lng,lat,0);
+           var enu=Cesium.Transforms.eastNorthUpToFixedFrame(center);
+           v2.camera.lookAtTransform(enu,new Cesium.HeadingPitchRange(Cesium.Math.toRadians(0),Cesium.Math.toRadians(-42),55));
+         }catch(e){}
+         var delays=[2500,5000,8000,12000,18000,26000];
+         for(var i=0;i<delays.length;i++){
+           (function(k){ b.timers.push(setTimeout(function(){ runBgCheck(b,k,delays[k]>=26000); },delays[k])); })(i);
+         }
+       }).catch(function(e){ bgFinish(b,"unavailable","tileset-error",null); });
+     }catch(e){ bgFinish(b,"unavailable","viewer-error",null); }
+   }
+   function bgFinish(b,outcome,reason,probe){
+     if(b.done){ return; }
+     b.done=true;
+     bgLog(b.seq,{ev:"bg-verdict",outcome:outcome,reason:reason,
+       oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,fails:b.fails});
+     if(outcome==="verified" && b.seq===window.__flightSeq){
+       window.__fb3dReady=true; window.__fb3dReadySeq=b.seq;
+       if(window.__showFb3dHint){ window.__showFb3dHint(); }
+     }
+     stopBg3dVerify();
+   }
+   function runBgCheck(b,k,last){
+     if(bgv!==b||b.done||!b.viewer){ return; }
+     if(b.seq!==window.__flightSeq){ stopBg3dVerify(); return; }
+     var elapsed=Date.now()-b.startT;
+     probeScenePixels(b.viewer.scene,function(probe){
+       if(bgv!==b||b.done){ return; }
+       var verdict;
+       if(probe && typeof probe.oliveFrac==="number"){
+         if(probe.oliveFrac<=0.40){ verdict="imagery"; }
+         else if(probe.oliveFrac>=0.65){ verdict="void"; }
+         else { verdict=(probe.oliveFrac>=0.50)?"voidish":"mixed"; }
+       } else {
+         verdict=(b.tilesLoaded && b.fails<=10)?"latch":"unknown";
+       }
+       // A void read while this tileset is still loading its first tiles is
+       // not evidence: the globe is bare because nothing has painted yet,
+       // not because nothing exists. Only a loaded tileset can be convicted
+       // of a void; until then the check is a loading read and the streak
+       // does not move. The deadline still closes the case.
+       var bBusy=false;
+       try{ var bst=b.ts.statistics; bBusy=((bst.numberOfPendingRequests||0)>0)||((bst.numberOfTilesProcessing||0)>0); }catch(e){}
+       if((verdict==="void"||verdict==="voidish") && (!b.tilesLoaded || bBusy)){ verdict="loading"; }
+       bgLog(b.seq,{ev:"bg-check",k:k,elapsed:Math.round(elapsed/100)/10,verdict:verdict,
+         oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
+         n:(probe&&probe.n)?probe.n:null,fails:b.fails});
+       // Verification takes two consecutive imagery reads, so a single
+       // anomalous frame (a cleared buffer can read as zero olive) can
+       // never raise the ready hint on its own.
+       if(verdict==="imagery"){ b.imgStreak++; if(b.imgStreak>=2){ bgFinish(b,"verified","pixels",probe); } return; }
+       b.imgStreak=0;
+       if(verdict==="latch"){ b.latchStreak++; if(b.latchStreak>=2){ bgFinish(b,"verified","latch",probe); } return; }
+       b.latchStreak=0;
+       if(verdict==="void"||verdict==="voidish"){ b.voidStreak++; } else { b.voidStreak=0; }
+       if(b.voidStreak>=2 && elapsed>=3600){ bgFinish(b,"unavailable","void-persistent",probe); return; }
+       if(last){ bgFinish(b,"unavailable","never-verified",probe); return; }
+     });
+   }
    window.TARGET={lat:32.9342,lng:-97.2296};
    window.frameHouse=function(lat,lng,high){
      window.TARGET={lat:lat,lng:lng};
@@ -311,38 +426,32 @@ function start(base){
        orientation:{heading:Cesium.Math.toRadians(0),pitch:Cesium.Math.toRadians(-55),roll:0}}); }
      var fly=function(){
        try{
-         // Cesium 1.118 flyTo returns void (no promise), so anchoring hangs off its
-         // complete/cancel callbacks, guarded by a flight sequence number so a stale
-         // anchor from an earlier flight can never fire over a newer one. The camera
-         // transform is reset to identity first: anchoring while a tween is still
-         // running (or flying with a previous house's anchor frame still active)
-         // lets the tween drag the camera through the tile field, which is the
-         // shredded-stripes view. Anchor exactly when the flight ends, however it ends.
+         // Flat-first arrival (Dec 8, 2026): the arrival no longer opens in
+         // 3D. The visitor lands on the flat Google 2D satellite stage
+         // immediately, top-down over the lot at the same 70 m framing the
+         // old rescue landed on, ready to draw, at every address, with zero
+         // seconds of olive as a first impression. 3D becomes an upgrade,
+         // never the opening state: a hidden background viewer verifies
+         // whether real photorealistic 3D exists at this lot, and only a
+         // verified address earns the "3D view ready" hint on the toggle.
+         // Nothing ever auto-switches the user into 3D; the toggle is
+         // theirs. A first explicit try at 3D arms the in-view pixel watch,
+         // so a void there still rescues to flat with the note, as in v2.
          var seq=(window.__flightSeq=(window.__flightSeq||0)+1);
          try{ viewer.camera.cancelFlight(); }catch(e){}
          try{ viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY); }catch(e){}
-         window.__flying=true;
+         window.__flying=false;
          window.__fbUserOverride=false;
          window.__flightTilesLoaded=false;
          window.__flightFailBase=window.__tileFailedCount||0;
+         window.__fb3dReady=false; window.__fb3dHintShown=false; window.__fbVisited3d=false;
          var fnote=document.getElementById("fb3dNote"); if(fnote){ fnote.style.display="none"; }
-         var anchored=false;
-         var anchor=function(){
-           if(anchored||seq!==window.__flightSeq){ return; }
-           anchored=true; window.__flying=false;
-           try{
-             var center=Cesium.Cartesian3.fromDegrees(lng,lat,0);
-             var enu=Cesium.Transforms.eastNorthUpToFixedFrame(center);
-             viewer.camera.lookAtTransform(enu,new Cesium.HeadingPitchRange(Cesium.Math.toRadians(0),Cesium.Math.toRadians(-42),55));
-             window.ORBIT={h:0,p:-42};
-           }catch(e){}
-           handControlBack();
-           scheduleTileFallback(seq);
-         };
-         viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(lng,lat-0.000367,36.8),
-           orientation:{heading:Cesium.Math.toRadians(0),pitch:Cesium.Math.toRadians(-42),roll:0},duration:4.0,
-           complete:anchor,cancel:anchor});
-         setTimeout(anchor,20000);
+         if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
+         if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
+         window.__arriveFlatH=70;
+         setImageryMode("esri");
+         fbLog({seq:seq,id:"arr"},{ev:"arrive",mode:"flat"});
+         if(window.__startBg3dVerify){ window.__startBg3dVerify(seq,lat,lng); }
        }catch(e){ window.__flying=false; }
      };
      return fly;
@@ -477,7 +586,7 @@ function setupDrawing(){
    else{h.innerHTML=small?"<b>Step 2:</b> Tap the next corner, walking the line around your yard in order.":"<b>Step 2:</b> Now click the NEXT corner along the fence, walking the line around your yard in order. Do not jump across the yard or the line will cut through the house. Wrong click? Undo last point.";}
  };
  var ib=document.getElementById("imageryBtn");
- if(ib){ ib.addEventListener("click",function(){ if(imageryMode==="esri"){ window.__fbUserOverride=true; } setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
+ if(ib){ ib.addEventListener("click",function(){ if(imageryMode==="esri"){ window.__fbUserOverride=!!(window.__fbFiredSeq&&window.__fbFiredSeq===window.__flightSeq); } setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
  document.getElementById("clearBtn").addEventListener("click",function(){
    points=[]; pointEntities.forEach(function(e){viewer.entities.remove(e);}); pointEntities=[]; gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
    refreshLine(); updateHint();
@@ -696,6 +805,23 @@ function ensureFlatLayer(){
     if(esriLayer && esriLayer!==g2dLayer){ try{ viewer.imageryLayers.remove(esriLayer,true); }catch(e){} esriLayer=g2dLayer; }
   }).catch(function(){ /* Esri backup already in place */ });
 }
+// "3D view ready" hint (Dec 8, 2026): raised once per flight when background
+// verification proves real 3D exists at this address. Non-blocking: a small
+// label beside the toggle plus a short pulse on the button itself. It never
+// switches the view; entering 3D or a new arrival hides it.
+window.__fb3dReady=false; window.__fb3dHintShown=false; window.__fbVisited3d=false;
+window.__showFb3dHint=function(){
+  if(window.__fb3dHintShown){ return; }
+  if((window.__imageryMode||"3d")!=="esri"){ return; }
+  window.__fb3dHintShown=true;
+  var sp=document.getElementById("fb3dReady"); if(sp){ sp.style.display="inline"; }
+  var btn=document.getElementById("imageryBtn"); if(btn){ btn.classList.add("fbPulse"); }
+  try{ window.__fbLog.push({ev:"upgrade-offer",seq:window.__flightSeq||0,watch:"ui"}); }catch(e){}
+};
+window.__hideFb3dHint=function(){
+  var sp=document.getElementById("fb3dReady"); if(sp){ sp.style.display="none"; }
+  var btn=document.getElementById("imageryBtn"); if(btn){ btn.classList.remove("fbPulse"); }
+};
 function setImageryMode(m){
  if(!viewer){return;}
  if(window.__flying){ // taking over the camera: retire any in-flight fly-to first,
@@ -705,11 +831,12 @@ function setImageryMode(m){
  var btn=document.getElementById("imageryBtn");
  var ctl=viewer.scene.screenSpaceCameraController;
  if(m==="esri"){
-   var needCam=(imageryMode!=="esri");
+   var flatKey=window.TARGET?(window.TARGET.lat+","+window.TARGET.lng):"";
+   var needCam=(imageryMode!=="esri")||(window.__flatKey!==flatKey);
    imageryMode="esri"; window.__imageryMode="esri";
    if(tileset){tileset.show=false;}
    ensureFlatLayer();
-   if(btn){btn.style.background="#2b6cb0";btn.style.color="#fff";btn.textContent="Back to 3D view";}
+   if(btn){btn.style.background="#2b6cb0";btn.style.color="#fff";btn.textContent=window.__fbVisited3d?"Back to 3D view":"3D view";}
    // Flat stage: pan and zoom only, no tilt or rotate, camera straight down over the house.
    ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=false;
    ctl.enableTranslate=true; ctl.enableZoom=true; ctl.enableInputs=true;
@@ -719,13 +846,19 @@ function setImageryMode(m){
      var h=110;
      try{ h=Cesium.Cartesian3.distance(viewer.camera.positionWC,Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0)); }catch(e){}
      h=Math.max(70,Math.min(160,h));
+     if(typeof window.__arriveFlatH==="number"){ h=window.__arriveFlatH; window.__arriveFlatH=null; }
      viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
      viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,h),
        orientation:{heading:0,pitch:Cesium.Math.toRadians(-89.9),roll:0}});
+     window.__flatKey=flatKey;
    }
  } else {
    var wasFlat=(imageryMode==="esri");
    imageryMode="3d"; window.__imageryMode="3d";
+   window.__fbVisited3d=true;
+   if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
+   if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
+   if(window.__fb3dReady){ try{ window.__fbLog.push({ev:"upgrade",seq:window.__flightSeq||0,watch:"ui",ready:true}); }catch(e){} }
    if(tileset){tileset.show=true;}
    if(esriLayer){esriLayer.show=false;}
    if(btn){btn.style.background="";btn.style.color="";btn.textContent="Flat satellite";}
