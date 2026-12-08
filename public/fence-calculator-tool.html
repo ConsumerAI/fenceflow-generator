@@ -169,31 +169,138 @@ function start(base){
    tileset=ts; viewer.scene.primitives.add(ts);
    window.__tileFailedCount=0;
    ts.tileFailed.addEventListener(function(){ window.__tileFailedCount++; });
-   // Olive-void safety net (F6): after a flight anchors, give the tileset about
-   // 7 seconds to settle at lot level. If allTilesLoaded never fired for this
-   // flight, or tile failures piled up, drop to the flat satellite stage and
-   // say so once, quietly. Fires at most once per flight, never mid-draw.
-   var fbTimer=null;
-   function scheduleTileFallback(seq,delayMs){
-     if(fbTimer){ clearTimeout(fbTimer); fbTimer=null; }
-     fbTimer=setTimeout(function(){
-       fbTimer=null;
+   // Olive-void safety net, v2 (Dec 8, 2026): the v1 guard trusted the
+   // allTilesLoaded latch and checked exactly once, about 7 seconds after the
+   // anchor. That event is a latch, not a measurement: Cesium fires it whenever
+   // its request queue drains, including a mid-flight drain while requests are
+   // culled, so a session could be certified healthy while the camera stared at
+   // the bare globe (baseColor #77815f) and nothing ever looked again. This
+   // version verifies the rendered canvas itself. After each flight anchor it
+   // samples a grid of pixels from the WebGL drawing buffer on a recheck loop
+   // (about 3.5, 8, 14, 22 and 32 seconds, plus the first canvas interaction):
+   // if the samples are dominated by the globe base color, the 3D view is a
+   // void no matter what the event log says, and the tool drops to the flat
+   // satellite stage with the note shown. A false fallback costs the user the
+   // 3D garnish only (drawing happens in the flat stage anyway); a missed
+   // fallback strands them on a green screen, so the thresholds lean toward
+   // falling back. Per-flight telemetry lands in window.__fbLog. Setting
+   // window.__fbDisable=true turns the watch into a log-only observer.
+   window.__fbLog=[];
+   function fbLog(w,entry){ entry.seq=w.seq; entry.watch=w.id; try{ window.__fbLog.push(entry); }catch(e){} try{ console.log("[fb]",JSON.stringify(entry)); }catch(e){} }
+   function probeCanvasPixels(done){
+     // One-shot readback hooked into postRender so the drawing buffer still
+     // holds the frame. Returns {oliveFrac, n} or null when unreadable.
+     var finished=false;
+     function finish(v){ if(finished){ return; } finished=true; try{ viewer.scene.postRender.removeEventListener(listener); }catch(e){} done(v); }
+     function listener(scene, time){
        try{
-         if(seq!==window.__flightSeq){ return; }
-         if(window.__fbFiredSeq===seq){ return; }
-         if(imageryMode!=="3d"){ return; }
-         if(drawing||gateMode){ return; }
-         var fails=(window.__tileFailedCount||0)-(window.__flightFailBase||0);
-         if(window.__flightTilesLoaded && fails<=10){ return; }
-         if(!window.TARGET){ return; }
-         var dist=Cesium.Cartesian3.distance(viewer.camera.positionWC,Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0));
-         if(!(dist<250)){ return; }
-         window.__fbFiredSeq=seq;
-         var note=document.getElementById("fb3dNote");
-         if(note){ note.style.display="block"; }
-         setImageryMode("esri");
-       }catch(e){}
-     },(typeof delayMs==="number"?delayMs:7000));
+         var W=scene.drawingBufferWidth||0, H=scene.drawingBufferHeight||0;
+         if(!W||!H){ finish(null); return; }
+         var fr=[0.18,0.32,0.46,0.60,0.74,0.86];
+         var olive=0, n=0;
+         for(var i=0;i<fr.length;i++){
+           for(var j=0;j<fr.length;j++){
+             var x=Math.min(W-1,Math.max(0,Math.round(fr[i]*(W-1))));
+             var y=Math.min(H-1,Math.max(0,Math.round((1-fr[j])*(H-1))));
+             var px=scene.context.readPixels({x:x,y:y,width:1,height:1});
+             if(!px||px.length<3){ continue; }
+             n++;
+             var r=px[0],g=px[1],b=px[2];
+             if(Math.abs(r-119)<=38 && Math.abs(g-129)<=38 && Math.abs(b-95)<=38 && g>=b && g>=r-10){ olive++; }
+           }
+         }
+         if(!n){ finish(null); return; }
+         finish({oliveFrac:olive/n, n:n});
+       }catch(e){ finish(null); }
+     }
+     try{ viewer.scene.postRender.addEventListener(listener); viewer.scene.requestRender(); }
+     catch(e){ finish(null); }
+     setTimeout(function(){ finish(null); },1500);
+   }
+   var fbWatch=null, fbWatchSeq=0;
+   function scheduleTileFallback(seq){
+     var w={ id:++fbWatchSeq, seq:seq, timers:[], startT:Date.now(), idx:0,
+             voidStreak:0, latchStreak:0, verified:false, fired:false, stopped:false,
+             interactArmed:false };
+     if(fbWatch){ stopFbWatch(fbWatch); }
+     fbWatch=w;
+     window.__fbWatch=w;
+     var delays=[3500,8000,14000,22000,32000];
+     for(var i=0;i<delays.length;i++){
+       (function(k){
+         w.timers.push(setTimeout(function(){ runFbCheck(w,k,false); },delays[k]));
+       })(i);
+     }
+     try{
+       var cv=viewer.scene.canvas;
+       if(cv && !w.interactArmed){
+         w.interactArmed=true;
+         var onDown=function(){
+           try{ cv.removeEventListener("pointerdown",onDown); }catch(e){}
+           if(fbWatch===w && !w.verified && !w.fired && (Date.now()-w.startT)>5000){ runFbCheck(w,99,true); }
+         };
+         cv.addEventListener("pointerdown",onDown);
+         w.timers.push(setTimeout(function(){ try{ cv.removeEventListener("pointerdown",onDown); }catch(e){} },34000));
+       }
+     }catch(e){}
+   }
+   function stopFbWatch(w){
+     w.stopped=true;
+     if(w.timers){ for(var i=0;i<w.timers.length;i++){ clearTimeout(w.timers[i]); } w.timers=[]; }
+   }
+   function fireFbFallback(w,reason,probe){
+     if(w.fired||w.stopped){ return; }
+     w.fired=true; stopFbWatch(w);
+     window.__fbFiredSeq=w.seq;
+     fbLog(w,{ev:"fire",reason:reason,oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
+              fails:(window.__tileFailedCount||0)-(window.__flightFailBase||0)});
+     var note=document.getElementById("fb3dNote");
+     if(note){ note.style.display="block"; }
+     setImageryMode("esri");
+   }
+   function runFbCheck(w,k,fromInteract){
+     try{
+       if(w.stopped||w.fired||w.verified||fbWatch!==w){ return; }
+       if(w.seq!==window.__flightSeq){ stopFbWatch(w); return; }
+       if(window.__fbUserOverride){ stopFbWatch(w); return; }
+       if(imageryMode!=="3d"){ stopFbWatch(w); return; }
+       var elapsed=Date.now()-w.startT;
+       if(drawing||gateMode||window.__draggingPoint){
+         // Never yank the stage mid-interaction; look again shortly. Give up
+         // after about a minute: any later return to 3D re-arms the watch.
+         if(elapsed<60000){ w.timers.push(setTimeout(function(){ runFbCheck(w,k,fromInteract); },3000)); }
+         return;
+       }
+       if(!window.TARGET){ return; }
+       var dist=Cesium.Cartesian3.distance(viewer.camera.positionWC,Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0));
+       if(!(dist<250)){ return; }
+       var fails=(window.__tileFailedCount||0)-(window.__flightFailBase||0);
+       var last=(elapsed>=30000);
+       probeCanvasPixels(function(probe){
+         if(w.stopped||w.fired||w.verified||fbWatch!==w){ return; }
+         var verdict;
+         if(probe && typeof probe.oliveFrac==="number"){
+           if(probe.oliveFrac<=0.40){ verdict="imagery"; }
+           else if(probe.oliveFrac>=0.65){ verdict="void"; }
+           else { verdict=(probe.oliveFrac>=0.50)?"voidish":"mixed"; }
+         } else {
+           // Readback unavailable: sustained tilesLoaded with few failures is
+           // the weakest acceptable health signal, and it takes two in a row.
+           verdict=(window.__flightTilesLoaded && fails<=10)?"latch":"unknown";
+         }
+         fbLog(w,{ev:"check",k:k,elapsed:Math.round(elapsed/100)/10,verdict:verdict,
+                  oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
+                  fails:fails,latched:!!window.__flightTilesLoaded});
+         if(window.__fbDisable){ return; }
+         if(verdict==="imagery"){ w.verified=true; window.__fbVerifiedSeq=w.seq; stopFbWatch(w); return; }
+         if(verdict==="latch"){ w.latchStreak++; if(w.latchStreak>=2){ w.verified=true; window.__fbVerifiedSeq=w.seq; stopFbWatch(w); } return; }
+         w.latchStreak=0;
+         if(verdict==="void"||verdict==="voidish"){ w.voidStreak++; } else { w.voidStreak=0; }
+         if(verdict==="void" && fails>10){ fireFbFallback(w,"void+failures",probe); return; }
+         if(w.voidStreak>=2 && elapsed>=8000){ fireFbFallback(w,"void-persistent",probe); return; }
+         if(last){ fireFbFallback(w,"never-verified",probe); return; }
+       });
+     }catch(e){}
    }
    window.__scheduleTileFallback=scheduleTileFallback;
    window.TARGET={lat:32.9342,lng:-97.2296};
@@ -214,6 +321,7 @@ function start(base){
          try{ viewer.camera.cancelFlight(); }catch(e){}
          try{ viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY); }catch(e){}
          window.__flying=true;
+         window.__fbUserOverride=false;
          window.__flightTilesLoaded=false;
          window.__flightFailBase=window.__tileFailedCount||0;
          var fnote=document.getElementById("fb3dNote"); if(fnote){ fnote.style.display="none"; }
@@ -368,7 +476,7 @@ function setupDrawing(){
    else{h.innerHTML=small?"<b>Step 2:</b> Tap the next corner, walking the line around your yard in order.":"<b>Step 2:</b> Now click the NEXT corner along the fence, walking the line around your yard in order. Do not jump across the yard or the line will cut through the house. Wrong click? Undo last point.";}
  };
  var ib=document.getElementById("imageryBtn");
- if(ib){ ib.addEventListener("click",function(){ setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
+ if(ib){ ib.addEventListener("click",function(){ if(imageryMode==="esri"){ window.__fbUserOverride=true; } setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
  document.getElementById("clearBtn").addEventListener("click",function(){
    points=[]; pointEntities.forEach(function(e){viewer.entities.remove(e);}); pointEntities=[]; gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
    refreshLine(); updateHint();
@@ -593,6 +701,7 @@ function setImageryMode(m){
    ctl.enableTranslate=true; ctl.enableZoom=true; ctl.enableInputs=true;
    ctl.minimumZoomDistance=25;
    if(wasFlat){ applyOrbit(); }
+   if(wasFlat && !window.__fbUserOverride && window.__scheduleTileFallback){ try{ window.__scheduleTileFallback(window.__flightSeq||0); }catch(e){} }
  }
 }
 // Flat stage pan: Cesium's 3D camera controller has no left-drag pan with rotate
