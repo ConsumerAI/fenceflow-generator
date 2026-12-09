@@ -70,6 +70,9 @@ import GarlandAutomaticGatesPage from './pages/garland-automatic-gates';
 import RowlettCommercialFencingPage from './pages/rowlett-commercial-fencing';
 import CleburneFenceRepairPage from './pages/cleburne-fence-repair';
 import ProsperFenceRepairPage from './pages/prosper-fence-repair';
+import AledoFenceRepairPage from './pages/aledo-fence-repair';
+import LucasAutomaticGatesPage from './pages/lucas-automatic-gates';
+import FairviewCommercialFencingPage from './pages/fairview-commercial-fencing';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
 import HowOftenStainCedarFenceGuidePage from './pages/how-often-stain-cedar-fence-guide';
 import CedarVsPineFenceGuidePage from './pages/cedar-vs-pine-fence-guide';
@@ -267,6 +270,9 @@ function AppRoutes() {
         <Route path={logRoute("/rowlett/commercial-fencing", "RowlettCommercialFencingPage")} element={<RowlettCommercialFencingPage />} />
         <Route path={logRoute("/cleburne/fence-repair", "CleburneFenceRepairPage")} element={<CleburneFenceRepairPage />} />
         <Route path={logRoute("/prosper/fence-repair", "ProsperFenceRepairPage")} element={<ProsperFenceRepairPage />} />
+        <Route path={logRoute("/aledo/fence-repair", "AledoFenceRepairPage")} element={<AledoFenceRepairPage />} />
+        <Route path={logRoute("/lucas/automatic-gates", "LucasAutomaticGatesPage")} element={<LucasAutomaticGatesPage />} />
+        <Route path={logRoute("/fairview/commercial-fencing", "FairviewCommercialFencingPage")} element={<FairviewCommercialFencingPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
         <Route path={logRoute("/guides/how-often-stain-cedar-fence-texas", "HowOftenStainCedarFenceGuidePage")} element={<HowOftenStainCedarFenceGuidePage />} />
         <Route path={logRoute("/guides/cedar-vs-pine-fence", "CedarVsPineFenceGuidePage")} element={<CedarVsPineFenceGuidePage />} />
