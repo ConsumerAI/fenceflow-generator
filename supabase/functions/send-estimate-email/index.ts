@@ -93,24 +93,20 @@ function compose(row: any, stage: string) {
   const dd = row.design_details || {}
   const ft = dd.total_ft || row.linear_feet || 0
   const price = typeof dd.price === 'number' ? dd.price : null
-  const point = typeof dd.point_estimate === 'number' ? dd.point_estimate : null
   const gates = dd.gates || 0
   const estNo = dd.estimate_number || ''
   const dateText = new Date(row.created_at).toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Chicago',
   })
-  const gateEach = dd.material === 'iron' ? 400 : 300
+  // All-in gate prices (Dec 9, 2026): wood $308, iron $410. Used only
+  // by the fallback path below; stored lines carry their own amounts.
+  const gateEach = dd.material === 'iron' ? 410 : 308
   let rateLine = ''
-  if (point != null && ft > 0) {
-    const rate = (point - gates * gateEach) / ft
-    rateLine = ft + ' ft of fence' + (gates ? ' + ' + gates + ' gate' + (gates > 1 ? 's' : '') : '') +
-      ' · ' + rateNum(rate) + '/ft · DFW rates'
-  }
   const priceText = price != null ? money(price) : (row['Estimated Cost Quote'] || '')
   const segs: { side: string; ft: number }[] = Array.isArray(dd.segments) ? dd.segments : []
   const groups = takeoffRows(dd)
   const crew = dd.bom && typeof dd.bom.crewHours === 'number' ? dd.bom.crewHours : null
-  const verifySentence = 'Priced at the rates shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the fence and gate lines adjust at those same rates and the buffer applies the same way, nothing else changes.'
+  const verifySentence = 'Priced at the rate shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes.'
   // Stage branch (v3, Dec 9, 2026): the stage argument is the stage the
   // function was invoked with, and the lead lookup in serve() requires the
   // stored lead row's furthest_stage to equal it, so this keys off the
@@ -121,56 +117,76 @@ function compose(row: any, stage: string) {
     ? 'Your project was sent to one local fence company only. Your contractor calls within one business day to schedule your free measurement.'
     : 'Your estimate is yours to keep. Take it to a fence company you already trust, or we can send it to our installation partner, who has installed thousands of fences in DFW. The choice is entirely up to you. Nothing has been sent yet. No one will call you about it unless you want us to send it to our partner.'
 
-  // Itemized priced lines (v4 composition, Dec 9, 2026). Every printed
-  // line is priced at the FLAT point rate so each line multiplies out
-  // exactly: per side Math.round(side_ft * rate); gates count * each,
-  // exact. Subtotal is the sum of those lines. The 2.5% buffer is one
-  // explicit line of its own: Buffer = frozen total - subtotal. That is
-  // the 2.5% by construction (the frozen total is the point estimate
-  // x 1.025, rounded) and it guarantees the printed lines sum to the
-  // frozen total with no reconciliation. The rate is recovered from the
-  // stored frozen point estimate: rate = (point - gates * gate_each) /
-  // total_ft. If the recovered buffer is negative or absurd relative to
-  // the subtotal, the stored data is inconsistent: fall back to the
-  // unpriced layout and log, rather than showing math that does not sum.
+  // Itemized priced lines (Dec 9, 2026, all-in rates). PRIMARY PATH:
+  // the calculator freezes the exact line composition into
+  // design_details.lines when the estimate is presented (sides with
+  // ft, rate, amount; gates with count, each, amount; total), and
+  // this function renders those lines verbatim. No recomputation, no
+  // rate recovery. The published rate is the all-in rate and the
+  // total is the sum of the lines, so verbatim lines always sum to
+  // the stored total; if they ever do not, that is logged and the
+  // fallback below runs instead of showing math that does not sum.
   let lines: { label: string; detail: string; amount: number }[] | null = null
-  let subtotal: number | null = null
-  let bufferAmt: number | null = null
-  if (point != null && price != null && ft > 0) {
-    const rate = (point - gates * gateEach) / ft
+  let rateShown: number | null = null
+  const storedLines = dd.lines && Array.isArray(dd.lines.sides) && dd.lines.sides.length ? dd.lines : null
+  if (storedLines && price != null) {
+    const built: { label: string; detail: string; amount: number }[] = []
+    let ok = true
+    storedLines.sides.forEach((x: any) => {
+      if (typeof x.amount !== 'number' || typeof x.ft !== 'number' || typeof x.rate !== 'number') { ok = false; return }
+      built.push({ label: x.label || 'Side', detail: x.ft + ' ft fence \u00B7 ' + rateNum(x.rate) + '/ft', amount: x.amount })
+      if (rateShown == null) rateShown = x.rate
+    })
+    if (storedLines.gates && storedLines.gates.count) {
+      const g = storedLines.gates
+      if (typeof g.amount !== 'number' || typeof g.each !== 'number') ok = false
+      else built.push({ label: 'Gate' + (g.count > 1 ? 's' : ''), detail: g.count + ' gate' + (g.count > 1 ? 's' : '') + ' \u00D7 ' + money(g.each), amount: g.amount })
+    }
+    const sum = built.reduce((a, l) => a + l.amount, 0)
+    if (ok && built.length && sum === price) lines = built
+    else console.error('estimate stored lines do not sum to total', estNo, 'sum', sum, 'price', price)
+  }
+  if (!lines && price != null && ft > 0) {
+    // FALLBACK for a lead with no usable stored lines: rebuild the
+    // lines from the stored total and segments at the all-in gate
+    // prices, and log that the fallback ran. The rate is implied by
+    // the stored total: rate = (price - gates * gate_each) / total_ft.
+    console.log('estimate stored lines missing or unusable, recovering composition', estNo)
+    const rate = (price - gates * gateEach) / ft
+    rateShown = rate
     const gateAmt = gates ? gates * gateEach : 0
     const gateLine = { label: 'Gate' + (gates > 1 ? 's' : ''), detail: gates + ' gate' + (gates > 1 ? 's' : '') + ' \u00D7 ' + money(gateEach), amount: gateAmt }
-    // Complete sides only (v3 rule): the breakdown lists EVERY side the
-    // homeowner drew, each priced, or it lists no sides at all. A sides
-    // array counts as complete when every entry has positive footage and
-    // the side footages sum to the stored total footage (within half a
-    // foot of drawing rounding).
+    // Complete sides only (standing rule): the breakdown lists EVERY
+    // side the homeowner drew, each priced, or it lists no sides at
+    // all. A sides array counts as complete when every entry has
+    // positive footage and the side footages sum to the stored total
+    // footage (within half a foot of drawing rounding).
     const segsFt = segs.reduce((a, x) => a + (typeof x.ft === 'number' ? x.ft : NaN), 0)
     const segsComplete = segs.length > 0 && segs.every(x => typeof x.ft === 'number' && x.ft > 0) && Math.abs(segsFt - ft) <= 0.5
     let built: { label: string; detail: string; amount: number }[] | null = null
     if (segsComplete) {
-      built = []
+      const cand: { label: string; detail: string; amount: number }[] = []
       segs.forEach(x => {
-        built!.push({ label: x.side, detail: x.ft + ' ft fence \u00B7 ' + rateNum(rate) + '/ft', amount: Math.round(x.ft * rate) })
+        cand.push({ label: x.side, detail: x.ft + ' ft fence \u00B7 ' + rateNum(rate) + '/ft', amount: Math.round(x.ft * rate) })
       })
-      if (gates) built.push(gateLine)
-    } else {
-      // No complete sides array in the stored data: ONE summed line at
-      // the flat rate, plus the gate line. Never a partial side list.
-      if (segs.length) console.log('estimate sides incomplete, using summed line', estNo, 'segs', segs.length, 'segsFt', segsFt, 'totalFt', ft)
-      const fenceAmt = Math.round(point - gates * gateEach)
+      if (gates) cand.push(gateLine)
+      if (cand.reduce((a, l) => a + l.amount, 0) === price) built = cand
+      else console.log('estimate recovered sides do not sum, using summed line', estNo)
+    }
+    if (!built) {
+      // ONE summed line, priced as the total minus the gate lines,
+      // plus the gate line. Never a partial side list.
+      const fenceAmt = price - gateAmt
       if (fenceAmt > 0) {
         built = [{ label: 'Fence', detail: ft + ' ft at ' + rateNum(rate) + '/ft', amount: fenceAmt }]
         if (gates) built.push(gateLine)
       } else console.error('estimate summed line does not reconcile', estNo, fenceAmt, price)
     }
-    if (built) {
-      const sub = built.reduce((a, l) => a + l.amount, 0)
-      const buf = price - sub
-      if (buf >= 0 && buf <= Math.max(10, Math.round(sub * 0.06))) {
-        lines = built; subtotal = sub; bufferAmt = buf
-      } else console.error('estimate buffer out of range', estNo, 'subtotal', sub, 'buffer', buf, 'price', price)
-    }
+    if (built && built.reduce((a, l) => a + l.amount, 0) === price) lines = built
+  }
+  if (rateShown != null && ft > 0) {
+    rateLine = ft + ' ft of fence' + (gates ? ' + ' + gates + ' gate' + (gates > 1 ? 's' : '') : '') +
+      ' · ' + rateNum(rateShown) + '/ft · DFW rates'
   }
 
   const subject = 'Your Fences Texas estimate' + (estNo ? ' ' + estNo : '')
@@ -191,8 +207,6 @@ function compose(row: any, stage: string) {
     textLines.push('')
     textLines.push('Itemized estimate')
     lines.forEach(l => textLines.push('  ' + l.label + ' (' + l.detail + '): ' + money(l.amount)))
-    textLines.push('  Subtotal: ' + money(subtotal || 0))
-    textLines.push('  Buffer (2.5%): ' + money(bufferAmt || 0))
     textLines.push('  Total: ' + priceText)
   } else {
     textLines.push('  Fence: ' + ft + ' ft' + (gates ? ', ' + gates + ' gate' + (gates > 1 ? 's' : '') : ''))
@@ -219,9 +233,7 @@ function compose(row: any, stage: string) {
   const segHtml = lines
     ? '<div style="font-weight:700;margin:10px 0 4px">Itemized estimate</div>' +
       lines.map(l =>
-        '<div style="display:flex;justify-content:space-between"><span><b>' + esc(l.label) + '</b>&nbsp; ' + esc(l.detail) + '</span><span>' + money(l.amount) + '</span></div>').join('') +
-      '<div style="display:flex;justify-content:space-between"><span>Subtotal</span><span>' + money(subtotal || 0) + '</span></div>' +
-      '<div style="display:flex;justify-content:space-between"><span>Buffer (2.5%)</span><span>' + money(bufferAmt || 0) + '</span></div>'
+        '<div style="display:flex;justify-content:space-between"><span><b>' + esc(l.label) + '</b>&nbsp; ' + esc(l.detail) + '</span><span>' + money(l.amount) + '</span></div>').join('')
     : '<div style="display:flex;justify-content:space-between"><span><b>Fence</b></span><span>' + ft + ' ft</span></div>'
   const totalHtml = lines
     ? '<div style="display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800"><span>Total</span><span>' + esc(priceText) + '</span></div>'
@@ -259,7 +271,6 @@ function compose(row: any, stage: string) {
   const pdfData = {
     estNo, dateText, priceText, rateLine, verifySentence, nextStep,
     address: row.address || '', spec: dd.spec || '', ft, gates, lines,
-    subtotal, bufferAmt,
     groups, crew,
   }
   return { subject, text, html, estNo, priceText, pdfData }
@@ -344,10 +355,6 @@ function buildEstimatePdf(d: any): Uint8Array {
     d.lines.forEach((l: any) => push(l.label + ' - ' + l.detail, 11.5, false, DARK, 5, money(l.amount)))
   } else {
     push(d.ft + ' ft of fence' + (d.gates ? ' + ' + d.gates + ' gate' + (d.gates > 1 ? 's' : '') : ''), 11.5, false, DARK, 5, d.priceText)
-  }
-  if (d.lines && d.subtotal != null) {
-    push('Subtotal', 11.5, false, MUTED, 6, money(d.subtotal))
-    push('Buffer (2.5%)', 11.5, false, MUTED, 4, money(d.bufferAmt || 0))
   }
   push('Total', 13, true, DARK, 8, d.priceText, true)
   if (d.groups && d.groups.length) {

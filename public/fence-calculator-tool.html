@@ -240,7 +240,7 @@ function start(base){
    // culled, so a session could be certified healthy while the camera stared at
    // the bare globe (baseColor #77815f) and nothing ever looked again. This
    // version verifies the rendered canvas itself. After each flight anchor it
-   // samples a grid of pixels from the WebGL drawing buffer on a recheck loop
+   // samples a grid of pixels from the WebGL canvas on a recheck loop
    // (round 2 schedule: about 1.8, 3.6, 5.6, 8, 12, 20 and 32 seconds, plus the first canvas interaction; two consecutive void verdicts at or after 3.6 seconds fire the rescue, so a hands-off user sees at most about 4 seconds of void after the anchor instead of about 8 to 14):
    // if the samples are dominated by the globe base color, the 3D view is a
    // void no matter what the event log says, and the tool drops to the flat
@@ -252,7 +252,7 @@ function start(base){
    window.__fbLog=[];
    function fbLog(w,entry){ entry.seq=w.seq; entry.watch=w.id; try{ window.__fbLog.push(entry); }catch(e){} try{ console.log("[fb]",JSON.stringify(entry)); }catch(e){} }
    function probeScenePixels(scn,done){
-     // One-shot readback hooked into postRender so the drawing buffer still
+     // One-shot readback hooked into postRender so the canvas still
      // holds the frame. Returns {oliveFrac, n} or null when unreadable.
      var finished=false;
      function finish(v){ if(finished){ return; } finished=true; try{ scn.postRender.removeEventListener(listener); }catch(e){} done(v); }
@@ -472,7 +472,7 @@ function start(base){
          oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
          n:(probe&&probe.n)?probe.n:null,fails:b.fails});
        // Verification takes two consecutive imagery reads, so a single
-       // anomalous frame (a cleared buffer can read as zero olive) can
+       // anomalous frame (a cleared frame can read as zero olive) can
        // never raise the ready hint on its own.
        if(verdict==="imagery"){ b.imgStreak++; if(b.imgStreak>=2){ bgFinish(b,"verified","pixels",probe); } return; }
        b.imgStreak=0;
@@ -737,54 +737,52 @@ window.DESIGN={height:6,style:"side"};
 //      ($37/$44/$50) at +$6 per added foot. The design panel offers only
 //      6, 7, and 8 ft, so his 4 and 5 ft iron rows are not reachable here.
 //   Iron has no style variants: the style choice never moves the iron rate.
-// Gates: wood walk gate $300 each, iron gate $400 each (his sheet; the
-// iron figure is his pool gate price). These replace the $500 placeholder.
+// Gates: wood walk gate $308 each, iron gate $410 each (all-in,
+// derived below; his sheet figures were $300 and $400).
 // Display: ONE price (switched from the plus or minus 5% band on
-// Dec 7, 2026, Chase's call). The point estimate (footage times rate,
-// plus gates) is buffered by 2.5% and rounded to whole dollars, and
-// that single price is what the homeowner sees everywhere: the live
-// readout, the estimate card, the recap line, and the stored lead
-// values. The displayed total is the sum of the rounded per-side
-// prices plus the rounded gate price, so the itemized lines
-// reconcile to the total exactly. The rate itself is firm and shown
-// on the card; the final total adjusts only if field measured
-// footage differs, at that same rate. Cap ($6/LF, cedar) and
-// prestain ($6/LF) are on his sheet but the tool has no toggles for
-// them, so they are not priced in this pass. Slope stays measured,
-// never priced: his book has no slope adder.
+// Dec 7, 2026, Chase's call). ALL-IN RATES (Dec 9, 2026, Chase's
+// call, superseding every earlier composition): the published rate
+// IS the all-in rate. Each rate below is his book rate x 1.025,
+// rounded to cents (for example cedar side by side 6 ft: book $42,
+// published $43.05). There is no separate cushion anywhere: not in
+// the lines, not in a line of its own, not in the total. Each side
+// line is Math.round(ft x published rate), the gate line is count
+// x gate price, and the total is exactly the sum of the lines, so
+// the itemized lines reconcile to the total by construction. The
+// rate itself is firm and shown on the card; the final total
+// adjusts only if field measured footage differs, at that same
+// rate. Cap ($6/LF, cedar) and prestain ($6/LF) are on his sheet
+// but the tool has no toggles for them, so they are not priced in
+// this pass. Slope stays measured, never priced: his book has no
+// slope adder.
 var PRICE_BOOK={
- cedar:{side:{6:42,7:48.5,8:55},board:{6:50,7:57.5,8:65},shadow:{6:46,7:53,8:60},horizontal:{6:50,7:57.5,8:65}},
- pine:{side:{6:34,7:39,8:44},board:{6:42,7:48,8:54},shadow:{6:38,7:43.5,8:49},horizontal:{6:42,7:48,8:54}},
- iron:{6:50,7:56,8:62}
+ cedar:{side:{6:43.05,7:49.71,8:56.38},board:{6:51.25,7:58.94,8:66.63},shadow:{6:47.15,7:54.33,8:61.50},horizontal:{6:51.25,7:58.94,8:66.63}},
+ pine:{side:{6:34.85,7:39.98,8:45.10},board:{6:43.05,7:49.20,8:55.35},shadow:{6:38.95,7:44.59,8:50.23},horizontal:{6:43.05,7:49.20,8:55.35}},
+ iron:{6:51.25,7:57.40,8:63.55}
 };
 function priceRate(){
  if(fenceMat==="iron"){ return PRICE_BOOK.iron[window.DESIGN.height]; }
  return PRICE_BOOK[fenceMat][window.DESIGN.style][window.DESIGN.height];
 }
-function gatePrice(){ return fenceMat==="iron" ? 400 : 300; }
-function estimatePrice(point){ return {point:point, price:Math.round(point*1.025)}; }
+function gatePrice(){ return fenceMat==="iron" ? 410 : 308; }
 function rateNum(r){ return "$"+(r%1 ? r.toFixed(2) : r); }
 function computeEstimate(){
- // Composition (Dec 9, 2026, buffer line fix): every printed line is
- // priced at the FLAT point rate so each line multiplies out exactly.
- // The 2.5% buffer is no longer folded into the lines; it is one
- // explicit line of its own. Subtotal is the sum of the flat lines,
- // the total is the displayed price (point x 1.025, rounded), and
- // Buffer = total - subtotal, so the printed lines always sum to the
- // total with no reconciliation.
- var rate=priceRate(); var sides=[]; var totFt=0, totPoint=0, totPrice=0, subTotal=0;
+ // Composition (Dec 9, 2026, all-in rates): the published rate is
+ // the all-in rate, so composition is just the lines. Each side is
+ // Math.round(ft x rate), gates are count x each, and the total is
+ // the sum of the line amounts. Nothing else is added anywhere.
+ var rate=priceRate(); var sides=[]; var totFt=0, totPrice=0;
  for(var i=1;i<points.length;i++){
    var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
    var rft=Math.round(g.surfaceDistance*3.28084);
-   var sp=rft*rate; var pr=Math.round(sp);
-   sides.push({label:"Side "+String.fromCharCode(64+i), ft:rft, rate:rate, point:sp, price:pr});
-   totFt+=rft; totPoint+=sp; subTotal+=pr;
+   var pr=Math.round(rft*rate);
+   sides.push({label:"Side "+String.fromCharCode(64+i), ft:rft, rate:rate, price:pr});
+   totFt+=rft; totPrice+=pr;
  }
  var gatePart=null;
  if(gates.length){ var gp=gates.length*gatePrice();
-   gatePart={count:gates.length, each:gatePrice(), point:gp, price:gp}; totPoint+=gp; subTotal+=gp; }
- totPrice=estimatePrice(totPoint).price;
- return {ft:totFt, point:totPoint, price:totPrice, subtotal:subTotal, buffer:totPrice-subTotal, sides:sides, gates:gatePart, rate:rate};
+   gatePart={count:gates.length, each:gatePrice(), price:gp}; totPrice+=gp; }
+ return {ft:totFt, point:totPrice, price:totPrice, sides:sides, gates:gatePart, rate:rate};
 }
 function estimateMetaText(est){
  var lo=Infinity, hi=-Infinity;
@@ -1564,11 +1562,9 @@ function buildSummary(){
    rows+="<div style='display:flex;justify-content:space-between'><span><b>"+sd.label+"</b>&nbsp; "+sd.ft+" ft fence &middot; "+rateNum(sd.rate)+"/ft</span><span>$"+sd.price.toLocaleString()+"</span></div>";
  });
  if(est.gates){ rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+est.gates.count+" gate"+(est.gates.count>1?"s":"")+" &times; $"+est.gates.each.toLocaleString()+"</span><span>$"+est.gates.price.toLocaleString()+"</span></div>"; }
- rows+="<div style='display:flex;justify-content:space-between'><span>Subtotal</span><span>$"+est.subtotal.toLocaleString()+"</span></div>";
- rows+="<div style='display:flex;justify-content:space-between'><span>Buffer (2.5%)</span><span>$"+est.buffer.toLocaleString()+"</span></div>";
  rows+="<div style='display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800'><span>"+specText()+" &middot; "+est.ft+" ft total</span><span>$"+est.price.toLocaleString()+"</span></div>";
  rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:4px'>"+estimateMetaText(est)+"</div>";
- rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Priced at the rates shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the fence and gate lines adjust at those same rates and the buffer applies the same way, nothing else changes.</div>";
+ rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Priced at the rate shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes.</div>";
  rows+="<div style='margin-top:10px;border-top:1px solid #e3e9ee;padding-top:8px;font-size:12.5px;color:#4a5a68'><span style='position:relative;display:inline-block;color:#d1d5db;letter-spacing:2px'>★★★★★<span style='position:absolute;left:0;top:0;width:96%;overflow:hidden;color:#d97706;letter-spacing:2px'>★★★★★</span></span> <b style='color:#1c2733'>4.8 stars from 65 reviews</b> on Birdeye, for Fence Fanatics, our DFW installation partner. <a href='https://reviews.birdeye.com/fence-fanatics-165628445836480' target='_blank' rel='noopener' style='color:#1c2733;text-decoration:underline'>Read them on Birdeye</a></div>";
  if(points.length>1){
    var bom=computeBOM(); var mrows="";
@@ -2019,9 +2015,20 @@ window.FC = (function(){
    } catch(e) {}
    var bom = null;
    try { bom = computeBOM(); } catch(e) {}
+   // Stored line composition (Dec 9, 2026, all-in rates): the exact
+   // lines the card showed are frozen into the lead, and the email
+   // and PDF render them verbatim. No downstream artifact recomputes
+   // or recovers a price.
+   var comp = null;
+   try {
+     var ce = computeEstimate();
+     comp = { sides: ce.sides.map(function(sd){ return { label: sd.label, ft: sd.ft, rate: sd.rate, amount: sd.price }; }),
+              gates: ce.gates ? { count: ce.gates.count, each: ce.gates.each, amount: ce.gates.price } : null,
+              total: ce.price };
+   } catch(e) {}
    return { material: fenceMat, height_ft: window.DESIGN.height, style: window.DESIGN.style,
             spec: specText(), gates: gates.length, total_ft: snap.total_ft,
-            price: snap.price, point_estimate: snap.point_estimate, buffer_pct: 2.5, segments: segs, bom: bom,
+            price: snap.price, point_estimate: snap.point_estimate, lines: comp, segments: segs, bom: bom,
             terrain: currentTerrain(), photos: window.__photoCount || 0,
             timeline: lastTimeline,
             estimate_number: (typeof estimateNumber === "function" ? estimateNumber() : null) };
