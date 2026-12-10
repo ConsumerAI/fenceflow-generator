@@ -765,18 +765,26 @@ function gatePrice(){ return fenceMat==="iron" ? 400 : 300; }
 function estimatePrice(point){ return {point:point, price:Math.round(point*1.025)}; }
 function rateNum(r){ return "$"+(r%1 ? r.toFixed(2) : r); }
 function computeEstimate(){
- var rate=priceRate(); var sides=[]; var totFt=0, totPoint=0, totPrice=0;
+ // Composition (Dec 9, 2026, buffer line fix): every printed line is
+ // priced at the FLAT point rate so each line multiplies out exactly.
+ // The 2.5% buffer is no longer folded into the lines; it is one
+ // explicit line of its own. Subtotal is the sum of the flat lines,
+ // the total is the displayed price (point x 1.025, rounded), and
+ // Buffer = total - subtotal, so the printed lines always sum to the
+ // total with no reconciliation.
+ var rate=priceRate(); var sides=[]; var totFt=0, totPoint=0, totPrice=0, subTotal=0;
  for(var i=1;i<points.length;i++){
    var g=new Cesium.EllipsoidGeodesic(Cesium.Cartographic.fromCartesian(points[i-1]),Cesium.Cartographic.fromCartesian(points[i]));
    var rft=Math.round(g.surfaceDistance*3.28084);
-   var sp=rft*rate; var pr=estimatePrice(sp).price;
+   var sp=rft*rate; var pr=Math.round(sp);
    sides.push({label:"Side "+String.fromCharCode(64+i), ft:rft, rate:rate, point:sp, price:pr});
-   totFt+=rft; totPoint+=sp; totPrice+=pr;
+   totFt+=rft; totPoint+=sp; subTotal+=pr;
  }
  var gatePart=null;
- if(gates.length){ var gp=gates.length*gatePrice(); var gpr=estimatePrice(gp).price;
-   gatePart={count:gates.length, each:gatePrice(), point:gp, price:gpr}; totPoint+=gp; totPrice+=gpr; }
- return {ft:totFt, point:totPoint, price:totPrice, sides:sides, gates:gatePart, rate:rate};
+ if(gates.length){ var gp=gates.length*gatePrice();
+   gatePart={count:gates.length, each:gatePrice(), point:gp, price:gp}; totPoint+=gp; subTotal+=gp; }
+ totPrice=estimatePrice(totPoint).price;
+ return {ft:totFt, point:totPoint, price:totPrice, subtotal:subTotal, buffer:totPrice-subTotal, sides:sides, gates:gatePart, rate:rate};
 }
 function estimateMetaText(est){
  var lo=Infinity, hi=-Infinity;
@@ -1556,9 +1564,11 @@ function buildSummary(){
    rows+="<div style='display:flex;justify-content:space-between'><span><b>"+sd.label+"</b>&nbsp; "+sd.ft+" ft fence &middot; "+rateNum(sd.rate)+"/ft</span><span>$"+sd.price.toLocaleString()+"</span></div>";
  });
  if(est.gates){ rows+="<div style='display:flex;justify-content:space-between'><span><b>+</b>&nbsp; "+est.gates.count+" gate"+(est.gates.count>1?"s":"")+" &times; $"+est.gates.each.toLocaleString()+"</span><span>$"+est.gates.price.toLocaleString()+"</span></div>"; }
+ rows+="<div style='display:flex;justify-content:space-between'><span>Subtotal</span><span>$"+est.subtotal.toLocaleString()+"</span></div>";
+ rows+="<div style='display:flex;justify-content:space-between'><span>Buffer (2.5%)</span><span>$"+est.buffer.toLocaleString()+"</span></div>";
  rows+="<div style='display:flex;justify-content:space-between;border-top:1.5px solid #1c2733;margin-top:8px;padding-top:8px;font-weight:800'><span>"+specText()+" &middot; "+est.ft+" ft total</span><span>$"+est.price.toLocaleString()+"</span></div>";
  rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:4px'>"+estimateMetaText(est)+"</div>";
- rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Priced at the rate shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes.</div>";
+ rows+="<div style='font-size:12.5px;color:#7c8b98;margin-top:8px'>Priced at the rates shown. Your contractor verifies measurements on site before work starts; if the measured footage differs, the fence and gate lines adjust at those same rates and the buffer applies the same way, nothing else changes.</div>";
  rows+="<div style='margin-top:10px;border-top:1px solid #e3e9ee;padding-top:8px;font-size:12.5px;color:#4a5a68'><span style='position:relative;display:inline-block;color:#d1d5db;letter-spacing:2px'>★★★★★<span style='position:absolute;left:0;top:0;width:96%;overflow:hidden;color:#d97706;letter-spacing:2px'>★★★★★</span></span> <b style='color:#1c2733'>4.8 stars from 65 reviews</b> on Birdeye, for Fence Fanatics, our DFW installation partner. <a href='https://reviews.birdeye.com/fence-fanatics-165628445836480' target='_blank' rel='noopener' style='color:#1c2733;text-decoration:underline'>Read them on Birdeye</a></div>";
  if(points.length>1){
    var bom=computeBOM(); var mrows="";
