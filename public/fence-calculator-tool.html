@@ -2072,7 +2072,7 @@ window.FC = (function(){
          if (pc.longitude > maxLng) maxLng = pc.longitude;
        }
        var cLat = (minLat + maxLat) / 2, cLng = (minLng + maxLng) / 2;
-       var dLatM = (maxLat - minLat) * 111320, dLngM = (maxLng - minLng) * 111320 * Math.cos(cLat);
+       var dLatM = (maxLat - minLat) * 6371000, dLngM = (maxLng - minLng) * 6371000 * Math.cos(cLat);
        var radius = Math.max(6, 0.5 * Math.sqrt(dLatM * dLatM + dLngM * dLngM));
        var center = Cesium.Cartesian3.fromRadians(cLng, cLat, 0);
        var pw = Cesium.Cartesian3.clone(cam.positionWC);
@@ -2097,12 +2097,24 @@ window.FC = (function(){
        var range = Math.min(400, Math.max(25, (radius * 1.35) / Math.tan(fov / 2)));
        var enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
        cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
-       var tries = 0;
+       var tries = 0, attempts = 0;
        (function settle(){
          var busy = false;
          try { scene.render(); } catch(e) {}
          try { if (scene.globe && !scene.globe.tilesLoaded) busy = true; } catch(e) {}
          if (busy && tries++ < 25) { setTimeout(settle, 200); return; }
+         // Verify the framing actually took before reading pixels:
+         // if anything else moved the camera during the settle (a
+         // flight anchor, a mode switch), re-apply and retry.
+         try {
+           var ch = Cesium.Cartographic.fromCartesian(cam.positionWC).height;
+           if (attempts < 3 && Math.abs(ch - range) > range * 0.2) {
+             attempts++;
+             cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
+             setTimeout(settle, 250);
+             return;
+           }
+         } catch(e) {}
          var url = null;
          try {
            // Render and read the canvas in the same task: with
@@ -2119,7 +2131,7 @@ window.FC = (function(){
            ctx.drawImage(src, 0, 0, w, h);
            if (canvasHasContent(ctx, w, h)) url = cv.toDataURL("image/jpeg", 0.8);
          } catch(e) { url = null; }
-         try { window.__fcSnapDiag = { radius: Math.round(radius), range: Math.round(range) }; } catch(e) {}
+         try { window.__fcSnapDiag = { radius: Math.round(radius), range: Math.round(range), attempts: attempts, camH: Math.round(Cesium.Cartographic.fromCartesian(cam.positionWC).height) }; } catch(e) {}
          restore();
          fin(url);
        })();
