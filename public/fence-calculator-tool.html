@@ -2029,7 +2029,7 @@ window.FC = (function(){
        try { window.__fbLog.push({ ev: "snapshot", freeze: frz.id, ok: false, why: "capture" }); } catch(e) {}
        return false;
      }
-     try { window.__fcSnapDebug = { path: job.path, dataUrl: url }; } catch(e) {}
+     try { window.__fcSnapDebug = { path: job.path, dataUrl: url, diag: window.__fcSnapDiag || null }; } catch(e) {}
      return uploadSnapshot(job.path, url).then(function(ok){
        job.settled = true; job.ok = ok;
        if (ok) { try { frz.dd.snapshot_path = job.path; } catch(e) {} }
@@ -2047,7 +2047,7 @@ window.FC = (function(){
      return fetch(SB_URL + "/storage/v1/object/estimate-snapshots/" + path, {
        method: "POST",
        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
-                  "Content-Type": "image/jpeg", "x-upsert": "true" },
+                  "Content-Type": "image/jpeg" },
        body: blob
      }).then(function(r){ return r.ok; });
    }).catch(function(){ return false; });
@@ -2060,21 +2060,41 @@ window.FC = (function(){
      try {
        if (!window.viewer || !window.Cesium || !points || points.length < 2) return fin(null);
        var scene = viewer.scene, cam = viewer.camera;
-       var bs = Cesium.BoundingSphere.fromPoints(points);
-       if (!bs || !isFinite(bs.radius) || bs.radius <= 0) return fin(null);
-       var carto = Cesium.Cartographic.fromCartesian(bs.center);
-       var center = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, 0);
+       // Bounds from the ground-projected points: heights picked off
+       // the 3D surface (rooftops, trees) inflate a 3D bounding
+       // sphere and frame the shot far too wide.
+       var minLat = 1e9, maxLat = -1e9, minLng = 1e9, maxLng = -1e9;
+       for (var pi = 0; pi < points.length; pi++) {
+         var pc = Cesium.Cartographic.fromCartesian(points[pi]);
+         if (pc.latitude < minLat) minLat = pc.latitude;
+         if (pc.latitude > maxLat) maxLat = pc.latitude;
+         if (pc.longitude < minLng) minLng = pc.longitude;
+         if (pc.longitude > maxLng) maxLng = pc.longitude;
+       }
+       var cLat = (minLat + maxLat) / 2, cLng = (minLng + maxLng) / 2;
+       var dLatM = (maxLat - minLat) * 111320, dLngM = (maxLng - minLng) * 111320 * Math.cos(cLat);
+       var radius = Math.max(6, 0.5 * Math.sqrt(dLatM * dLatM + dLngM * dLngM));
+       var center = Cesium.Cartesian3.fromRadians(cLng, cLat, 0);
        var pw = Cesium.Cartesian3.clone(cam.positionWC);
        var dw = Cesium.Cartesian3.clone(cam.directionWC);
        var uw = Cesium.Cartesian3.clone(cam.upWC);
+       var tsShow = null, esShow = null;
        restore = function(){
+         try { if (tsShow !== null && window.tileset) tileset.show = tsShow; } catch(e) {}
+         try { if (esShow !== null && window.esriLayer) esriLayer.show = esShow; } catch(e) {}
          try { cam.lookAtTransform(Cesium.Matrix4.IDENTITY); } catch(e) {}
          try { cam.setView({ destination: pw, orientation: { direction: dw, up: uw } }); } catch(e) {}
          try { scene.render(); } catch(e) {}
        };
+       // Capture on the flat satellite layer (the draw layer: sharp,
+       // always available, no streaming mesh). The 3D tileset is
+       // hidden for the capture and restored right after; the whole
+       // move happens behind the summary modal.
+       try { if (window.tileset) { tsShow = tileset.show; tileset.show = false; } } catch(e) {}
+       try { if (window.esriLayer) { esShow = esriLayer.show; esriLayer.show = true; } } catch(e) {}
        var fov = Cesium.Math.toRadians(60);
        try { if (cam.frustum && cam.frustum.fovy) fov = cam.frustum.fovy; } catch(e) {}
-       var range = Math.max(20, (bs.radius * 1.5) / Math.tan(fov / 2));
+       var range = Math.min(400, Math.max(25, (radius * 1.35) / Math.tan(fov / 2)));
        var enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
        cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
        var tries = 0;
@@ -2082,13 +2102,7 @@ window.FC = (function(){
          var busy = false;
          try { scene.render(); } catch(e) {}
          try { if (scene.globe && !scene.globe.tilesLoaded) busy = true; } catch(e) {}
-         try {
-           if (tileset && tileset.show !== false && tileset.statistics) {
-             var st = tileset.statistics;
-             if ((st.numberOfPendingRequests || 0) > 0 || (st.numberOfTilesProcessing || 0) > 0) busy = true;
-           }
-         } catch(e) {}
-         if (busy && tries++ < 15) { setTimeout(settle, 200); return; }
+         if (busy && tries++ < 25) { setTimeout(settle, 200); return; }
          var url = null;
          try {
            // Render and read the canvas in the same task: with
@@ -2105,6 +2119,7 @@ window.FC = (function(){
            ctx.drawImage(src, 0, 0, w, h);
            if (canvasHasContent(ctx, w, h)) url = cv.toDataURL("image/jpeg", 0.8);
          } catch(e) { url = null; }
+         try { window.__fcSnapDiag = { radius: Math.round(radius), range: Math.round(range) }; } catch(e) {}
          restore();
          fin(url);
        })();
