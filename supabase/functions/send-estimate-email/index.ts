@@ -89,7 +89,29 @@ function takeoffRows(dd: any): { title: string; rows: TakeoffRow[] }[] {
   ]
 }
 
-function compose(row: any, stage: string) {
+function jpegSize(bytes: Uint8Array): { w: number; h: number } | null {
+  // Minimal JPEG SOF scan: enough to size the canvas-produced snapshot
+  // for the PDF image XObject.
+  if (bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return null
+  let i = 2
+  while (i + 9 < bytes.length) {
+    if (bytes[i] !== 0xFF) { i++; continue }
+    const marker = bytes[i + 1]
+    if (marker === 0xC0 || marker === 0xC1 || marker === 0xC2) {
+      const h = (bytes[i + 5] << 8) | bytes[i + 6]
+      const w = (bytes[i + 7] << 8) | bytes[i + 8]
+      return w > 0 && h > 0 ? { w, h } : null
+    }
+    if (marker === 0xD9 || marker === 0xDA) break
+    if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) { i += 2; continue }
+    const len = (bytes[i + 2] << 8) | bytes[i + 3]
+    if (len < 2) break
+    i += 2 + len
+  }
+  return null
+}
+
+function compose(row: any, stage: string, snap: { bytes: Uint8Array; w: number; h: number } | null) {
   const dd = row.design_details || {}
   const ft = dd.total_ft || row.linear_feet || 0
   const price = typeof dd.price === 'number' ? dd.price : null
@@ -203,6 +225,7 @@ function compose(row: any, stage: string) {
   textLines.push('Your design')
   if (row.address) textLines.push('Drawn at: ' + row.address)
   if (dd.spec) textLines.push('Design: ' + dd.spec + '.')
+  if (snap) textLines.push('Your drawing is pictured in the attached PDF.')
   if (lines) {
     textLines.push('')
     textLines.push('Itemized estimate')
@@ -261,6 +284,8 @@ function compose(row: any, stage: string) {
     '<div style="margin-top:16px;border-top:1px solid #e3e9ee;padding-top:10px"><div style="font-weight:700;margin-bottom:4px">Your design</div>' +
     (row.address ? '<div style="font-size:13.5px;color:#4a5a68;margin-bottom:6px">Drawn at: ' + esc(row.address) + '</div>' : '') +
     (dd.spec ? '<div style="font-size:14px;margin-bottom:6px">Design: ' + esc(dd.spec) + '.</div>' : '') +
+    (snap ? '<div style="margin:6px 0 2px"><img src="cid:snapshot@fencestexas.com" alt="Your drawing" style="display:block;width:100%;max-width:516px;border:1px solid #e3e9ee;border-radius:8px"></div>' +
+      '<div style="font-size:12px;color:#7c8b98;margin-bottom:6px">Your drawing</div>' : '') +
     segHtml +
     totalHtml + '</div>' +
     '<div style="font-size:13.5px;margin-top:16px">' + esc(nextStep) + '</div>' +
@@ -329,8 +354,18 @@ function b64ToBytes(b64: string): Uint8Array {
   return out
 }
 
-interface PdfLine { text: string; size: number; bold: boolean; color: [number, number, number]; gap: number; right?: string; rule?: boolean }
-function buildEstimatePdf(d: any): Uint8Array {
+interface PdfLine { text: string; size: number; bold: boolean; color: [number, number, number]; gap: number; right?: string; rule?: boolean; img?: { w: number; h: number; x: number } }
+function jpegImageObj(snap: { bytes: Uint8Array; w: number; h: number }): Uint8Array {
+  const enc = new TextEncoder()
+  const dict = '/Type /XObject /Subtype /Image /Width ' + snap.w + ' /Height ' + snap.h +
+    ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode'
+  const hdr = enc.encode('<< ' + dict + ' /Length ' + snap.bytes.length + ' >>\nstream\n')
+  const tail = enc.encode('\nendstream')
+  const full = new Uint8Array(hdr.length + snap.bytes.length + tail.length)
+  full.set(hdr, 0); full.set(snap.bytes, hdr.length); full.set(tail, hdr.length + snap.bytes.length)
+  return full
+}
+function buildEstimatePdf(d: any, snap: { bytes: Uint8Array; w: number; h: number } | null): Uint8Array {
   const NAVY: [number, number, number] = [0.043, 0.110, 0.173]
   const ACCENT: [number, number, number] = [0.820, 0.459, 0.278]
   const BROWN: [number, number, number] = [0.478, 0.290, 0.208]
@@ -350,6 +385,17 @@ function buildEstimatePdf(d: any): Uint8Array {
   push('Your design', 14, true, BROWN, 16)
   if (d.address) pdfWrap('Drawn at: ' + d.address, 11, PDF_W - 2 * PDF_M).forEach(l => push(l, 11, false, MUTED, 3))
   if (d.spec) push('Design: ' + d.spec + '.', 11.5, false, DARK, 3)
+  if (snap) {
+    // Drawn-fence snapshot (Dec 9, 2026): the homeowner's own drawing
+    // on the satellite view, in the Your design section. Scaled to the
+    // content width, capped at 300 pt tall so it stays on page 1.
+    const maxW = PDF_W - 2 * PDF_M, maxH = 300
+    let dw = maxW, dh = maxW * snap.h / snap.w
+    if (dh > maxH) { dh = maxH; dw = maxH * snap.w / snap.h }
+    items.push({ text: '', size: 0, bold: false, color: DARK, gap: 8,
+      img: { w: Math.round(dw), h: Math.round(dh), x: Math.round(PDF_M + (maxW - dw) / 2) } })
+    push('Your drawing', 9.5, false, MUTED, 4)
+  }
   push('Itemized estimate', 14, true, BROWN, 16)
   if (d.lines) {
     d.lines.forEach((l: any) => push(l.label + ' - ' + l.detail, 11.5, false, DARK, 5, money(l.amount)))
@@ -376,7 +422,7 @@ function buildEstimatePdf(d: any): Uint8Array {
   let cur: PdfLine[] = []
   let y = PDF_TOP
   for (const it of items) {
-    const h = it.gap + it.size * 1.45
+    const h = it.img ? it.gap + it.img.h : it.gap + it.size * 1.45
     if (y - h < PDF_BOTTOM && cur.length) { pages.push(cur); cur = []; y = PDF_TOP }
     cur.push(it); y -= h
   }
@@ -394,6 +440,12 @@ function buildEstimatePdf(d: any): Uint8Array {
     // Flow.
     let yy = PDF_TOP
     for (const it of pageItems) {
+      if (it.img) {
+        yy -= it.gap
+        s += 'q ' + it.img.w + ' 0 0 ' + it.img.h + ' ' + it.img.x + ' ' + (yy - it.img.h) + ' cm /ImSnap Do Q\n'
+        yy -= it.img.h
+        continue
+      }
       yy -= it.gap
       if (it.rule) {
         s += rgb(DARK) + ' RG\n1.2 w\n' + PDF_M + ' ' + (yy + 5) + ' m ' + (PDF_W - PDF_M) + ' ' + (yy + 5) + ' l S\n'
@@ -436,6 +488,12 @@ function buildEstimatePdf(d: any): Uint8Array {
     full.set(hdr, 0); full.set(stream, hdr.length); full.set(tail, hdr.length + stream.length)
     return full
   }
+  let snapImgNum = 0
+  if (snap) {
+    // The snapshot JPEG drops straight into a DCTDecode image XObject;
+    // no re-encoding, the bytes are the canvas JPEG as uploaded.
+    snapImgNum = addObj(jpegImageObj(snap))
+  }
   const smaskNum = objects.length + 2 // image is next, smask after it
   const logoImgNum = addObj(imgStreamObj('/Type /XObject /Subtype /Image /Width ' + LOGO_W + ' /Height ' + LOGO_H + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode /SMask ' + smaskNum + ' 0 R', logoRgb)) // 5
   addObj(imgStreamObj('/Type /XObject /Subtype /Image /Width ' + LOGO_W + ' /Height ' + LOGO_H + ' /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode', logoAlpha)) // 6
@@ -443,7 +501,7 @@ function buildEstimatePdf(d: any): Uint8Array {
   pages.forEach((pageItems, i) => {
     const stream = enc.encode(pageStream(pageItems, i, pages.length))
     const contentNum = addObj(enc.encode('')) // placeholder, filled below
-    const pageNum = addObj(enc.encode('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_W + ' ' + PDF_H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 ' + logoImgNum + ' 0 R >> >> /Contents ' + contentNum + ' 0 R >>'))
+    const pageNum = addObj(enc.encode('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PDF_W + ' ' + PDF_H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 ' + logoImgNum + ' 0 R' + (snapImgNum ? ' /ImSnap ' + snapImgNum + ' 0 R' : '') + ' >> >> /Contents ' + contentNum + ' 0 R >>'))
     const hdr = enc.encode('<< /Length ' + stream.length + ' >>\nstream\n')
     const tail = enc.encode('\nendstream')
     const full = new Uint8Array(hdr.length + stream.length + tail.length)
@@ -502,7 +560,30 @@ serve(async (req) => {
     const row = rows[0]
     if (!row.email) return json(422, { error: 'no_recipient' })
 
-    const mail = compose(row, stage)
+    // Drawn-fence snapshot (Dec 9, 2026): when the lead carries a
+    // snapshot_path, fetch the JPEG from the private estimate-snapshots
+    // bucket with the service role and include it in the email (inline)
+    // and the PDF (Your design). Any failure here degrades to the v6
+    // outputs exactly: no image, no error surfaced to the homeowner.
+    let snap: { bytes: Uint8Array; w: number; h: number } | null = null
+    const snapPath = row.design_details && typeof row.design_details.snapshot_path === 'string'
+      ? row.design_details.snapshot_path : ''
+    if (snapPath) {
+      try {
+        const sr = await fetch(SB_URL + '/storage/v1/object/estimate-snapshots/' +
+          snapPath.split('/').map(encodeURIComponent).join('/'), {
+          headers: { apikey: SB_SERVICE, Authorization: 'Bearer ' + SB_SERVICE },
+        })
+        if (sr.ok) {
+          const bytes = new Uint8Array(await sr.arrayBuffer())
+          const dims = jpegSize(bytes)
+          if (dims) snap = { bytes, w: dims.w, h: dims.h }
+          else console.error('snapshot jpeg size parse failed', snapPath)
+        } else console.error('snapshot fetch failed', snapPath, sr.status)
+      } catch (e) { console.error('snapshot fetch error', snapPath, String(e)) }
+    }
+
+    const mail = compose(row, stage, snap)
 
     const clientId = Deno.env.get('GMAIL_OAUTH_CLIENT_ID') || ''
     const clientSecret = Deno.env.get('GMAIL_OAUTH_CLIENT_SECRET') || ''
@@ -528,16 +609,9 @@ serve(async (req) => {
       return json(502, { error: 'gmail_token_failed' })
     }
 
-    const pdfBytes = buildEstimatePdf(mail.pdfData)
+    const pdfBytes = buildEstimatePdf(mail.pdfData, snap)
     const pdfName = 'Fences-Texas-Estimate-' + (mail.estNo || 'estimate') + '.pdf'
-    const mime = [
-      'From: Fences Texas <team@fencestexas.com>',
-      'To: ' + row.email,
-      'Subject: ' + mail.subject,
-      'MIME-Version: 1.0',
-      'Content-Type: multipart/mixed; boundary="ftx-mixed"',
-      '',
-      '--ftx-mixed',
+    const altPart = [
       'Content-Type: multipart/alternative; boundary="ftx-boundary"',
       '',
       '--ftx-boundary',
@@ -551,6 +625,35 @@ serve(async (req) => {
       mail.html,
       '',
       '--ftx-boundary--',
+    ]
+    // With a snapshot, the alternative part is wrapped in a
+    // multipart/related that also carries the inline JPEG the HTML
+    // references by CID. Without one, the structure is exactly v6.
+    const firstPart = snap ? [
+      'Content-Type: multipart/related; boundary="ftx-related"',
+      '',
+      '--ftx-related',
+      ...altPart,
+      '',
+      '--ftx-related',
+      'Content-Type: image/jpeg; name="your-drawing.jpg"',
+      'Content-Transfer-Encoding: base64',
+      'Content-ID: <snapshot@fencestexas.com>',
+      'Content-Disposition: inline; filename="your-drawing.jpg"',
+      '',
+      b64Bytes(snap.bytes),
+      '',
+      '--ftx-related--',
+    ] : altPart
+    const mime = [
+      'From: Fences Texas <team@fencestexas.com>',
+      'To: ' + row.email,
+      'Subject: ' + mail.subject,
+      'MIME-Version: 1.0',
+      'Content-Type: multipart/mixed; boundary="ftx-mixed"',
+      '',
+      '--ftx-mixed',
+      ...firstPart,
       '',
       '--ftx-mixed',
       'Content-Type: application/pdf; name="' + pdfName + '"',

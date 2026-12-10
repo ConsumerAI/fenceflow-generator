@@ -1995,11 +1995,142 @@ window.FC = (function(){
    if (FROZEN && FROZEN.sig === sig) return FROZEN;
    freezeSeq++;
    FROZEN = { id: freezeSeq, sig: sig, snap: snap, dd: designDetails(snap) };
+   try { startSnapshotJob(FROZEN); } catch(e) {}
    return FROZEN;
  }
  function frozenCurrent(){
    if (!FROZEN) return null;
    return stateSig(liveSnapshot()) === FROZEN.sig ? FROZEN : null;
+ }
+ // Drawn-fence snapshot (Dec 9, 2026): when an estimate freezes, the
+ // tool frames a top-down (north-up, flat) view fitted to the drawn
+ // fence, captures the Cesium canvas as a JPEG, and uploads it to the
+ // private estimate-snapshots storage bucket. The storage path rides
+ // in design_details.snapshot_path, so the estimate email and PDF can
+ // show the homeowner's own drawing and the contractor sees exactly
+ // what was drawn. Capture and upload are best effort: any failure is
+ // logged to __fbLog and the funnel proceeds exactly as before, just
+ // without a picture. The camera move happens while the summary modal
+ // is up, and the homeowner's exact view is restored afterward.
+ var snapJobs = {};
+ function snapshotReady(timeoutMs){
+   if (!FROZEN || !snapJobs[FROZEN.id]) return Promise.resolve(false);
+   var job = snapJobs[FROZEN.id];
+   if (job.settled) return Promise.resolve(job.ok);
+   return Promise.race([ job.promise, new Promise(function(res){ setTimeout(function(){ res(false); }, timeoutMs); }) ]);
+ }
+ function startSnapshotJob(frz){
+   if (snapJobs[frz.id]) return;
+   var job = { path: SID + "/f" + frz.id + ".jpg", settled: false, ok: false, promise: null };
+   snapJobs[frz.id] = job;
+   job.promise = captureSnapshotJpeg().then(function(url){
+     if (!url) {
+       job.settled = true;
+       try { window.__fbLog.push({ ev: "snapshot", freeze: frz.id, ok: false, why: "capture" }); } catch(e) {}
+       return false;
+     }
+     try { window.__fcSnapDebug = { path: job.path, dataUrl: url }; } catch(e) {}
+     return uploadSnapshot(job.path, url).then(function(ok){
+       job.settled = true; job.ok = ok;
+       if (ok) { try { frz.dd.snapshot_path = job.path; } catch(e) {} }
+       try { window.__fbLog.push({ ev: "snapshot", freeze: frz.id, ok: ok, path: job.path }); } catch(e) {}
+       return ok;
+     });
+   }).catch(function(){
+     job.settled = true;
+     try { window.__fbLog.push({ ev: "snapshot", freeze: frz.id, ok: false, why: "error" }); } catch(e) {}
+     return false;
+   });
+ }
+ function uploadSnapshot(path, dataUrl){
+   return fetch(dataUrl).then(function(r){ return r.blob(); }).then(function(blob){
+     return fetch(SB_URL + "/storage/v1/object/estimate-snapshots/" + path, {
+       method: "POST",
+       headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY,
+                  "Content-Type": "image/jpeg", "x-upsert": "true" },
+       body: blob
+     }).then(function(r){ return r.ok; });
+   }).catch(function(){ return false; });
+ }
+ function captureSnapshotJpeg(){
+   return new Promise(function(resolve){
+     var finished = false;
+     function fin(v){ if (!finished) { finished = true; resolve(v); } }
+     var restore = function(){};
+     try {
+       if (!window.viewer || !window.Cesium || !points || points.length < 2) return fin(null);
+       var scene = viewer.scene, cam = viewer.camera;
+       var bs = Cesium.BoundingSphere.fromPoints(points);
+       if (!bs || !isFinite(bs.radius) || bs.radius <= 0) return fin(null);
+       var carto = Cesium.Cartographic.fromCartesian(bs.center);
+       var center = Cesium.Cartesian3.fromRadians(carto.longitude, carto.latitude, 0);
+       var pw = Cesium.Cartesian3.clone(cam.positionWC);
+       var dw = Cesium.Cartesian3.clone(cam.directionWC);
+       var uw = Cesium.Cartesian3.clone(cam.upWC);
+       restore = function(){
+         try { cam.lookAtTransform(Cesium.Matrix4.IDENTITY); } catch(e) {}
+         try { cam.setView({ destination: pw, orientation: { direction: dw, up: uw } }); } catch(e) {}
+         try { scene.render(); } catch(e) {}
+       };
+       var fov = Cesium.Math.toRadians(60);
+       try { if (cam.frustum && cam.frustum.fovy) fov = cam.frustum.fovy; } catch(e) {}
+       var range = Math.max(20, (bs.radius * 1.5) / Math.tan(fov / 2));
+       var enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
+       cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
+       var tries = 0;
+       (function settle(){
+         var busy = false;
+         try { scene.render(); } catch(e) {}
+         try { if (scene.globe && !scene.globe.tilesLoaded) busy = true; } catch(e) {}
+         try {
+           if (tileset && tileset.show !== false && tileset.statistics) {
+             var st = tileset.statistics;
+             if ((st.numberOfPendingRequests || 0) > 0 || (st.numberOfTilesProcessing || 0) > 0) busy = true;
+           }
+         } catch(e) {}
+         if (busy && tries++ < 15) { setTimeout(settle, 200); return; }
+         var url = null;
+         try {
+           // Render and read the canvas in the same task: with
+           // preserveDrawingBuffer off, the drawing buffer is only
+           // valid until the browser composites, so nothing may wait
+           // between this render and the read.
+           scene.render();
+           var src = scene.canvas;
+           var scale = Math.min(1, 1200 / src.width, 900 / src.height);
+           var w = Math.max(2, Math.round(src.width * scale)), h = Math.max(2, Math.round(src.height * scale));
+           var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+           var ctx = cv.getContext("2d");
+           ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+           ctx.drawImage(src, 0, 0, w, h);
+           if (canvasHasContent(ctx, w, h)) url = cv.toDataURL("image/jpeg", 0.8);
+         } catch(e) { url = null; }
+         restore();
+         fin(url);
+       })();
+     } catch(e) {
+       try { restore(); } catch(e2) {}
+       fin(null);
+     }
+   });
+ }
+ function canvasHasContent(ctx, w, h){
+   // A blank or single-color read means the capture failed (no imagery
+   // had rendered into the buffer). Sample a grid and require real
+   // luminance variance before trusting the frame.
+   try {
+     var data = ctx.getImageData(0, 0, w, h).data;
+     var n = 0, mean = 0, m2 = 0;
+     for (var y = 0; y < h; y += 16) {
+       for (var x = 0; x < w; x += 16) {
+         var i = (y * w + x) * 4;
+         var lum = (data[i] + data[i+1] + data[i+2]) / 3;
+         n++; var d = lum - mean; mean += d / n; m2 += d * (lum - mean);
+       }
+     }
+     if (!n) return false;
+     return Math.sqrt(m2 / n) > 6;
+   } catch(e) { return false; }
  }
  function snapshot(){
    var f = frozenCurrent();
@@ -2147,7 +2278,7 @@ window.FC = (function(){
    saveFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSave = "error"; return false; }
-     return terrainReady(6000).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
+     return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
        window.__fcLastSave = ok ? "ok" : "error";
        if (ok) { saveDoneKey = key; fireStage("S6", { email_captured: true }); requestEstimateEmail("S6"); }
        return ok;
@@ -2165,7 +2296,7 @@ window.FC = (function(){
    sendFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSend = "error"; return false; }
-     return terrainReady(6000).then(function(){ return post("leads", leadRow(contact, "S7")); }).then(function(ok){
+     return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){ return post("leads", leadRow(contact, "S7")); }).then(function(ok){
      window.__fcLastSend = ok ? "ok" : "error";
      if (ok) {
        sendDoneKey = key;
