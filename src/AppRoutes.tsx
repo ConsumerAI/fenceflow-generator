@@ -4,6 +4,7 @@ import Index from './pages/Index';
 import CityPage from './pages/[city]';
 import NearMePage from './pages/fence-companies-near-me';
 import CommercialHubPage from './pages/commercial-hub';
+import SecurityFencingPage from './pages/security-fencing';
 import FenceRepairCostGuidePage from './pages/fence-repair-cost-guide';
 import VinylFenceCostGuidePage from './pages/vinyl-fence-cost-guide';
 import WoodFenceCostGuidePage from './pages/wood-fence-cost-guide';
@@ -297,6 +298,7 @@ function AppRoutes() {
         {/* General Service Pages - Using explicit path matching for clarity */}
         <Route path={logRoute("/residential-fencing", "ServicePage:Residential")} element={<ServicePage service={ServiceType.ResidentialFencing} cityName="" />} />
         <Route path={logRoute("/commercial-fencing", "CommercialHubPage")} element={<CommercialHubPage />} />
+        <Route path={logRoute("/security-fencing", "SecurityFencingPage")} element={<SecurityFencingPage />} />
         <Route path={logRoute("/athletic-courts-and-sports-facilities", "ServicePage:Athletic")} element={<ServicePage service={ServiceType.AthleticCourts} cityName="" />} />
         <Route path={logRoute("/sports-courts", "ServicePage:Athletic")} element={<ServicePage service={ServiceType.AthleticCourts} cityName="" />} />
 

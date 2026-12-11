@@ -202,7 +202,7 @@ export function toolLinkForPage(slug: string): ToolLink | null {
 export const ROOT_SLUGS: Set<string> = new Set([
   'residential-fencing', 'commercial-fencing', 'sports-courts',
   'access-control', 'automatic-gates', 'athletic-courts-and-sports-facilities',
-  'commercial-security-fencing', 'fence-types', 'residential-fence-styles',
+  'commercial-security-fencing', 'security-fencing', 'fence-types', 'residential-fence-styles',
   'fence-calculator', 'fence-companies-near-me', 'embed', 'embeds',
   'privacy-policy', 'terms-and-conditions', 'about-us',
 ]);
