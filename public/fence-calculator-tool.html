@@ -2123,7 +2123,7 @@ window.FC = (function(){
    job.promise = captureSnapshotJpeg().then(function(url){
      if (!url) {
        job.settled = true;
-       try { window.__fbLog.push({ ev: "snapshot", freeze: frz.id, ok: false, why: "capture" }); } catch(e) {}
+       try { window.__fbLog.push({ ev: "snapshot", freeze: frz.id, ok: false, why: (window.__fcSnapFail || "capture"), olive: (window.__fcSnapDiag ? window.__fcSnapDiag.olive : null), waitedMs: (window.__fcSnapDiag ? window.__fcSnapDiag.waitedMs : null) }); } catch(e) {}
        return false;
      }
      try { window.__fcSnapDebug = { path: job.path, dataUrl: url, diag: window.__fcSnapDiag || null }; } catch(e) {}
@@ -2149,11 +2149,55 @@ window.FC = (function(){
      }).then(function(r){ return r.ok; });
    }).catch(function(){ return false; });
  }
+ function snapPixelStats(ctx, w, h, region){
+   // Sample a grid over the region (or the whole frame) and report the
+   // fraction of pixels matching the globe base color #77815f (rgb
+   // 119,129,95) plus the luminance spread. Cesium paints the base
+   // color wherever no imagery tile has rendered yet, so this fraction
+   // is the ground truth for whether the imagery is actually in the
+   // frame: the tile load queues alone can read empty before the newly
+   // framed view has rendered any imagery, which is how green
+   // snapshots shipped as ok:true on Dec 10, 2026. The tolerance is
+   // tight on purpose: the rendered base color is pixel-exact (119,
+   // 129, 95), while real scenery (dry yards, tan roofs) only matches
+   // a loose box around it. Measured: good imagery reads 0.000 to
+   // 0.001 at plus or minus 10 per channel; the Dec 10 green frames
+   // read 0.38 and 0.96.
+   try {
+     var x0 = 0, y0 = 0, x1 = w, y1 = h;
+     if (region) {
+       x0 = Math.max(0, Math.floor(region.x)); y0 = Math.max(0, Math.floor(region.y));
+       x1 = Math.min(w, Math.ceil(region.x + region.w)); y1 = Math.min(h, Math.ceil(region.y + region.h));
+       if (x1 - x0 < 8 || y1 - y0 < 8) { x0 = 0; y0 = 0; x1 = w; y1 = h; }
+     }
+     var rw = x1 - x0, rh = y1 - y0;
+     var data = ctx.getImageData(x0, y0, rw, rh).data;
+     var n = 0, olive = 0, mean = 0, m2 = 0;
+     for (var y = 0; y < rh; y += 6) {
+       for (var x = 0; x < rw; x += 6) {
+         var i = (y * rw + x) * 4;
+         var r = data[i], g = data[i+1], b = data[i+2];
+         if (Math.abs(r - 119) <= 10 && Math.abs(g - 129) <= 10 && Math.abs(b - 95) <= 10) olive++;
+         var lum = (r + g + b) / 3;
+         n++; var d = lum - mean; mean += d / n; m2 += d * (lum - mean);
+       }
+     }
+     if (!n) return null;
+     return { olive: olive / n, sd: Math.sqrt(m2 / n) };
+   } catch(e) { return null; }
+ }
  function captureSnapshotJpeg(){
    return new Promise(function(resolve){
      var finished = false;
      function fin(v){ if (!finished) { finished = true; resolve(v); } }
      var restore = function(){};
+     var diag = { radius: 0, range: 0, attempts: 0, olive: null, waitedMs: 0, gate: "none" };
+     function fail(why){
+       diag.gate = why;
+       try { window.__fcSnapDiag = diag; window.__fcSnapFail = why; } catch(e) {}
+       try { restore(); } catch(e) {}
+       fin(null);
+     }
      try {
        if (!window.viewer || !window.Cesium || !points || points.length < 2) return fin(null);
        var scene = viewer.scene, cam = viewer.camera;
@@ -2186,51 +2230,141 @@ window.FC = (function(){
        // Capture on the flat satellite layer (the draw layer: sharp,
        // always available, no streaming mesh). The 3D tileset is
        // hidden for the capture and restored right after; the whole
-       // move happens behind the summary modal.
+       // move happens behind the summary modal. The snapshot camera is
+       // its own framing: it never reads the live panel offset or the
+       // live camera, so the phone framing fix cannot leak into it.
        try { if (window.tileset) { tsShow = tileset.show; tileset.show = false; } } catch(e) {}
        try { if (window.esriLayer) { esShow = esriLayer.show; esriLayer.show = true; } } catch(e) {}
        var fov = Cesium.Math.toRadians(60);
        try { if (cam.frustum && cam.frustum.fovy) fov = cam.frustum.fovy; } catch(e) {}
-       var range = Math.min(400, Math.max(25, (radius * 1.35) / Math.tan(fov / 2)));
+       var aspect = 1;
+       try { aspect = (cam.frustum && cam.frustum.aspectRatio) ? cam.frustum.aspectRatio : (scene.canvas.clientWidth / scene.canvas.clientHeight); } catch(e) {}
+       if (!(aspect > 0.1 && aspect < 10)) aspect = 1;
+       var tanV = Math.tan(fov / 2), tanH = tanV * aspect;
+       // Fit the drawn bounds in BOTH frame axes (portrait phone
+       // frames are width-bound, landscape frames height-bound).
+       var range = Math.max((dLatM / 2) * 1.3 / tanV, (dLngM / 2) * 1.3 / tanH, 25);
+       range = Math.min(400, range);
+       diag.radius = Math.round(radius); diag.range = Math.round(range);
        var enu = Cesium.Transforms.eastNorthUpToFixedFrame(center);
-       cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
-       var tries = 0, attempts = 0;
-       (function settle(){
-         var busy = false;
-         try { scene.render(); } catch(e) {}
-         try { if (scene.globe && !scene.globe.tilesLoaded) busy = true; } catch(e) {}
-         if (busy && tries++ < 25) { setTimeout(settle, 200); return; }
-         // Verify the framing actually took before reading pixels:
-         // if anything else moved the camera during the settle (a
-         // flight anchor, a mode switch), re-apply and retry.
+       function applyFrame(){
+         cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
+       }
+       // The drawn fence box in canvas CSS pixels at the current
+       // framing, with margin: the region the pixel gate judges and
+       // the crop the shipped JPEG is cut to.
+       function fenceBoxCss(){
          try {
-           var ch = Cesium.Cartographic.fromCartesian(cam.positionWC).height;
-           if (attempts < 3 && Math.abs(ch - range) > range * 0.2) {
-             attempts++;
-             cam.lookAtTransform(enu, new Cesium.HeadingPitchRange(0, Cesium.Math.toRadians(-90), range));
-             setTimeout(settle, 250);
-             return;
+           var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+           for (var bi = 0; bi < points.length; bi++) {
+             var w2 = Cesium.SceneTransforms.wgs84ToWindowCoordinates(scene, points[bi]);
+             if (!w2) return null;
+             if (w2.x < minX) minX = w2.x; if (w2.x > maxX) maxX = w2.x;
+             if (w2.y < minY) minY = w2.y; if (w2.y > maxY) maxY = w2.y;
            }
-         } catch(e) {}
-         var url = null;
+           var mx = (maxX - minX) * 0.30 + 30, my = (maxY - minY) * 0.30 + 30;
+           return { x: minX - mx, y: minY - my, w: (maxX - minX) + 2 * mx, h: (maxY - minY) + 2 * my };
+         } catch(e) { return null; }
+       }
+       var probeCv = document.createElement("canvas");
+       // Render and read in the same task (no preserveDrawingBuffer),
+       // then judge the fence region of the downscaled frame.
+       function probeStats(){
          try {
-           // Render and read the canvas in the same task: with
-           // preserveDrawingBuffer off, the drawing buffer is only
-           // valid until the browser composites, so nothing may wait
-           // between this render and the read.
            scene.render();
            var src = scene.canvas;
-           var scale = Math.min(1, 1200 / src.width, 900 / src.height);
-           var w = Math.max(2, Math.round(src.width * scale)), h = Math.max(2, Math.round(src.height * scale));
-           var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-           var ctx = cv.getContext("2d");
-           ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
-           ctx.drawImage(src, 0, 0, w, h);
-           if (canvasHasContent(ctx, w, h)) url = cv.toDataURL("image/jpeg", 0.8);
-         } catch(e) { url = null; }
-         try { window.__fcSnapDiag = { radius: Math.round(radius), range: Math.round(range), attempts: attempts, camH: Math.round(Cesium.Cartographic.fromCartesian(cam.positionWC).height) }; } catch(e) {}
-         restore();
-         fin(url);
+           var pwid = Math.min(src.width, 480);
+           var ph = Math.max(2, Math.round(src.height * pwid / src.width));
+           probeCv.width = pwid; probeCv.height = ph;
+           var pctx = probeCv.getContext("2d");
+           pctx.drawImage(src, 0, 0, pwid, ph);
+           var rectW = src.getBoundingClientRect().width || src.width;
+           var box = fenceBoxCss(), region = null;
+           if (box) {
+             var s = pwid / rectW;
+             region = { x: box.x * s, y: box.y * s, w: box.w * s, h: box.h * s };
+           }
+           return snapPixelStats(pctx, pwid, ph, region);
+         } catch(e) { return null; }
+       }
+       function readFrame(){
+         // Render and read the canvas in the same task: with
+         // preserveDrawingBuffer off, the drawing buffer is only
+         // valid until the browser composites, so nothing may wait
+         // between this render and the read.
+         scene.render();
+         var src = scene.canvas;
+         var rect = src.getBoundingClientRect();
+         var k = src.width / (rect.width || src.width);
+         var box = fenceBoxCss();
+         var cx0 = 0, cy0 = 0, cw = src.width, ch = src.height;
+         if (box) {
+           cx0 = Math.max(0, Math.floor(box.x * k)); cy0 = Math.max(0, Math.floor(box.y * k));
+           cw = Math.min(src.width - cx0, Math.ceil(box.w * k)); ch = Math.min(src.height - cy0, Math.ceil(box.h * k));
+           if (cw < 60 || ch < 60) { cx0 = 0; cy0 = 0; cw = src.width; ch = src.height; }
+         }
+         var scale = Math.min(1, 1200 / cw, 900 / ch);
+         var w = Math.max(2, Math.round(cw * scale)), h = Math.max(2, Math.round(ch * scale));
+         var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+         var ctx = cv.getContext("2d");
+         ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+         ctx.drawImage(src, cx0, cy0, cw, ch, 0, 0, w, h);
+         return { cv: cv, ctx: ctx, w: w, h: h };
+       }
+       applyFrame();
+       // Readiness gate (Dec 11, 2026): a capture may only ship when
+       // the framed view has actually rendered imagery. Poll the
+       // pixels themselves: the fence region must show at most 10
+       // percent exact base color with real luminance spread on two
+       // consecutive polls, and the globe tile queues must have
+       // drained at least once (or the pixels must have held good
+       // for the first 6 seconds of polling). The final gate judges
+       // the exact cropped pixels that would ship at 4 percent; a
+       // rejection goes back to polling and retries rather than
+       // failing at once. Bounded at 30 seconds with a reframe at
+       // 12 seconds; after that the estimate ships with no snapshot
+       // rather than a green one.
+       var t0 = Date.now(), passStreak = 0, sawLoaded = false, reframed = false, finalFail = false;
+       (function poll(){
+         var waited = Date.now() - t0;
+         diag.waitedMs = waited;
+         var loaded = false;
+         try { loaded = !!(scene.globe && scene.globe.tilesLoaded); } catch(e) {}
+         if (loaded) sawLoaded = true;
+         var st = probeStats();
+         if (st) {
+           diag.olive = Math.round(st.olive * 1000) / 1000;
+           if (st.olive <= 0.10 && st.sd > 6) passStreak++; else passStreak = 0;
+         } else { passStreak = 0; }
+         var ready = passStreak >= 2 && (sawLoaded || waited > 6000);
+         if (!ready) {
+           if (waited > 30000) return fail(finalFail ? "imagery-rejected" : "imagery-timeout");
+           if (!reframed && waited > 12000) {
+             reframed = true; diag.attempts++;
+             try { applyFrame(); } catch(e) {}
+           }
+           setTimeout(poll, 400);
+           return;
+         }
+         // Final gate on the exact pixels that would ship: the
+         // cropped frame must be at most 4 percent exact base color.
+         try {
+           var out = readFrame();
+           var fst = snapPixelStats(out.ctx, out.w, out.h, null);
+           if (fst) diag.olive = Math.round(fst.olive * 1000) / 1000;
+           if (!fst || fst.olive > 0.04 || fst.sd <= 6) {
+             finalFail = true; passStreak = 0; diag.attempts++;
+             if (waited > 30000) return fail("imagery-rejected");
+             setTimeout(poll, 600);
+             return;
+           }
+           diag.gate = "ready";
+           diag.camH = Math.round(Cesium.Cartographic.fromCartesian(cam.positionWC).height);
+           try { window.__fcSnapDiag = diag; } catch(e) {}
+           var url = out.cv.toDataURL("image/jpeg", 0.8);
+           restore();
+           fin(url);
+         } catch(e) { fail("read-error"); }
        })();
      } catch(e) {
        try { restore(); } catch(e2) {}
