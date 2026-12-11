@@ -3004,9 +3004,15 @@ window.FC = (function(){
             estimate_number: (typeof estimateNumber === "function" ? estimateNumber() : null) };
  }
  function utm(){
+   // Full attribution capture (Dec 11, 2026, tracking verification):
+   // term, content, and the platform click IDs ride the same path as
+   // source, medium, and campaign, so every S6 and S7 row names the
+   // exact ad and click that produced it.
    var p = new URLSearchParams(window.location.search);
    return { utm_source: p.get("utm_source") || null, utm_medium: p.get("utm_medium") || null,
-            utm_campaign: p.get("utm_campaign") || null };
+            utm_campaign: p.get("utm_campaign") || null, utm_term: p.get("utm_term") || null,
+            utm_content: p.get("utm_content") || null, gclid: p.get("gclid") || null,
+            fbclid: p.get("fbclid") || null };
  }
  function leadRow(contact, stage){
    var snap = snapshot();
@@ -3059,6 +3065,7 @@ window.FC = (function(){
      "Estimated Cost Quote": price, estimate_shown: price,
      source_page: SOURCE_PAGE,
      utm_source: u.utm_source, utm_medium: u.utm_medium, utm_campaign: u.utm_campaign,
+     utm_term: u.utm_term, utm_content: u.utm_content, gclid: u.gclid, fbclid: u.fbclid,
      funnel_session_id: SID, furthest_stage: stage, design_details: dd,
      preferred_timeline: (stage === "S7" ? (lastTimeline || null) : null),
      recaptcha_v3_token: rcResult ? rcResult.v3Token : null,
