@@ -138,7 +138,7 @@
 </div>
 <div id="mBar" style="display:none"></div>
 <button id="mReopen" style="display:none">&#8599; Back to your yard</button>
-<div id="summaryModal" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px">
+<div id="summaryModal" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px calc(96px + var(--vv-gap,0px) + env(safe-area-inset-bottom,0px))">
  <div style="background:#fff;border-radius:16px;padding:24px 24px 18px;max-width:450px;width:94%;color:#1c2733;box-shadow:0 18px 50px rgba(0,0,0,0.35)">
   <div id="smBrand" style="border-bottom:2px solid #1c2733;padding-bottom:10px;margin-bottom:12px">
    <div style="font-size:20px;font-weight:800">Fences Texas</div>
@@ -174,10 +174,12 @@
    <div id="smSendDone" style="display:none;margin-top:10px;font-size:14px;line-height:1.5"></div>
   </div>
   <div id="smSave" style="margin-top:16px;border-top:1px solid #e3e9ee;padding-top:14px">
-   <a href="#" id="smSaveToggle" style="color:#1c2733;font-size:14.5px;font-weight:600">Email me my estimate</a>
-   <div style="font-size:12.5px;color:#7c8b98;margin-top:2px">We email you the estimate and your drawing. That is all we ever send unless you ask for more.</div>
+   <button type="button" id="smSaveToggle" style="display:block;width:100%;box-sizing:border-box;background:#fff;color:#1c2733;border:1.5px solid #1c2733;border-radius:9px;padding:12px;font-weight:700;font-size:14.5px;cursor:pointer">Save estimate</button>
+   <div style="font-size:12.5px;color:#7c8b98;margin-top:6px">We email you the estimate and your drawing. That is all we ever send unless you ask for more.</div>
    <div id="smSaveForm" style="display:none;margin-top:8px">
-    <div style="display:flex;gap:6px"><input id="smEmail" type="email" placeholder="Your email" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><button id="smSaveBtn" style="background:#1c2733;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer">Send</button></div>
+    <div style="display:flex;gap:6px"><input id="smSaveName" type="text" placeholder="Your name (optional)" style="flex:1;min-width:0;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><input id="smSavePhone" type="tel" placeholder="Mobile number (optional)" style="flex:1;min-width:0;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"></div>
+    <div style="font-size:12px;color:#4a5a68;margin-top:4px">Optional. We never call it. It just saves you typing it later if you decide to send your project.</div>
+    <div style="display:flex;gap:6px;margin-top:8px"><input id="smEmail" type="email" placeholder="Your email" style="flex:1;padding:11px;border:1.5px solid #c8d2da;border-radius:9px;font-size:14.5px"><button id="smSaveBtn" style="background:#1c2733;color:#fff;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer">Send</button></div>
    </div>
    <div id="smSaveDone" style="display:none;margin-top:8px;font-size:14px;color:#1e7d32;font-weight:600"></div>
   </div>
@@ -193,6 +195,17 @@
    <div id="photoThumbs" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"></div>
    <div id="photoNote" style="font-size:12.5px;color:#7c8b98;margin-top:6px">One to four photos is plenty, one per side works best.</div>
   </div>
+ </div>
+ <!-- Sticky action footer (Dec 11, 2026, Chase's call): both popup
+      actions as real buttons, pinned to the bottom edge of the popup
+      at every scroll position, so neither path depends on scrolling
+      to the bottom of a long popup. It rides the same visual
+      viewport treatment as the mobile bottom bar (--vv-gap plus the
+      safe-area inset), and the modal's bottom padding grows by the
+      same amount so the footer never covers popup content. -->
+ <div id="smFooter" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--vv-gap,0px) + env(safe-area-inset-bottom,0px));width:94%;max-width:450px;z-index:5;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,0.35);padding:10px;display:flex;gap:8px;box-sizing:border-box">
+  <button type="button" id="smFootSend" style="flex:1;background:#f5b301;color:#1c2733;border:0;border-radius:9px;padding:12px 6px;font-weight:800;font-size:14.5px;cursor:pointer">Get my fence built</button>
+  <button type="button" id="smFootSave" style="flex:1;background:#fff;color:#1c2733;border:1.5px solid #1c2733;border-radius:9px;padding:12px 6px;font-weight:700;font-size:14.5px;cursor:pointer">Save estimate</button>
  </div>
 </div>
 <div id="hud" style="opacity:0;transition:opacity 0.6s"><b id="addrTitle">Your yard</b><br><span id="hudHelp">Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</span>
@@ -2009,15 +2022,25 @@ document.getElementById("smSaveToggle").addEventListener("click",function(ev){
 });
 document.getElementById("smSaveBtn").addEventListener("click",function(){
  var em=(document.getElementById("smEmail").value || "").trim();
+ // Optional contact details (Dec 11, 2026): a saver may leave a name
+ // and phone with the save. They are stored on the S6 row only; the
+ // save stays a save (no contractor contact, no Lead event), and the
+ // fields prefill the Send form so sending later asks for nothing
+ // twice. Email stays the only required field.
+ var nm=(document.getElementById("smSaveName").value || "").trim();
+ var ph=(document.getElementById("smSavePhone").value || "").trim();
  var done=document.getElementById("smSaveDone");
  if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.textContent="Enter the email you want the estimate sent to."; return; }
  var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.textContent="Saving...";
- window.FC.saveLead(em).then(function(ok){
+ window.FC.saveLead(em, nm, ph).then(function(ok){
   btn.disabled=false;
   if(!ok){ done.style.color="#b3261e"; done.textContent="Something went wrong saving your estimate. Check your connection and try again."; return; }
   done.style.color="#1e7d32";
   done.textContent="Saved. Your estimate and drawing are on the way to "+em+".";
   window.__converted="save";
+  var sn=document.getElementById("smName"); if(sn && !sn.value && nm){ sn.value=nm; }
+  var sp=document.getElementById("smPhone"); if(sp && !sp.value && ph){ sp.value=ph; }
+  var se=document.getElementById("smSendEmail"); if(se && !se.value){ se.value=em; }
   document.getElementById("smPhotos").style.display="block";
  });
 });
@@ -2049,6 +2072,35 @@ document.getElementById("smSendBtn").addEventListener("click",function(){
  });
 });
 
+
+// Sticky footer actions (Dec 11, 2026): the footer Send scrolls the
+// popup to the Make it real form and focuses its first field; the
+// in-form submit button still does the sending. The footer Save
+// reveals the save form (same mechanics as the in-section button)
+// and scrolls to it. Neither button submits anything by itself.
+// Focus after a smooth scroll is a race: a focus call that lands
+// while the scroll animation is still moving can be dropped, so
+// retry on a short poll until the field actually holds focus.
+function smFocusWhenSettled(el){
+ if(!el){ return; }
+ var tries=0;
+ (function attempt(){
+  try{ el.focus({preventScroll:true}); }catch(e){ try{ el.focus(); }catch(e2){} }
+  if(document.activeElement!==el && ++tries<10){ setTimeout(attempt,150); }
+ })();
+}
+document.getElementById("smFootSend").addEventListener("click",function(){
+ var sec=document.getElementById("smSend");
+ if(sec && sec.scrollIntoView){ try{ sec.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ sec.scrollIntoView(); } }
+ setTimeout(function(){ smFocusWhenSettled(document.getElementById("smName")); },450);
+});
+document.getElementById("smFootSave").addEventListener("click",function(){
+ var f=document.getElementById("smSaveForm");
+ if(f && f.style.display!=="block"){ f.style.display="block"; }
+ var sec=document.getElementById("smSave");
+ if(sec && sec.scrollIntoView){ try{ sec.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){ sec.scrollIntoView(); } }
+ setTimeout(function(){ smFocusWhenSettled(document.getElementById("smSaveName")); },450);
+});
 
 window.__photoCount=0;
 document.getElementById("photoInput").addEventListener("change",function(ev){
@@ -3029,15 +3081,23 @@ window.FC = (function(){
      });
    } catch(e) {}
  }
- function saveLead(em){
+ function saveLead(em, nm, ph){
+   // Optional name and phone (Dec 11, 2026) ride the same S6 insert:
+   // leadRow already writes the name and phone columns, blank when
+   // the saver leaves them empty, so an email-only save is byte-for-
+   // byte the row it always was. The stage stays S6 either way: no
+   // Send semantics, no contractor contact, no Lead event. The
+   // exactly-once key covers all three fields, so a saver who first
+   // saves email-only and then adds their details still gets them
+   // stored, while an identical repeat save inserts nothing twice.
    savedEmail = em;
-   var key = submitKey(em);
+   var key = submitKey(em + "|" + (nm || "") + "|" + (ph || ""));
    if (saveDoneKey === key) { window.__fcLastSave = "ok"; return Promise.resolve(true); }
    if (saveFlight) return saveFlight;
    saveFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSave = "error"; return false; }
-     return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){ return post("leads", leadRow({ email: em }, "S6")); }).then(function(ok){
+     return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){ return post("leads", leadRow({ email: em, name: nm || "", phone: ph || "" }, "S6")); }).then(function(ok){
        window.__fcLastSave = ok ? "ok" : "error";
        if (ok) { saveDoneKey = key; fireStage("S6", { email_captured: true }); requestEstimateEmail("S6"); }
        return ok;
@@ -3183,6 +3243,15 @@ window.FC = (function(){
       try { refreshLine(); } catch(e) {}
       buildSummary();
       document.getElementById("summaryModal").style.display = "flex";
+      // Contact prefill (Dec 11, 2026): if the saver left their name
+      // or phone with the save, resume-estimate returns them on the
+      // enrollment's lead row; drop them into both forms so a Send
+      // from the resumed view asks for nothing twice. Empty fields
+      // only; nothing here changes what a Send submits.
+      var ct = j.contact || {};
+      var fill = function(id, v){ var el = document.getElementById(id); if (el && v && !el.value) el.value = v; };
+      fill("smName", ct.name); fill("smPhone", ct.phone); fill("smSendEmail", ct.email);
+      fill("smSaveName", ct.name); fill("smSavePhone", ct.phone); fill("smEmail", ct.email);
       window.__resumed = true;
       log("resume-restored", { points: pts.length, gates: gates.length });
     }).catch(function(){ log("resume-miss", { reason: "fetch-failed" }); });
