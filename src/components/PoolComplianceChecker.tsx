@@ -124,7 +124,7 @@ const PoolComplianceChecker = ({ embed = false }: { embed?: boolean }) => {
 
   const clearResult = () => setResult(null);
   const pick =
-    <T,>(setter: (v: T) => void) =>
+    <T,>(setter: React.Dispatch<React.SetStateAction<T | null>>) =>
     (v: T) => {
       setter(v);
       clearResult();
