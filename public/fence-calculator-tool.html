@@ -4,8 +4,6 @@
 <meta name="description" content="Draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate. Free fence calculator from Fences Texas.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GRJ25LVL9R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GRJ25LVL9R',{send_page_view:false});</script>
-<!-- Meta Pixel: init only in the tool. No PageView here (the parent page fires it, same as gtag send_page_view:false above). The Lead event fires in sendLead on a successful Send only. -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1192292976581964');</script>
 <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1c2c;font-family:Arial,sans-serif}
 #c{position:absolute;inset:0}
 #hud{position:absolute;top:12px;left:12px;z-index:10;background:rgba(0,0,0,.68);color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.5;max-width:340px}
@@ -2397,6 +2395,13 @@ window.FC = (function(){
    if (f) { var c = {}; for (var k in f.snap) c[k] = f.snap[k]; return c; }
    return liveSnapshot();
  }
+ function llOf(cart){
+   try {
+     var c = Cesium.Cartographic.fromCartesian(cart);
+     return { lat: Math.round(Cesium.Math.toDegrees(c.latitude) * 1e6) / 1e6,
+              lng: Math.round(Cesium.Math.toDegrees(c.longitude) * 1e6) / 1e6 };
+   } catch(e) { return null; }
+ }
  function designDetails(snap){
    var segs = [];
    try {
@@ -2417,8 +2422,18 @@ window.FC = (function(){
               gates: ce.gates ? { count: ce.gates.count, each: ce.gates.each, amount: ce.gates.price } : null,
               total: ce.price };
    } catch(e) {}
+   // Drawn geometry (Dec 11, 2026, saver drip resume link): the fence
+   // points and gate positions as lat/lng, so a saved estimate can be
+   // reopened with the drawing restored. Descriptive only; nothing in
+   // pricing reads it. Older saves without it restore address-only.
+   var ptsLL = [], gatesLL = [];
+   try {
+     points.forEach(function(c){ var ll = llOf(c); if (ll) ptsLL.push(ll); });
+     gates.forEach(function(c){ var ll = llOf(c); if (ll) gatesLL.push(ll); });
+   } catch(e) {}
    return { material: fenceMat, height_ft: window.DESIGN.height, style: window.DESIGN.style,
             spec: specText(), gates: gates.length, total_ft: snap.total_ft,
+            points_ll: ptsLL, gates_ll: gatesLL,
             price: snap.price, point_estimate: snap.point_estimate, lines: comp, segments: segs, bom: bom,
             terrain: currentTerrain(), photos: window.__photoCount || 0,
             timeline: lastTimeline,
@@ -2566,13 +2581,6 @@ window.FC = (function(){
          var cz = parseCityZip(addrText());
          try { gtag("event", "generate_lead", { city: cz.city, service_type: "Residential Fencing", project_type: "Fence Calculator" }); } catch(e) {}
        }
-       if (typeof window.fbq === "function") {
-         var fz = frozenCurrent();
-         var px = (fz && fz.snap && typeof fz.snap.price === "number" && isFinite(fz.snap.price)) ? fz.snap.price : null;
-         var lp = { content_name: "Fence Calculator", content_category: "Fence Calculator", currency: "USD" };
-         if (px !== null) lp.value = px;
-         try { fbq("track", "Lead", lp); } catch(e) {}
-       }
      }
      return ok;
      });
@@ -2603,10 +2611,91 @@ window.FC = (function(){
  }, 900);
 
  return { saveLead: saveLead, sendLead: sendLead, fireStage: fireStage, verifyRecaptcha: fcRecaptcha,
+         adoptSession: function(id){
+           // Resume link (Dec 11, 2026): a returning homeowner reopens
+           // their saved estimate under its ORIGINAL session id, so a
+           // Send from the resumed view lands in the same funnel
+           // session (and stops the saver drip). The stages the first
+           // visit already lived are pre-marked, so the watcher does
+           // not write that history a second time.
+           if (id && typeof id === "string") {
+             SID = id;
+             ["S0","S2","S3","S4","S5","S6"].forEach(function(s){ fired[s] = true; });
+           }
+         },
           captureFrozen: captureFrozen,
           frozenSnapshot: function(){ var f = frozenCurrent(); return f ? { ft: f.snap.total_ft, price: f.snap.price, point: f.snap.point_estimate } : null; },
           recaptchaEnforced: function(){ return RC_ENFORCE; },
           sessionId: function(){ return SID; } };
+})();
+</script>
+<script>
+// Saver drip resume link (Dec 11, 2026). A saved estimate email links
+// to /fence-calculator?resume=<token>; the page passes the query string
+// into this frame unchanged. When a token is present, ask the
+// resume-estimate Edge Function for the saved design (the leads table
+// is insert-only for the public key, so the read needs the service
+// role path), adopt the original session, and rebuild the drawing:
+// same points, same gates, same material choices, estimate summary
+// open. Any failure at any step leaves the normal front door exactly
+// as it was; a bad or expired link is a no-op, never an error.
+(function(){
+  var token = "";
+  try { token = new URLSearchParams(window.location.search).get("resume") || ""; } catch(e) {}
+  if (!token) return;
+  var SB_URL_R = "https://yybkjsuqcihqzlbnjjtk.supabase.co";
+  var SB_KEY_R = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5Ymtqc3VxY2locXpsYm5qanRrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTczNDgsImV4cCI6MjExMTEzMzM0OH0.KljNXJYN6G1hyw04caXm9Lt1jBrH_BbA7qcDjD4jQoo";
+  function log(ev, extra){
+    try { var o = { ev: ev }; if (extra) { for (var k in extra) o[k] = extra[k]; } window.__fbLog.push(o); } catch(e) {}
+  }
+  var tries = 0;
+  (function waitReady(){
+    var ready = false;
+    try {
+      ready = typeof viewer !== "undefined" && !!viewer && !!window.FC &&
+              typeof window.frameHouse === "function" && typeof addPoint === "function" &&
+              typeof yardArrive === "function" && typeof buildSummary === "function";
+    } catch(e) {}
+    if (!ready) {
+      if (++tries > 240) { log("resume-abandoned", { reason: "tool-not-ready" }); return; }
+      setTimeout(waitReady, 500);
+      return;
+    }
+    fetch(SB_URL_R + "/functions/v1/resume-estimate", {
+      method: "POST",
+      headers: { "apikey": SB_KEY_R, "Authorization": "Bearer " + SB_KEY_R, "Content-Type": "application/json" },
+      body: JSON.stringify({ token: token })
+    }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if (!j || !j.ok) { log("resume-miss", {}); return; }
+      try { window.FC.adoptSession(j.session_id); } catch(e) {}
+      var d = j.design || {};
+      var pts = (d.points_ll || []).filter(function(p){ return p && typeof p.lat === "number" && typeof p.lng === "number"; });
+      if (pts.length < 2) {
+        // Saved before geometry was stored: land them on their yard.
+        if (j.address) { try { openYard(j.address); } catch(e) {} }
+        log("resume-address-only", {});
+        return;
+      }
+      var clat = 0, clng = 0;
+      pts.forEach(function(p){ clat += p.lat; clng += p.lng; });
+      clat /= pts.length; clng /= pts.length;
+      yardArrive(clat, clng, j.address || "Your yard");
+      if (d.material === "cedar" || d.material === "pine" || d.material === "iron") fenceMat = d.material;
+      if (d.height_ft) window.DESIGN.height = d.height_ft;
+      if (d.style && d.material !== "iron") window.DESIGN.style = d.style;
+      pts.forEach(function(p){ addPoint(Cesium.Cartesian3.fromDegrees(p.lng, p.lat)); });
+      (d.gates_ll || []).forEach(function(g){
+        if (g && typeof g.lat === "number" && typeof g.lng === "number") {
+          try { addGate(Cesium.Cartesian3.fromDegrees(g.lng, g.lat)); } catch(e) {}
+        }
+      });
+      try { refreshLine(); } catch(e) {}
+      buildSummary();
+      document.getElementById("summaryModal").style.display = "flex";
+      window.__resumed = true;
+      log("resume-restored", { points: pts.length, gates: gates.length });
+    }).catch(function(){ log("resume-miss", { reason: "fetch-failed" }); });
+  })();
 })();
 </script>
 </body></html>
