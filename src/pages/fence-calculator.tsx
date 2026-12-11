@@ -54,6 +54,17 @@ const FenceCalculatorPage = () => {
           content="Free fence cost calculator for Dallas Fort Worth. Enter your address, draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate before you share any contact information."
         />
         <link rel="canonical" href={PAGE_URL} />
+        {/* One reCAPTCHA badge on this page, not two (Dec 10, 2026): the
+            site shell (index.html) loads reCAPTCHA Enterprise globally,
+            which drops a page-level badge at the bottom right, and the
+            calculator tool inside the iframe loads the same script and
+            drops its own badge in the same corner, so the two stacked
+            over the map. This page has no form of its own; every form
+            here lives inside the tool, and the tool keeps its badge and
+            its verification flow exactly as they were. The unused
+            page-level badge is hidden on this route only (Helmet drops
+            this style again when the page unmounts). */}
+        <style>{`.grecaptcha-badge{visibility:hidden !important;}`}</style>
       </Helmet>
 
       <div className="min-h-screen flex flex-col bg-[#f6f2ec]">
