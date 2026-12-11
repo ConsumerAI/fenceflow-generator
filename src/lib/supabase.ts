@@ -101,11 +101,11 @@ export const supabaseInstance = new Supabase();
 
 // Service image mapping for content generation
 export const SERVICE_IMAGES = {
-  "Residential Fencing": "/images/residential-board-on-board.jpg",
-  "Commercial Fencing": "/images/commercial-fencing.jpg",
-  "Athletic Courts and Sports Facilities": "/images/pickleball-complex.jpg",
-  "Access Control": "/images/automatic-gate-star.jpg",
-  "Automatic Gates": "/images/automatic-gate-star.jpg"
+  "Residential Fencing": "/images/residential-board-on-board.webp",
+  "Commercial Fencing": "/images/commercial-fencing.webp",
+  "Athletic Courts and Sports Facilities": "/images/pickleball-complex.webp",
+  "Access Control": "/images/automatic-gate-star.webp",
+  "Automatic Gates": "/images/automatic-gate-star.webp"
 };
 
 // OpenAI integration for content generation

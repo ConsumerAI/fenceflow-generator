@@ -20,32 +20,62 @@ declare global {
   }
 }
 
+// Lazy loader: the Enterprise script used to be a synchronous <script> in
+// index.html, which blocked first render on every page of the site. It is now
+// injected (async) only on pages that mount a form using this hook, and
+// execute/init await the same shared load promise.
+let recaptchaLoadPromise: Promise<void> | null = null;
+
+function ensureRecaptchaLoaded(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve();
+  if (window.grecaptcha?.enterprise) return Promise.resolve();
+  if (!recaptchaLoadPromise) {
+    recaptchaLoadPromise = new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = `https://www.google.com/recaptcha/enterprise.js?render=${RECAPTCHA_V3_KEY}`;
+      script.async = true;
+      script.onload = () => {
+        const started = Date.now();
+        const poll = setInterval(() => {
+          if (window.grecaptcha?.enterprise) {
+            clearInterval(poll);
+            window.grecaptcha.enterprise.ready(() => resolve());
+          } else if (Date.now() - started > 10000) {
+            clearInterval(poll);
+            reject(new Error('reCAPTCHA Enterprise failed to load'));
+          }
+        }, 100);
+      };
+      script.onerror = () => reject(new Error('reCAPTCHA Enterprise failed to load'));
+      document.head.appendChild(script);
+    });
+  }
+  return recaptchaLoadPromise;
+}
+
 export function useRecaptcha() {
   const [v2WidgetId, setV2WidgetId] = useState<number | null>(null);
   const [showV2Captcha, setShowV2Captcha] = useState(false);
   const [isV3Loaded, setIsV3Loaded] = useState(false);
 
-  // Initialize Enterprise reCAPTCHA
+  // Initialize Enterprise reCAPTCHA (lazy, non-blocking)
   useEffect(() => {
-    const checkV3Loaded = () => {
-      if (window.grecaptcha?.enterprise) {
-        window.grecaptcha.enterprise.ready(() => {
+    let cancelled = false;
+    ensureRecaptchaLoaded()
+      .then(() => {
+        if (!cancelled) {
           console.log('reCAPTCHA Enterprise ready');
           setIsV3Loaded(true);
-        });
-      }
+        }
+      })
+      .catch((error) => console.error('reCAPTCHA Enterprise load error:', error));
+    return () => {
+      cancelled = true;
     };
-
-    // Check immediately
-    checkV3Loaded();
-
-    // Also check after a short delay in case script is still loading
-    const timeoutId = setTimeout(checkV3Loaded, 1000);
-
-    return () => clearTimeout(timeoutId);
   }, []);
 
   const executeV3 = useCallback(async (action: string): Promise<{ token: string; score: number }> => {
+    await ensureRecaptchaLoaded();
     if (!window.grecaptcha?.enterprise) {
       throw new Error('reCAPTCHA Enterprise not loaded');
     }
@@ -62,25 +92,29 @@ export function useRecaptcha() {
   }, []);
 
   const initV2 = useCallback((containerId: string) => {
-    if (!window.grecaptcha?.enterprise) {
-      console.error('reCAPTCHA Enterprise not loaded');
-      return;
-    }
-
-    try {
-      console.log('Initializing reCAPTCHA v2 Enterprise...');
-      const widgetId = window.grecaptcha.enterprise.render(containerId, {
-        sitekey: RECAPTCHA_V2_KEY,
-        callback: () => {
-          console.log('reCAPTCHA v2 callback executed');
-          setShowV2Captcha(false);
+    ensureRecaptchaLoaded()
+      .then(() => {
+        if (!window.grecaptcha?.enterprise) {
+          console.error('reCAPTCHA Enterprise not loaded');
+          return;
         }
-      });
-      setV2WidgetId(widgetId);
-      console.log('reCAPTCHA v2 initialized successfully');
-    } catch (error) {
-      console.error('Failed to initialize reCAPTCHA v2:', error);
-    }
+
+        try {
+          console.log('Initializing reCAPTCHA v2 Enterprise...');
+          const widgetId = window.grecaptcha.enterprise.render(containerId, {
+            sitekey: RECAPTCHA_V2_KEY,
+            callback: () => {
+              console.log('reCAPTCHA v2 callback executed');
+              setShowV2Captcha(false);
+            }
+          });
+          setV2WidgetId(widgetId);
+          console.log('reCAPTCHA v2 initialized successfully');
+        } catch (error) {
+          console.error('Failed to initialize reCAPTCHA v2:', error);
+        }
+      })
+      .catch((error) => console.error('reCAPTCHA Enterprise load error:', error));
   }, []);
 
   const getV2Response = useCallback((): string | null => {
@@ -101,7 +135,7 @@ export function useRecaptcha() {
 
   const resetV2 = useCallback(() => {
     if (!window.grecaptcha?.enterprise || v2WidgetId === null) return;
-    
+
     try {
       window.grecaptcha.enterprise.reset(v2WidgetId);
       console.log('reCAPTCHA v2 reset successful');
@@ -119,4 +153,4 @@ export function useRecaptcha() {
     setShowV2Captcha,
     isV3Loaded
   };
-} 
+}

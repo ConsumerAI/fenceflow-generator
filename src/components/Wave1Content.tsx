@@ -30,12 +30,12 @@ import type { Wave1Page, PageSection, ContentBlock } from '@/data/wave1Content';
 
 const PROOF_PHOTOS: Record<Wave1Page['kind'], { src: string; alt: string; caption: string }> = {
   residential: {
-    src: '/images/residential-board-on-board.jpg',
+    src: '/images/residential-board-on-board.webp',
     alt: 'Board-on-board cedar privacy fence with trim and cap rail on a stone base in a suburban backyard',
     caption: 'Board-on-board cedar privacy fence with trim and cap, built on a stone base.',
   },
   courts: {
-    src: '/images/pickleball-complex.jpg',
+    src: '/images/pickleball-complex.webp',
     alt: 'Pickleball court complex with blue playing surfaces, black chain-link enclosures, and LED court lighting',
     caption: 'Multi-court pickleball complex with LED lighting and chain-link enclosures.',
   },
