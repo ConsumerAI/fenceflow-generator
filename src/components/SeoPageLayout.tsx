@@ -161,6 +161,27 @@ function Breadcrumbs({ page }: { page: SeoPage }) {
   );
 }
 
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+function formatPublishedDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  if (!year || !month || !day || month < 1 || month > 12) return isoDate;
+  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+}
+
+function GuideByline({ page }: { page: SeoPage }) {
+  if (!page.slug.startsWith('guides/') || !page.datePublished) return null;
+  return (
+    <p className="text-sm text-muted-foreground">
+      By Fences Texas · Reviewed{' '}
+      <time dateTime={page.datePublished}>{formatPublishedDate(page.datePublished)}</time>
+    </p>
+  );
+}
+
 function Hero({ page }: { page: SeoPage }) {
   const hero = page.sections[0];
   const heroCta = hero.blocks.find((block) => block.type === 'cta');
@@ -171,6 +192,7 @@ function Hero({ page }: { page: SeoPage }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="space-y-5 animate-page-transition">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground">{renderInline(hero.heading)}</h1>
+            <GuideByline page={page} />
             {hero.blocks.map((block, i) => {
               if (block.type === 'p') {
                 return (
