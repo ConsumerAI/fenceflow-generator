@@ -72,9 +72,28 @@ const FenceCalculatorPage = () => {
     let prevFrameCss = '';
     let prevHtmlOverflow = '';
     let prevBodyOverflow = '';
+    // iPhone Safari's bottom toolbar can overlap a 100dvh frame: dvh is
+    // the layout height, and the toolbar covers part of it while it is
+    // shown. While focus is on, pin the frame to the visual viewport
+    // (the part of the screen the visitor actually sees) and refit on
+    // every visual viewport change, so the tool's bottom bar never sits
+    // under the browser chrome. Falls back to the 100dvh sizing when
+    // visualViewport is unavailable.
+    const vv = window.visualViewport;
+    const fitFrame = () => {
+      if (!active || !vv) return;
+      frame.style.width = vv.width + 'px';
+      frame.style.height = vv.height + 'px';
+      frame.style.left = vv.offsetLeft + 'px';
+      frame.style.top = vv.offsetTop + 'px';
+    };
     const restore = () => {
       if (!active) return;
       active = false;
+      if (vv) {
+        vv.removeEventListener('resize', fitFrame);
+        vv.removeEventListener('scroll', fitFrame);
+      }
       frame.style.cssText = prevFrameCss;
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
@@ -101,6 +120,11 @@ const FenceCalculatorPage = () => {
         frame.style.borderRadius = '0';
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
+        fitFrame();
+        if (vv) {
+          vv.addEventListener('resize', fitFrame);
+          vv.addEventListener('scroll', fitFrame);
+        }
       } else {
         restore();
       }

@@ -62,6 +62,13 @@
  #mReadout{font-size:13.5px;font-weight:800;margin-top:3px;color:#16303f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #mPrimary{flex:0 0 auto;background:#d17547;color:#fff;border:0;border-radius:999px;padding:10px 13px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(209,117,71,.35)}
  #mPrimary:disabled{background:#e8edf0;color:#9fb0ba;box-shadow:none;cursor:default}
+ /* Labeled start (Dec 11, 2026): before the first point exists, the top
+    card carries an explicit orange Draw fence button, so starting never
+    depends on guessing what the pill's pencil icon means. It hides the
+    moment the first point is placed. The pill's own Draw action is
+    tinted to match, and its text label always renders under the icon. */
+ #mDrawBtn{margin-top:8px;background:#d17547;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(209,117,71,.35)}
+ #mBar .mb[data-act="draw"]{color:#c75b2a}
  body.fb-arrived #mDesign{position:fixed;left:10px;right:10px;z-index:44;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:10px 12px;color:#16303f;box-shadow:0 8px 24px rgba(0,0,0,.22);max-height:44vh;overflow-y:auto;box-sizing:border-box}
  #mDesign #designPanel{max-width:none !important;background:transparent !important;padding:2px !important;margin-top:0 !important;color:#16303f}
  #mDesign #fenceCanvas{width:100% !important;height:auto !important}
@@ -73,7 +80,7 @@
  body.fb-arrived #mRail{display:flex !important;position:fixed;right:10px;top:34%;z-index:45;flex-direction:column;gap:10px;align-items:center}
  #mRail button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#16303f;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0}
  #m3dReady{font-size:9px;color:#16303f;background:rgba(255,255,255,.94);border-radius:8px;padding:3px 4px;width:46px;text-align:center;line-height:1.2;box-shadow:0 4px 10px rgba(0,0,0,.2)}
- body.fb-arrived #mBar{display:flex !important;position:fixed;left:10px;right:10px;bottom:12px;z-index:45;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 8px;box-shadow:0 8px 24px rgba(0,0,0,.25);justify-content:space-around;align-items:stretch;box-sizing:border-box}
+ body.fb-arrived #mBar{display:flex !important;position:fixed;left:10px;right:10px;bottom:calc(12px + var(--vv-gap,0px) + env(safe-area-inset-bottom,0px));z-index:45;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 8px;box-shadow:0 8px 24px rgba(0,0,0,.25);justify-content:space-around;align-items:stretch;box-sizing:border-box}
  #mBar .mb{flex:1 1 0;background:transparent;border:0;color:#16303f;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:14px;line-height:1.2}
  #mBar .mb .mbi{font-size:16px;line-height:1.1}
  #mBar .mb:disabled{opacity:.32;cursor:default}
@@ -83,7 +90,7 @@
     itself stays exactly as it was. */
  body.fb-notfocus #mTop,body.fb-notfocus #mBar,body.fb-notfocus #mRail{display:none !important}
  body.fb-notfocus #mDesign{display:none !important}
- body.fb-arrived.fb-notfocus #mReopen{display:block !important;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:45;background:#d17547;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+ body.fb-arrived.fb-notfocus #mReopen{display:block !important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--vv-gap,0px) + env(safe-area-inset-bottom,0px));z-index:45;background:#d17547;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 }
 </style></head>
 <body><div id="c"></div>
@@ -119,6 +126,7 @@
   <div id="mTitle">Your fence line</div>
   <div id="mHint">Tap Draw, then tap where your fence starts</div>
   <div id="mReadout" style="display:none"></div>
+  <button id="mDrawBtn" style="display:none">Draw fence</button>
  </div>
  <button id="mPrimary" disabled>See estimate</button>
 </div>
@@ -2117,6 +2125,27 @@ function buildMBar(st){
   }
   bar.innerHTML=h;
 }
+// Viewport guard (Dec 11, 2026): on iPhone Safari the layout viewport
+// reaches under the browser's bottom toolbar, so position:fixed bottom
+// chrome anchored to it lands half hidden behind the toolbar (Chase's
+// retest screenshots: only the tops of the pill's icons showed). Track
+// the visual viewport and publish the covered strip as --vv-gap; the
+// bottom pill and the reopen pill lift by that amount plus the safe
+// area inset, so they always sit fully inside what the visitor sees.
+// On browsers where the two viewports agree the gap is 0 and nothing
+// moves.
+function vvSync(){
+  var gap=0, vv=window.visualViewport;
+  if(vv){ gap=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)); }
+  document.documentElement.style.setProperty("--vv-gap",gap+"px");
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",vvSync);
+  window.visualViewport.addEventListener("scroll",vvSync);
+}
+window.addEventListener("resize",vvSync);
+window.addEventListener("orientationchange",vvSync);
+vvSync();
 function syncMobileChrome(){
   if(!IS_MOBILE){ return; }
   var top=mEl("mTop"); if(!top){ return; }
@@ -2138,6 +2167,9 @@ function syncMobileChrome(){
   else if(points.length===1){ ro.style.display="block"; ro.textContent="First corner set"; }
   else { ro.style.display="none"; ro.textContent=""; }
   mEl("mPrimary").disabled=!(points.length>1);
+  // The labeled Draw fence button lives only until the first point is
+  // placed; after that the card is the shipped standard again.
+  var mdb=mEl("mDrawBtn"); if(mdb){ mdb.style.display=(points.length===0&&!gateMode)?"inline-block":"none"; }
   buildMBar(st);
   var vb=mEl("mViewBtn"); if(vb){ vb.textContent=(window.__imageryMode==="3d")?"Flat":"3D"; }
 }
@@ -2196,6 +2228,7 @@ function mRecenterFn(){
 }
 if(IS_MOBILE){
   mEl("mPrimary").addEventListener("click",mPrimaryGo);
+  mEl("mDrawBtn").addEventListener("click",function(){ mEl("drawBtn").click(); syncMobileChrome(); });
   mEl("mExit").addEventListener("click",mExitAll);
   mEl("mReopen").addEventListener("click",function(){ setFocusMode(true); });
   mEl("mRecenter").addEventListener("click",mRecenterFn);
