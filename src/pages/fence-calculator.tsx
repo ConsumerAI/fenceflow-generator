@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import PartnerProof from '@/components/PartnerProof';
@@ -42,6 +42,7 @@ function CheckChip({ children }: { children: React.ReactNode }) {
 
 const FenceCalculatorPage = () => {
   const [toolSrc, setToolSrc] = useState(TOOL_SRC);
+  const toolFrameRef = useRef<HTMLIFrameElement | null>(null);
 
   useEffect(() => {
     // Carry this page's query string (UTMs, campaign tags) into the
@@ -50,6 +51,65 @@ const FenceCalculatorPage = () => {
     if (window.location.search) {
       setToolSrc(TOOL_SRC + window.location.search);
     }
+  }, []);
+
+  // Full-viewport focus mode (Dec 11, 2026): on a phone, once the yard
+  // loads, the tool asks for the whole viewport so drawing feels like
+  // an app instead of a window inside a page. The tool posts
+  // {type: 'fb-focus-mode', on} and this page stretches its frame:
+  // fixed, inset 0, 100dvw by 100dvh, page scroll locked behind it.
+  // The tool's X posts on: false; the frame returns to its place in
+  // the page and the scroll position the visitor left is restored.
+  // The fixed overlay is the baseline on every phone browser (iPhone
+  // Safari has no element fullscreen); nothing here depends on the
+  // Fullscreen API. Desktop never sends the message, and the width
+  // check below is a second guard.
+  useEffect(() => {
+    const frame = toolFrameRef.current;
+    if (!frame) return;
+    let active = false;
+    let savedScrollY = 0;
+    let prevFrameCss = '';
+    let prevHtmlOverflow = '';
+    let prevBodyOverflow = '';
+    const restore = () => {
+      if (!active) return;
+      active = false;
+      frame.style.cssText = prevFrameCss;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.scrollTo(0, savedScrollY);
+    };
+    const onMessage = (ev: MessageEvent) => {
+      if (ev.source !== frame.contentWindow) return;
+      const data = ev.data as { type?: string; on?: boolean } | null;
+      if (!data || data.type !== 'fb-focus-mode') return;
+      if (data.on) {
+        if (active || window.innerWidth > 700) return;
+        active = true;
+        savedScrollY = window.scrollY;
+        prevFrameCss = frame.style.cssText;
+        prevHtmlOverflow = document.documentElement.style.overflow;
+        prevBodyOverflow = document.body.style.overflow;
+        frame.style.position = 'fixed';
+        frame.style.top = '0';
+        frame.style.left = '0';
+        frame.style.width = '100dvw';
+        frame.style.height = '100dvh';
+        frame.style.minHeight = '0';
+        frame.style.zIndex = '9999';
+        frame.style.borderRadius = '0';
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+      } else {
+        restore();
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      restore();
+    };
   }, []);
 
   return (
@@ -132,6 +192,7 @@ const FenceCalculatorPage = () => {
           <section className="px-0 sm:px-4 pb-10">
             <div className="mx-auto max-w-6xl">
               <iframe
+                ref={toolFrameRef}
                 src={toolSrc}
                 title="Fence calculator: draw your fence line on your yard and see your estimate"
                 className="w-full block bg-[#0b1c2c] sm:rounded-xl shadow-md"
