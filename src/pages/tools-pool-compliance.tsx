@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ToolsNav from '@/components/ToolsNav';
 import CalculatorFunnel from '@/components/CalculatorFunnel';
 import PoolComplianceChecker from '@/components/PoolComplianceChecker';
 
@@ -170,6 +171,7 @@ const ToolsPoolCompliancePage = () => {
         </section>
       </main>
 
+      <ToolsNav current="/tools/pool-compliance" />
       <Footer />
     </>
   );

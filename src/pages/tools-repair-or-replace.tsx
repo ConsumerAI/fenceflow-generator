@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ToolsNav from '@/components/ToolsNav';
 import CalculatorFunnel from '@/components/CalculatorFunnel';
 import RepairReplaceChecker from '@/components/RepairReplaceChecker';
 
@@ -153,6 +154,7 @@ const ToolsRepairReplacePage = () => {
         </section>
       </main>
 
+      <ToolsNav current="/tools/repair-or-replace" />
       <Footer />
     </>
   );

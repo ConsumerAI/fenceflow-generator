@@ -203,6 +203,48 @@ export function faqPageNode(pageUrl: string, faqs: FaqItem[]): SchemaNode {
   };
 }
 
+export interface ArticleNodeOptions {
+  /** Canonical page URL, used to build the node @id. */
+  pageUrl: string;
+  /** The article H1, plain text. */
+  headline: string;
+  /** The page meta description. */
+  description: string;
+  /**
+   * ISO publication date, taken from the batch record in the content
+   * file header (the date the page's copy shipped). Never estimated.
+   */
+  datePublished: string;
+  /** ISO date the article copy was last reviewed; equals the publish
+   *  date until a recorded review pass changes the copy. */
+  dateModified: string;
+}
+
+/**
+ * Article node for the guide pages. Author is the Fences Texas
+ * organization (the guides are unsigned house content; no individual
+ * author is claimed), publisher is the business node. Dates come from
+ * the content files' batch records, never from the render date.
+ */
+export function articleNode(opts: ArticleNodeOptions): SchemaNode {
+  return {
+    '@type': 'Article',
+    '@id': `${opts.pageUrl}#article`,
+    headline: opts.headline,
+    description: opts.description,
+    url: opts.pageUrl,
+    mainEntityOfPage: { '@id': `${opts.pageUrl}#webpage` },
+    author: {
+      '@type': 'Organization',
+      name: 'Fences Texas',
+      url: `${SITE_URL}/`,
+    },
+    publisher: { '@id': BUSINESS_ID },
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+  };
+}
+
 export function buildGraph(nodes: SchemaNode[]): string {
   return JSON.stringify({
     '@context': 'https://schema.org',
