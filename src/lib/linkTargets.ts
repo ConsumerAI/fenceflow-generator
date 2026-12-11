@@ -111,6 +111,83 @@ export const GUIDE_INDEX: { slug: string; label: string }[] = [
 ];
 
 /**
+ * The free tools family (routes.mjs TOOL routes, AppRoutes /tools/*).
+ * Until Dec 11, 2026 nothing structural linked to the tools pages: each
+ * carried only 2 to 3 inbound content links, all from the embeds pages
+ * and one sibling cross reference, so the audit flagged them as the
+ * weakest linked indexable pages on the site. SeoPageLayout now renders
+ * a tool card for the pages whose readers the tool directly serves,
+ * driven by this inventory: every city permit page and the permit guide
+ * point at the permit checker (the checker runs on the same compiled
+ * city rules), every city repair page and the repair guides point at
+ * the repair or replace checker, the pool code guide points at the pool
+ * compliance checker, and the two stain guides point at the stain
+ * schedule calculator. Card text is condensed from each tool page's own
+ * meta description, so the cards state only what the tools state.
+ */
+export interface ToolLink {
+  href: string;
+  label: string;
+  text: string;
+}
+
+export const PERMIT_CHECKER_LINK: ToolLink = {
+  href: '/tools/permit-checker',
+  label: 'Fence permit checker',
+  text: 'Pick your city, the kind of fence work, and the height, and get the permit answer from the city\u2019s own published rules.',
+};
+
+export const REPAIR_REPLACE_LINK: ToolLink = {
+  href: '/tools/repair-or-replace',
+  label: 'Repair or replace checker',
+  text: 'Six questions about your fence\u2019s condition, and you get a repair, replace, or repair now verdict with the reasoning shown.',
+};
+
+export const POOL_COMPLIANCE_LINK: ToolLink = {
+  href: '/tools/pool-compliance',
+  label: 'Pool fence compliance checker',
+  text: 'Answer for your pool and get a plain language readout against the Texas pool barrier rules: height, openings, gates, and latch placement.',
+};
+
+export const STAIN_SCHEDULE_LINK: ToolLink = {
+  href: '/tools/stain-schedule',
+  label: 'Stain schedule calculator',
+  text: 'Your wood, finish, sun exposure, and last stain date go in; your restain window and the reasons behind it come out.',
+};
+
+/** Every free tool, for the cross link strip on the tools pages. */
+export const TOOL_INDEX: ToolLink[] = [
+  PERMIT_CHECKER_LINK,
+  REPAIR_REPLACE_LINK,
+  POOL_COMPLIANCE_LINK,
+  STAIN_SCHEDULE_LINK,
+];
+
+/** Guide pages with a directly matching tool (exact slug matches). */
+export const GUIDE_TOOL_LINKS: Record<string, ToolLink> = {
+  'guides/fence-permits-dfw': PERMIT_CHECKER_LINK,
+  'guides/repair-or-replace-fence': REPAIR_REPLACE_LINK,
+  'guides/fence-repair-cost': REPAIR_REPLACE_LINK,
+  'guides/texas-pool-fence-code': POOL_COMPLIANCE_LINK,
+  'guides/how-to-stain-a-fence': STAIN_SCHEDULE_LINK,
+  'guides/how-often-stain-cedar-fence-texas': STAIN_SCHEDULE_LINK,
+};
+
+/**
+ * The tool a SeoPageLayout page should card, or null. City permit pages
+ * (slug {city}/fence-permits) and city repair pages ({city}/fence-repair)
+ * match by suffix; guides match the exact map above. The hrefs are this
+ * inventory's own constants (they mirror routes.mjs), so they are not
+ * passed through sanitizeHref, which only validates city and hub shapes.
+ */
+export function toolLinkForPage(slug: string): ToolLink | null {
+  if (GUIDE_TOOL_LINKS[slug]) return GUIDE_TOOL_LINKS[slug];
+  if (slug.endsWith('/fence-permits')) return PERMIT_CHECKER_LINK;
+  if (slug.endsWith('/fence-repair')) return REPAIR_REPLACE_LINK;
+  return null;
+}
+
+/**
  * Validate a structural link target (linkGroups entries and links blocks).
  * Returns the href to render, a corrected href where the intent is obvious
  * (/calculator is the fence calculator's old alias), or null when the

@@ -478,6 +478,7 @@ export const allenRepair: SeoPage = {
 
 export const privacyCostGuide: SeoPage = {
   slug: "guides/privacy-fence-cost",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "Privacy Fence Cost",
   metaTitle: "Privacy Fence Cost in Dallas Fort Worth | Fences Texas",
   metaDescription: "What a privacy fence costs in Dallas Fort Worth comes down to height, footage, cedar versus pine, and board style. Run the calculator for a planning range, then get a free itemized quote.",
@@ -717,6 +718,7 @@ export const privacyCostGuide: SeoPage = {
 
 export const cedarCostGuide: SeoPage = {
   slug: "guides/cedar-fence-cost",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "Cedar Fence Cost",
   metaTitle: "Cedar Fence Cost in Dallas Fort Worth: Grades, Styles, and Posts | Fences Texas",
   metaDescription: "What a cedar fence costs in Dallas Fort Worth comes down to grade, board style, posts, and footage. Pick cedar in the calculator for a planning range, then get a free itemized quote.",
@@ -956,6 +958,7 @@ export const cedarCostGuide: SeoPage = {
 
 export const ironCostGuide: SeoPage = {
   slug: "guides/iron-fence-cost",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "Iron Fence Cost",
   metaTitle: "Iron Fence Cost in Dallas Fort Worth: Wrought Iron, Panels, and Gates | Fences Texas",
   metaDescription: "What an iron fence costs in Dallas Fort Worth comes down to footage, height, style, panels versus custom work, and gates. Run your yard through the calculator, then get a free itemized quote.",
@@ -1210,6 +1213,7 @@ export const ironCostGuide: SeoPage = {
 
 export const masterCostGuide: SeoPage = {
   slug: "guides/fence-installation-cost",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "Fence Installation Cost",
   metaTitle: "How Much Does a New Fence Cost in Dallas Fort Worth? | Fences Texas",
   metaDescription: "A new fence cost in Dallas Fort Worth comes down to footage, material, posts, gates, and site conditions. Learn how the price is built, compare materials, and get a free itemized quote.",
@@ -1570,6 +1574,7 @@ export const masterCostGuide: SeoPage = {
 
 export const stainGuide: SeoPage = {
   slug: "guides/how-to-stain-a-fence",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "How to Stain a Fence",
   metaTitle: "How to Stain a Fence in Texas: A Complete Guide | Fences Texas",
   metaDescription: "How to stain a fence and get it to last in Texas sun: when new wood is ready, how to prep old wood, how to choose a stain, and how to apply it step by step without lap marks.",

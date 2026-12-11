@@ -12,6 +12,8 @@ import {
   webPageNode,
   serviceNode,
   faqPageNode,
+  articleNode,
+  plainText,
   SITE_URL,
   type FaqItem,
 } from '@/lib/schema';
@@ -24,6 +26,7 @@ import {
   REPAIR_FALLBACK_NEIGHBORS,
   repairCitySet,
   sanitizeHref,
+  toolLinkForPage,
 } from '@/lib/linkTargets';
 
 /**
@@ -315,6 +318,34 @@ function GuideIndex({ page }: { page: SeoPage }) {
   );
 }
 
+/**
+ * Tool card for the pages whose readers a free tool directly serves
+ * (mapping in src/lib/linkTargets.ts). The tools pages carried only 2
+ * to 3 inbound content links each in the Dec 11, 2026 audit because no
+ * template owned a cross link to them; this block is that owner. It
+ * renders on city permit pages, city repair pages, and the guides with
+ * a matching tool, and nowhere else.
+ */
+function ToolCard({ page }: { page: SeoPage }) {
+  const tool = toolLinkForPage(page.slug);
+  if (!tool) return null;
+  return (
+    <section className="py-12 bg-white border-t border-secondary">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto">
+          <Link
+            to={tool.href}
+            className="block bg-white rounded-lg p-5 shadow-sm border border-secondary hover:border-texas-terracotta transition-colors"
+          >
+            <span className="font-semibold text-foreground">{tool.label}</span>
+            <span className="block text-sm text-muted-foreground leading-relaxed mt-1">{tool.text}</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function seoPageSchema(page: SeoPage): string {
   const pageUrl = `${SITE_URL}/${page.slug}`;
   const faqs: FaqItem[] = page.sections
@@ -333,6 +364,21 @@ function seoPageSchema(page: SeoPage): string {
   ];
   if (faqs.length > 0) {
     nodes.push(faqPageNode(pageUrl, faqs));
+  }
+  // Guide pages are articles: the Article node carries the Fences
+  // Texas organization as author and the publication date recorded in
+  // the content file's batch header. dateModified equals datePublished
+  // until a recorded review pass revises the copy. No ratings, ever.
+  if (page.slug.startsWith('guides/') && page.datePublished) {
+    nodes.push(
+      articleNode({
+        pageUrl,
+        headline: plainText(page.sections[0].heading),
+        description: page.metaDescription,
+        datePublished: page.datePublished,
+        dateModified: page.datePublished,
+      }),
+    );
   }
   return buildGraph(nodes);
 }
@@ -357,6 +403,7 @@ export function SeoPageLayout({ page }: { page: SeoPage }) {
           <LinkGroups page={page} />
           <RepairNeighbors page={page} />
           <GuideIndex page={page} />
+          <ToolCard page={page} />
           {page.showPartnerProof && <PartnerProof />}
           <section className="py-16 md:py-20 bg-texas-terracotta/10">
             <div className="container mx-auto px-4">

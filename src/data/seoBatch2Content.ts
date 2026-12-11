@@ -280,6 +280,7 @@ export const gatesHub: SeoPage = {
 
 export const vinylCostGuide: SeoPage = {
   slug: "guides/vinyl-fence-cost",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "Vinyl Fence Cost Guide",
   metaTitle: "Vinyl Fence Cost in Dallas Fort Worth: What Drives the Price | Fences Texas",
   metaDescription:
@@ -504,6 +505,7 @@ export const vinylCostGuide: SeoPage = {
 
 export const woodCostGuide: SeoPage = {
   slug: "guides/wood-fence-cost",
+  datePublished: '2026-12-01',
   breadcrumbLabel: "Wood Fence Cost Guide",
   metaTitle: "Wood Fence Cost in Dallas Fort Worth: Cedar, Pine, and What Drives It | Fences Texas",
   metaDescription:

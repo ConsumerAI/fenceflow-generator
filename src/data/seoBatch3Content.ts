@@ -272,6 +272,7 @@ export const accessControlHub: SeoPage = {
 
 export const chainLinkCostGuide: SeoPage = {
   slug: 'guides/chain-link-fence-cost',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Chain Link Fence Cost Guide',
   metaTitle: 'Chain Link Fence Cost in Dallas Fort Worth: What Drives the Price | Fences Texas',
   metaDescription:
@@ -690,6 +691,7 @@ export const lewisvilleRepair: SeoPage = {
 
 export const aluminumCostGuide: SeoPage = {
   slug: 'guides/aluminum-fence-cost',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Aluminum Fence Cost Guide',
   metaTitle: 'Aluminum Fence Cost in Dallas Fort Worth: What Drives the Price | Fences Texas',
   metaDescription:
@@ -906,6 +908,7 @@ export const aluminumCostGuide: SeoPage = {
 
 export const metalCostGuide: SeoPage = {
   slug: 'guides/metal-fence-cost',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Metal Fence Cost Guide',
   metaTitle: 'Metal Fence Cost in Dallas Fort Worth: Iron, Steel, and Pipe | Fences Texas',
   metaDescription:

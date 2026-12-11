@@ -44,6 +44,12 @@ export interface SeoPage {
   leadCity: string;
   serviceType?: ServiceType;
   showPartnerProof: boolean;
+  /**
+   * ISO publication date for guide pages, from the batch header record
+   * at the top of the defining content file (the date the copy shipped).
+   * Drives the Article node in SeoPageLayout; absent on non-guide pages.
+   */
+  datePublished?: string;
   sections: SeoSection[];
   linkGroups?: { heading: string; groups: SeoLinkGroup[] };
 }
@@ -587,6 +593,7 @@ export const commercialHub: SeoPage = {
 
 export const repairCostGuide: SeoPage = {
   slug: 'guides/fence-repair-cost',
+  datePublished: '2026-11-30',
   breadcrumbLabel: 'Fence Repair Cost Guide',
   metaTitle: 'How Much Does Fence Repair Cost? | Fences Texas',
   metaDescription:

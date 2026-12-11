@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import ToolsNav from '@/components/ToolsNav';
 import CalculatorFunnel from '@/components/CalculatorFunnel';
 import PermitChecker from '@/components/PermitChecker';
 
@@ -166,6 +167,7 @@ const ToolsPermitCheckerPage = () => {
         </section>
       </main>
 
+      <ToolsNav current="/tools/permit-checker" />
       <Footer />
     </>
   );

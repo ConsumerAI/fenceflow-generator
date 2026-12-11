@@ -217,6 +217,7 @@ export const dallasGates: SeoPage = {
 
 export const repairOrReplaceGuide: SeoPage = {
   slug: 'guides/repair-or-replace-fence',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Repair or Replace Your Fence',
   metaTitle: 'Should You Repair or Replace Your Fence? | Fences Texas',
   metaDescription:
@@ -423,6 +424,7 @@ export const repairOrReplaceGuide: SeoPage = {
 
 export const stainFrequencyGuide: SeoPage = {
   slug: 'guides/how-often-stain-cedar-fence-texas',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'How Often to Stain a Cedar Fence in Texas',
   metaTitle: 'How Often Should You Stain a Cedar Fence in Texas? | Fences Texas',
   metaDescription:
@@ -609,6 +611,7 @@ export const stainFrequencyGuide: SeoPage = {
 
 export const cedarVsPineGuide: SeoPage = {
   slug: 'guides/cedar-vs-pine-fence',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Cedar vs Pine Fence',
   metaTitle: 'Cedar vs Pine Fence: Which Wood for a Texas Fence? | Fences Texas',
   metaDescription:
@@ -788,6 +791,7 @@ export const cedarVsPineGuide: SeoPage = {
 
 export const poolCodeGuide: SeoPage = {
   slug: 'guides/texas-pool-fence-code',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Texas Pool Fence Code',
   metaTitle: 'Texas Pool Fence Rules: What the Law Actually Requires | Fences Texas',
   metaDescription:
@@ -973,6 +977,7 @@ export const poolCodeGuide: SeoPage = {
 
 export const gateCostGuide: SeoPage = {
   slug: 'guides/gate-installation-cost',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Gate Installation Cost',
   metaTitle: 'How Much Does Gate Installation Cost in DFW? | Fences Texas',
   metaDescription:
@@ -1139,6 +1144,7 @@ export const gateCostGuide: SeoPage = {
 
 export const removalCostGuide: SeoPage = {
   slug: 'guides/fence-removal-cost',
+  datePublished: '2026-12-01',
   breadcrumbLabel: 'Fence Removal Cost',
   metaTitle: 'How Much Does Fence Removal Cost in DFW? | Fences Texas',
   metaDescription:

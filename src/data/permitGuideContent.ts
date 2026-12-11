@@ -12,6 +12,7 @@ import type { SeoPage } from './seoBatch1Content';
 
 export const permitGuide: SeoPage = {
   "slug": "guides/fence-permits-dfw",
+  "datePublished": "2026-12-01",
   "breadcrumbLabel": "DFW Fence Permit Guide",
   "metaTitle": "Fence Permit Rules in Dallas Fort Worth, City by City | Fences Texas",
   "metaDescription": "Do you need a fence permit? Permit triggers, height limits, repair thresholds, and inspection rules for Dallas Fort Worth cities, compiled from the cities own ordinances and permit handouts.",
