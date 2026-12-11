@@ -24,8 +24,13 @@
  #hud{left:8px;right:8px;top:8px;max-width:none;padding:8px 10px;font-size:13px;max-height:64vh;overflow-y:auto}
  #hudHelp{display:none}
  #addrTitle{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- body.drawing #hud{max-height:none;overflow:visible}
- body.drawing #segments,body.drawing #fenceCtl,body.drawing #changeAddrRow,body.drawing #imageryRow{display:none !important}
+ body.drawing #hud{max-height:none;overflow:visible;padding:7px 10px}
+ body.drawing #segments,body.drawing #fenceCtl,body.drawing #changeAddrRow,body.drawing #imageryRow,body.drawing #fb3dNote{display:none !important}
+ body.drawing #hudBtns{display:flex;flex-wrap:nowrap;gap:5px}
+ body.drawing #hudBtns button{margin-top:5px;margin-right:0;padding:6px 8px;font-size:12px;white-space:nowrap}
+ body.drawing #readout{margin-top:5px;font-size:12.5px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body.drawing #hint{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+ body.drawing #drawNote{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
  #finishBar{bottom:10px}
  #finishBtn{padding:12px 26px !important;font-size:16px !important}
 }
@@ -100,9 +105,10 @@
 </div>
 <div id="hud" style="opacity:0;transition:opacity 0.6s"><b id="addrTitle">Your yard</b><br><span id="hudHelp">Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</span>
 <div id="changeAddrRow" style="margin-top:2px"><a href="#" id="changeAddr" style="color:#ffd75e;font-size:12px;text-decoration:underline">Not your house? Change address</a></div>
-<div><button id="drawBtn">Draw my fence line</button><button id="undoBtn" class="secondary">Undo last point</button><button id="clearBtn" class="secondary">Clear</button></div>
+<div id="hudBtns"><button id="drawBtn">Draw my fence line</button><button id="undoBtn" class="secondary">Undo last point</button><button id="clearBtn" class="secondary">Clear</button></div>
 <style>@keyframes fbPulseK{0%{box-shadow:0 0 0 0 rgba(255,215,94,.55)}70%{box-shadow:0 0 0 10px rgba(255,215,94,0)}100%{box-shadow:0 0 0 0 rgba(255,215,94,0)}}.fbPulse{animation:fbPulseK 1.5s ease-out 3}</style><div id="imageryRow"><button id="imageryBtn" class="secondary" style="font-size:11px;padding:5px 9px;opacity:.85">Flat satellite</button><span id="fb3dReady" style="display:none;font-size:11px;color:#ffd75e;margin-left:6px">3D view ready</span></div>
 <div id="fb3dNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">3D is not available at this address yet. You are drawing on the latest satellite view.</div>
+<div id="drawNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">Drawing is top down so measurements stay exact.</div>
 <div id="readout"></div><div id="segments" style="margin-top:4px;font-size:13px;line-height:1.45;color:#fff"></div><div id="designPanel" style="display:none;margin-top:10px;background:#f4f6f7;border-radius:10px;padding:8px;color:#222;max-width:316px">
 <div style="font-weight:700;font-size:14px;margin:2px 2px 6px">Design your fence</div>
 <canvas id="fenceCanvas" width="300" height="200" style="width:300px;height:200px;border-radius:8px;background:#e9edf0;cursor:grab"></canvas>
@@ -189,7 +195,7 @@ function start(base){
  viewer.clock.currentTime=Cesium.JulianDate.fromIso8601("2026-12-02T18:30:00Z");
  if(viewer.scene.globe){viewer.scene.globe.baseColor=Cesium.Color.fromCssColorString("#77815f");}
  var ctl=viewer.scene.screenSpaceCameraController;
- ctl.minimumZoomDistance=25; ctl.maximumZoomDistance=500;
+ ctl.minimumZoomDistance=10; ctl.maximumZoomDistance=500;
  ctl.enableRotate=false; ctl.enableTilt=false;
  try{ g2dGetSession().catch(function(){}); }catch(e){}
  window.__tileFailedCount=0;
@@ -527,6 +533,19 @@ function start(base){
          if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
          if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
          window.__arriveFlatH=70;
+         // Mobile framing offset (Dec 10, 2026): measure the live panel
+         // height and convert half of it (plus a small margin) into
+         // ground meters at the 70 m arrival height, so setImageryMode
+         // can frame the lot in the visible area below the panel
+         // instead of centering it on the full canvas.
+         window.__frameOffsetM=0;
+         try{
+           if(window.innerWidth<=700){
+             var hudEl=document.getElementById("hud");
+             var ph=hudEl?hudEl.getBoundingClientRect().height:0;
+             if(ph>0){ window.__frameOffsetM=((ph/2+16)/window.innerHeight)*(2*70*Math.tan(Cesium.Math.toRadians(30))); }
+           }
+         }catch(e){}
          if(window.__removeBackdrop){ window.__removeBackdrop(); }
          if(window.__ensureMainTileset){ window.__ensureMainTileset(); }
          setImageryMode("esri");
@@ -597,7 +616,7 @@ function refreshLine(){
  var ro=document.getElementById("readout");
  var segDiv=document.getElementById("segments");
  if(points.length>1){
-   ro.textContent=priceText();
+   ro.textContent=(IS_MOBILE && (drawing || gateMode))?compactPriceText():priceText();
    var est=computeEstimate();
    var rows="";
    est.sides.forEach(function(sd){
@@ -620,6 +639,7 @@ function addPoint(cart){
  refreshLine();
 }
 function setupDrawing(){
+ try{ viewer.camera.changed.addEventListener(function(){ scheduleSegClamp(); }); }catch(e){}
  handler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
  handler.setInputAction(function(click){
    if(dragging){return;}
@@ -653,11 +673,42 @@ function setupDrawing(){
      viewer.scene.screenSpaceCameraController.enableZoom=true;
    }
  },Cesium.ScreenSpaceEventType.LEFT_UP);
+ // Deliberate 3D to flat transition (Dec 10, 2026): drawing stays on
+ // the flat satellite layer (measurements are taken from ground picks
+ // there; see the mobile fix report for the 3D picking evidence), but
+ // the switch is no longer silent. A user who was in 3D sees a one-line
+ // note in the panel, and Done drawing restores the 3D view they had.
+ // A user who was already flat stays flat after Done; nothing forces
+ // a mode they never chose.
+ var drawNoteTimer=null;
+ function showDrawNote(){
+   var n=document.getElementById("drawNote"); if(!n){return;}
+   n.style.display="block";
+   if(window.innerWidth<=700){ var h=document.getElementById("hint"); if(h){ h.style.visibility="hidden"; } }
+   if(drawNoteTimer){ clearTimeout(drawNoteTimer); }
+   drawNoteTimer=setTimeout(hideDrawNote,6000);
+ }
+ function hideDrawNote(){
+   var n=document.getElementById("drawNote"); if(n){ n.style.display="none"; }
+   var h=document.getElementById("hint"); if(h){ h.style.visibility=""; }
+   if(drawNoteTimer){ clearTimeout(drawNoteTimer); drawNoteTimer=null; }
+ }
+ window.__hideDrawNote=hideDrawNote;
  document.getElementById("drawBtn").addEventListener("click",function(){
+   var was3d=(!drawing && imageryMode==="3d");
    drawing=!drawing;
    document.body.classList.toggle("drawing",drawing); window.__drawing=drawing;
    this.textContent=drawing?"Done drawing":"Draw my fence line";
-   setImageryMode(drawing?"esri":"3d");
+   if(drawing){
+     window.__restore3dAfterDraw=was3d;
+     setImageryMode("esri");
+     if(was3d){ showDrawNote(); }
+   } else {
+     hideDrawNote();
+     setImageryMode(window.__restore3dAfterDraw?"3d":"esri");
+     window.__restore3dAfterDraw=false;
+     refreshLine();
+   }
    updateHint(); syncPanelVisibility();
  });
  window.updateHint=function(){
@@ -665,7 +716,7 @@ function setupDrawing(){
    if(!drawing){h.innerHTML=points.length>1?"Drag any dot to fine-tune it. Your line stays put from every angle.":"";return;}
    var small=window.innerWidth<700;
    if(points.length===0){h.innerHTML=small?"<b>Step 1:</b> Tap one corner of your fence to start.":"<b>Step 1:</b> Start at one corner of your fence and click it. A good start is where the fence meets your house, or a back corner.";}
-   else{h.innerHTML=small?"<b>Step 2:</b> Tap the next corner, walking the line around your yard in order.":"<b>Step 2:</b> Now click the NEXT corner along the fence, walking the line around your yard in order. Do not jump across the yard or the line will cut through the house. Wrong click? Undo last point.";}
+   else{h.innerHTML=small?"<b>Step 2:</b> Tap the next corner, in order around the yard.":"<b>Step 2:</b> Now click the NEXT corner along the fence, walking the line around your yard in order. Do not jump across the yard or the line will cut through the house. Wrong click? Undo last point.";}
  };
  var ib=document.getElementById("imageryBtn");
  if(ib){ ib.addEventListener("click",function(){ if(imageryMode==="esri"){ window.__fbUserOverride=!!(window.__fbFiredSeq&&window.__fbFiredSeq===window.__flightSeq); } setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
@@ -705,6 +756,14 @@ function addGate(cart){
    label:{text:"GATE",font:"bold 10px Arial",fillColor:Cesium.Color.WHITE,pixelOffset:new Cesium.Cartesian2(0,-20),disableDepthTestDistance:Number.POSITIVE_INFINITY}});
  gateEntities.push(ent);
  refreshLine();
+}
+function compactPriceText(){
+ // One-line readout for the slim mobile drawing bar (Dec 10, 2026):
+ // footage, material and height, and the same estimate total the full
+ // readout shows. Display only; pricing math is untouched.
+ var est=computeEstimate();
+ var matName=fenceMat.charAt(0).toUpperCase()+fenceMat.slice(1);
+ return est.ft+" ft | "+matName+", "+window.DESIGN.height+" ft | $"+est.price.toLocaleString()+(gates.length?" + "+gates.length+" gate"+(gates.length>1?"s":""):"");
 }
 function priceText(){
  var est=computeEstimate();
@@ -928,7 +987,7 @@ function setImageryMode(m){
    // Flat stage: pan and zoom only, no tilt or rotate, camera straight down over the house.
    ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=false;
    ctl.enableTranslate=true; ctl.enableZoom=true; ctl.enableInputs=true;
-   ctl.minimumZoomDistance=10;
+   ctl.minimumZoomDistance=4;
    setupFlatPan();
    if(needCam && window.TARGET){
      var h=110;
@@ -936,7 +995,14 @@ function setImageryMode(m){
      h=Math.max(70,Math.min(160,h));
      if(typeof window.__arriveFlatH==="number"){ h=window.__arriveFlatH; window.__arriveFlatH=null; }
      viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
-     viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,h),
+     // Mobile framing offset (Dec 10, 2026): on a phone the panel spans
+     // the full width at the top, so a lot centered on the whole canvas
+     // renders with its top edge behind the panel. frameHouse measures
+     // the panel and stores __frameOffsetM; the camera target shifts
+     // that far north, which moves the lot down into the visible area
+     // below the panel. Desktop framing is unchanged (offset stays 0).
+     var destLat=window.TARGET.lat+((window.__frameOffsetM||0)/111320);
+     viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(window.TARGET.lng,destLat,h),
        orientation:{heading:0,pitch:Cesium.Math.toRadians(-89.9),roll:0}});
      window.__flatKey=flatKey;
    }
@@ -954,7 +1020,7 @@ function setImageryMode(m){
    var fn2=document.getElementById("fb3dNote"); if(fn2){ fn2.style.display="none"; }
    ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=true;
    ctl.enableTranslate=true; ctl.enableZoom=true; ctl.enableInputs=true;
-   ctl.minimumZoomDistance=25;
+   ctl.minimumZoomDistance=10;
    if(wasFlat){ applyOrbit(); }
    if(wasFlat && !window.__fbUserOverride && window.__scheduleTileFallback){ try{ window.__scheduleTileFallback(window.__flightSeq||0); }catch(e){} }
  }
@@ -1348,6 +1414,37 @@ function refreshOverlays(){
  }
  var sd=document.getElementById("segments");
  if(sd){ sd.innerHTML+="<div style='margin-top:4px;color:#cfe3ff'>Materials (est.): "+bomLine(computeBOM())+"</div>"; }
+ scheduleSegClamp();
+}
+// Segment label clamping (Dec 10, 2026): Cesium labels render centered
+// on their anchor, so a side label near a phone screen edge used to
+// clip off the viewport. On mobile, after any camera move, each label
+// gets a pixel offset that keeps its whole box inside the viewport and
+// below the panel. Desktop labels are untouched.
+var segClampTimer=null;
+function clampSegLabels(){
+ if(!IS_MOBILE || !viewer){ return; }
+ var W=window.innerWidth, H=window.innerHeight;
+ var hudB=0; try{ hudB=document.getElementById("hud").getBoundingClientRect().bottom; }catch(e){}
+ for(var i=0;i<segLabelEntities.length;i++){
+   var e=segLabelEntities[i]; if(!e || !e.label){ continue; }
+   var pos=null; try{ pos=e.position.getValue(viewer.clock.currentTime); }catch(err){}
+   if(!pos){ continue; }
+   var w=null; try{ w=Cesium.SceneTransforms.wgs84ToWindowCoordinates(viewer.scene,pos); }catch(err){}
+   if(!w){ continue; }
+   var txt=""; try{ txt=e.label.text.getValue(); }catch(err){}
+   var halfW=Math.ceil(txt.length*7.4/2)+10;
+   var ox=0, oy=-14;
+   if(w.x-halfW<4){ ox=4-(w.x-halfW); }
+   else if(w.x+halfW>W-4){ ox=(W-4)-(w.x+halfW); }
+   if(w.y+oy-10<hudB+4){ oy=Math.ceil((hudB+4)-(w.y-10)); }
+   if(w.y+oy+10>H-6){ oy=Math.floor((H-6)-(w.y+10)); }
+   try{ e.label.pixelOffset=new Cesium.Cartesian2(ox,oy); }catch(err){}
+ }
+}
+function scheduleSegClamp(){
+ if(segClampTimer){ return; }
+ segClampTimer=setTimeout(function(){ segClampTimer=null; clampSegLabels(); },120);
 }
 var _refresh2=refreshLine;
 refreshLine=function(){ _refresh2(); refreshOverlays(); };
@@ -1356,7 +1453,7 @@ function wireFence(){
  document.getElementById("gateBtn").addEventListener("click",function(){
    gateMode=!gateMode; window.__gateMode=gateMode;
    this.textContent=gateMode?"Done adding gates":"Add a gate";
-   document.getElementById("hint").textContent=gateMode?"Click on your fence line where each gate goes. Each gate adds $"+gatePrice()+" to the estimate.":"";
+   document.getElementById("hint").textContent=gateMode?(window.innerWidth<=700?"Tap your fence line where each gate goes.":"Click on your fence line where each gate goes. Each gate adds $"+gatePrice()+" to the estimate."):"";
    syncPanelVisibility();
  });
  var gateHandler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
