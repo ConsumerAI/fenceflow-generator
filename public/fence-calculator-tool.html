@@ -4,6 +4,8 @@
 <meta name="description" content="Draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate. Free fence calculator from Fences Texas.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GRJ25LVL9R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GRJ25LVL9R',{send_page_view:false});</script>
+<!-- Meta Pixel: init only in the tool. No PageView here (the parent page fires it, same as gtag send_page_view:false above). The Lead event fires in sendLead on a successful Send only. -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1192292976581964');</script>
 <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0b1c2c;font-family:Arial,sans-serif}
 #c{position:absolute;inset:0}
 #hud{position:absolute;top:12px;left:12px;z-index:10;background:rgba(0,0,0,.68);color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.5;max-width:340px}
@@ -2580,6 +2582,13 @@ window.FC = (function(){
        if (typeof window.gtag === "function") {
          var cz = parseCityZip(addrText());
          try { gtag("event", "generate_lead", { city: cz.city, service_type: "Residential Fencing", project_type: "Fence Calculator" }); } catch(e) {}
+       }
+       if (typeof window.fbq === "function") {
+         var fz = frozenCurrent();
+         var px = (fz && fz.snap && typeof fz.snap.price === "number" && isFinite(fz.snap.price)) ? fz.snap.price : null;
+         var lp = { content_name: "Fence Calculator", content_category: "Fence Calculator", currency: "USD" };
+         if (px !== null) lp.value = px;
+         try { fbq("track", "Lead", lp); } catch(e) {}
        }
      }
      return ok;
