@@ -2,6 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import PartnerProof from '@/components/PartnerProof';
+import {
+  buildGraph,
+  businessNode,
+  webPageNode,
+  serviceNode,
+  BUSINESS_DESCRIPTION_DFW,
+} from '@/lib/schema';
 
 // Fence Calculator landing page (Dec 4, 2026). The lead magnet: a
 // homeowner lands here, draws the fence line on their own yard, and
@@ -54,6 +61,23 @@ const FenceCalculatorPage = () => {
           content="Free fence cost calculator for Dallas Fort Worth. Enter your address, draw your fence line on your actual yard, try cedar, pine, or iron, and see your estimate before you share any contact information."
         />
         <link rel="canonical" href={PAGE_URL} />
+        {/* Claims-safe structured data, same graph pattern as the service
+            hub pages (Dec 11, 2026, SEO elite pass): this page previously
+            shipped with no business, page, or service markup at all. The
+            service description is condensed from this page's own visible
+            copy, per the rules in lib/schema.ts. No prices, no ratings. */}
+        <script type="application/ld+json">
+          {buildGraph([
+            businessNode(BUSINESS_DESCRIPTION_DFW),
+            webPageNode(PAGE_URL, 'Fence Calculator'),
+            serviceNode({
+              pageUrl: PAGE_URL,
+              name: 'Fence Calculator',
+              description:
+                'Enter your address, trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate before you share any contact information.',
+            }),
+          ])}
+        </script>
         {/* One reCAPTCHA badge on this page, not two (Dec 10, 2026): the
             site shell (index.html) loads reCAPTCHA Enterprise globally,
             which drops a page-level badge at the bottom right, and the

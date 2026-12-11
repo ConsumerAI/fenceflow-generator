@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { cityNeighbors, formatSlug } from '@/data/cityNeighbors';
+import { repairCitySet } from '@/lib/linkTargets';
 import type { Wave1Page } from '@/data/wave1Content';
 
 /**
@@ -20,6 +21,18 @@ const SERVICES: { slug: string; label: string }[] = [
   { slug: 'access-control', label: 'Access control' },
   { slug: 'automatic-gates', label: 'Automatic gates' },
 ];
+
+// Fence repair is not a hub service, so it is not in SERVICES: only some
+// cities have a dedicated /{city}/fence-repair page. For those cities the
+// hub and courts pages also link to their own repair page, gated on the
+// route inventory in lib/linkTargets so the link can never point at a
+// repair page that does not exist. Added Dec 11, 2026 (SEO elite pass):
+// the repair city hubs were the pages Google showed for "fence repair
+// {city}" queries, yet they linked nowhere to their own repair pages.
+const REPAIR_SERVICE: { slug: string; label: string } = {
+  slug: 'fence-repair',
+  label: 'Fence repair',
+};
 
 const NEIGHBOR_ANCHORS = [
   (name: string) => `Fence installation in ${name}`,
@@ -69,10 +82,14 @@ export function CityLinkBlocks({ page }: { page: Wave1Page }) {
   const isCourts = page.kind === 'courts';
   // A courts page excludes its own service (it is that page). A residential
   // city page lists all five city service pages, including its residential
-  // companion page, so every city service URL gets an inbound link.
-  const otherServices = isCourts
-    ? SERVICES.filter((s) => s.slug !== 'sports-courts')
+  // companion page, so every city service URL gets an inbound link. Cities
+  // with a dedicated fence repair page add it to the same list.
+  const cityServices = repairCitySet.has(citySlug)
+    ? [...SERVICES, REPAIR_SERVICE]
     : SERVICES;
+  const otherServices = isCourts
+    ? cityServices.filter((s) => s.slug !== 'sports-courts')
+    : cityServices;
   // Rotate the starting anchor variant by city so the network does not
   // stamp one identical anchor pattern onto every page.
   const offset = citySlug.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
