@@ -3194,6 +3194,8 @@ window.FC = (function(){
   var token = "";
   try { token = new URLSearchParams(window.location.search).get("resume") || ""; } catch(e) {}
   if (!token) return;
+  var intent = "";
+  try { intent = new URLSearchParams(window.location.search).get("intent") || ""; } catch(e) {}
   var SB_URL_R = "https://yybkjsuqcihqzlbnjjtk.supabase.co";
   var SB_KEY_R = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl5Ymtqc3VxY2locXpsYm5qanRrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1NTczNDgsImV4cCI6MjExMTEzMzM0OH0.KljNXJYN6G1hyw04caXm9Lt1jBrH_BbA7qcDjD4jQoo";
   function log(ev, extra){
@@ -3254,6 +3256,21 @@ window.FC = (function(){
       fill("smSaveName", ct.name); fill("smSavePhone", ct.phone); fill("smEmail", ct.email);
       window.__resumed = true;
       log("resume-restored", { points: pts.length, gates: gates.length });
+      if (intent === "send") {
+        // Saver program send invitation emails (Dec 11, 2026) link
+        // here with intent=send: the restored summary is already
+        // open, so bring the Send form into view and focus its
+        // first field. Sending stays one tap from the email.
+        setTimeout(function(){
+          try {
+            var sec = document.getElementById("smSend");
+            if (sec && sec.scrollIntoView) { try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch(e) { sec.scrollIntoView(); } }
+            var nm = document.getElementById("smName");
+            if (nm) { try { nm.focus({ preventScroll: true }); } catch(e) { try { nm.focus(); } catch(e2) {} } }
+          } catch(e) {}
+        }, 450);
+        log("resume-intent-send", {});
+      }
     }).catch(function(){ log("resume-miss", { reason: "fetch-failed" }); });
   })();
 })();
