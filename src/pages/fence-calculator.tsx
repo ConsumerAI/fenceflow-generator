@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import PartnerProof from '@/components/PartnerProof';
 import {
   buildGraph,
   businessNode,
@@ -15,8 +14,8 @@ import {
 // sees a real estimate, one price, before any contact information is asked
 // for. The tool itself ships as a self-contained static file
 // (public/fence-calculator-tool.html) and runs in the iframe below;
-// this page is the indexable shell around it: search-facing copy, the
-// plain offer, and the partner proof.
+// this page is the indexable shell around it: search-facing copy and
+// the plain offer.
 //
 // The page query string (UTMs from ads or shares) is passed through
 // to the tool frame, and the tool records it on the lead row, so
@@ -290,8 +289,6 @@ const FenceCalculatorPage = () => {
             </div>
           </section>
 
-          {/* Partner proof, exactly as established on the main site. */}
-          <PartnerProof />
         </main>
 
         {/* Slim legal footer, same as the landing pages. */}
