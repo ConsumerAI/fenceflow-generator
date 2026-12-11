@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button';
 import SocialProof from '@/components/SocialProof';
 
 import StaticServiceContent from '@/components/StaticServiceContent';
+import { Link } from 'react-router-dom';
+import { cityNeighbors, formatSlug } from '@/data/cityNeighbors';
 import { getWave1Page } from '@/data/wave1Content';
 import { Wave1ServiceLayout } from '@/components/Wave1Content';
 
@@ -228,6 +230,31 @@ const CityServicePage: React.FC<CityServicePageProps> = ({ city, service }) => {
               </div>
             </div>
           </section>
+
+          {/* Sports courts pages cross-link to the same service in
+              neighboring cities, mirroring the courts neighbor block on
+              the rebuilt wave courts pages (CityLinkBlocks). */}
+          {serviceType === ServiceType.AthleticCourts && (cityNeighbors[city.toLowerCase()] ?? []).length > 0 && (
+            <section className="py-12 bg-white border-t border-secondary">
+              <div className="container mx-auto px-4">
+                <div className="max-w-4xl mx-auto">
+                  <h2 className="text-2xl font-bold mb-4">Sports courts near {formattedCity}</h2>
+                  <ul className="space-y-2">
+                    {(cityNeighbors[city.toLowerCase()] ?? []).map((slug) => (
+                      <li key={slug}>
+                        <Link
+                          to={`/${slug}/sports-courts`}
+                          className="text-texas-terracotta hover:text-texas-earth transition-colors"
+                        >
+                          Sports courts in {formatSlug(slug)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+          )}
         </main>
         
         <Suspense fallback={<div className="h-[100px]" />}>
