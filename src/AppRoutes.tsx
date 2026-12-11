@@ -76,6 +76,9 @@ import FairviewCommercialFencingPage from './pages/fairview-commercial-fencing';
 import CoppellAutomaticGatesPage from './pages/coppell-automatic-gates';
 import SachseAutomaticGatesPage from './pages/sachse-automatic-gates';
 import BenbrookFenceRepairPage from './pages/benbrook-fence-repair';
+import CarrolltonAutomaticGatesPage from './pages/carrollton-automatic-gates';
+import DenisonFenceRepairPage from './pages/denison-fence-repair';
+import IrvingAutomaticGatesPage from './pages/irving-automatic-gates';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
 import HowOftenStainCedarFenceGuidePage from './pages/how-often-stain-cedar-fence-guide';
 import CedarVsPineFenceGuidePage from './pages/cedar-vs-pine-fence-guide';
@@ -279,6 +282,9 @@ function AppRoutes() {
         <Route path={logRoute("/coppell/automatic-gates", "CoppellAutomaticGatesPage")} element={<CoppellAutomaticGatesPage />} />
         <Route path={logRoute("/sachse/automatic-gates", "SachseAutomaticGatesPage")} element={<SachseAutomaticGatesPage />} />
         <Route path={logRoute("/benbrook/fence-repair", "BenbrookFenceRepairPage")} element={<BenbrookFenceRepairPage />} />
+        <Route path={logRoute("/carrollton/automatic-gates", "CarrolltonAutomaticGatesPage")} element={<CarrolltonAutomaticGatesPage />} />
+        <Route path={logRoute("/denison/fence-repair", "DenisonFenceRepairPage")} element={<DenisonFenceRepairPage />} />
+        <Route path={logRoute("/irving/automatic-gates", "IrvingAutomaticGatesPage")} element={<IrvingAutomaticGatesPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
         <Route path={logRoute("/guides/how-often-stain-cedar-fence-texas", "HowOftenStainCedarFenceGuidePage")} element={<HowOftenStainCedarFenceGuidePage />} />
         <Route path={logRoute("/guides/cedar-vs-pine-fence", "CedarVsPineFenceGuidePage")} element={<CedarVsPineFenceGuidePage />} />
