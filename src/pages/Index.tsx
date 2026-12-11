@@ -329,7 +329,7 @@ const Index = () => {
                 Real Fence Work, Real Photos
               </h2>
               <p className="text-gray-600 text-center mb-12">
-                Every photo in this gallery is a real job by Fence Fanatics, our DFW installation partner. No stock photos, and no borrowed galleries.
+                Every photo in this gallery is a real job by our DFW installation partner. No stock photos, and no borrowed galleries.
               </p>
 
               <ImageCarousel />
@@ -390,7 +390,7 @@ const Index = () => {
                 <h2 className="text-3xl font-bold text-center mb-8">About Fences Texas</h2>
                 <div className="prose prose-lg mx-auto">
                   <p className="text-center mb-6">
-                    Fences Texas is the estimate desk for fence work across Dallas Fort Worth. You run your fence through the calculator, send one form, and one local contractor calls within one business day to schedule the free measurement. Installations are built by Fence Fanatics, our DFW installation partner.
+                    Fences Texas is the estimate desk for fence work across Dallas Fort Worth. You run your fence through the calculator, send one form, and one local contractor calls within one business day to schedule the free measurement. Installations are built by our DFW installation partner.
                   </p>
                   <p className="text-center mb-6">
                     No auction for your phone number, no call center, and no selling your details to a list of companies. Your form goes to that one contractor only. After he measures, the quote comes back itemized in writing, with tear-out, gates, and permit on their own lines, so you can see exactly where the money goes.
@@ -450,7 +450,7 @@ const Index = () => {
             </div>
           </section>
 
-          {/* Partner proof: real Fence Fanatics reviews, after the main
+          {/* Partner proof: real installation partner reviews, after the main
               content sections and before the final call to action */}
           <PartnerProof />
 
