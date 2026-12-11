@@ -732,7 +732,7 @@ export const mansfieldGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "No prices appear in this text, on purpose. A compact subdivision leaf, paired leaves on a wider entrance, a sliding gate on a climbing drive, a motor added to a manual gate, and a commercial entrance cycling all day are unrelated builds sharing one label. Use the calculator for a planning range using cedar, iron, pipe, pine, or pool mesh, then let the free measurement produce the figure that counts: written, itemized, and tied to your ground.",
+          text: "No prices appear in this text, on purpose. A compact subdivision leaf, paired leaves on a wider entrance, a sliding gate on a climbing drive, a motor added to a manual gate, and a commercial entrance cycling all day are unrelated builds sharing one label. Use the calculator for one price using cedar, iron, pipe, pine, or pool mesh, then let the free measurement verify the measurements at the same rate for the figure that counts: written, itemized, and tied to your ground.",
         },
       ],
     },
@@ -1076,7 +1076,7 @@ export const garlandGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "No prices appear in this text, and that is deliberate. A single leaf on a short Duck Creek drive, paired leaves in Firewheel, a sliding gate at the end of a long shoreline drive, and a hard cycling commercial entrance on the I-30 corridor are four unrelated builds sharing one label. Use the site calculator for a planning range, then let the free measurement produce the number that counts.",
+          text: "No prices appear in this text, and that is deliberate. A single leaf on a short Duck Creek drive, paired leaves in Firewheel, a sliding gate at the end of a long shoreline drive, and a hard cycling commercial entrance on the I-30 corridor are four unrelated builds sharing one label. Use the site calculator for one price, then let the free measurement verify the measurements at the same rate for the number that counts.",
         },
       ],
     },

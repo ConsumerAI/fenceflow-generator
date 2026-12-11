@@ -65,7 +65,7 @@ export const nearMeHub: SeoPage = {
   schemaService: {
     name: 'Fence Installation',
     description:
-      'Fence installation matching across Dallas Fort Worth. Run your footage through the calculator for a planning range, then send the form. Your contractor will call within one business day to schedule your free measurement. After he measures, you get a free, written, itemized quote and you decide.',
+      'Fence installation matching across Dallas Fort Worth. Run your footage through the calculator for one price, then send the form. Your contractor will call within one business day to schedule your free measurement. After he measures, you get a free, written, itemized quote and you decide.',
   },
   leadCity: 'Dallas Fort Worth',
   showPartnerProof: true,
@@ -79,7 +79,7 @@ export const nearMeHub: SeoPage = {
         },
         {
           type: 'p',
-          text: 'Fences Texas is a shorter way through that page. You describe the job once, run your footage through the estimate calculator first if you want a planning range, and get matched with a local contractor who already works your part of the metroplex. He measures the real job, quotes it in writing, and you decide whether to hire him.',
+          text: 'Fences Texas is a shorter way through that page. You describe the job once, run your footage through the estimate calculator first if you want one price, and get matched with a local contractor who already works your part of the metroplex. He measures the real job, quotes it in writing, and you decide whether to hire him.',
         },
         {
           type: 'p',
@@ -100,7 +100,7 @@ export const nearMeHub: SeoPage = {
           items: [
             {
               title: 'Start with the estimate, then send the form.',
-              text: 'Your footage, whether it is a new fence or a replacement, and the address. The ballpark comes back before you owe anybody a phone number.',
+              text: 'Your footage, whether it is a new fence or a replacement, and the address. Your price comes back before you owe anybody a phone number.',
             },
             {
               title: 'Your contractor calls to schedule the measurement.',
@@ -136,7 +136,7 @@ export const nearMeHub: SeoPage = {
         },
         {
           type: 'p',
-          text: 'The calculator on this page turns your footage and material into a range in about half a minute. Read it as a planning number, nothing firmer. It cannot see the gates you need, the old fence that has to come out, or the permit your city requires, and those are exactly the lines the contractor prices when he measures. His written quote puts each one on its own line, so where the firm number lands against the ballpark is something you can point at, line by line.',
+          text: 'The calculator turns your footage and material into one price in about a minute. Your contractor verifies the measurements on site, at the same rate. It cannot see the old fence that has to come out, or the permit your city requires, and those are exactly the lines the contractor prices when he measures. His written quote puts each one on its own line, so how the quote sits against your price is something you can point at, line by line.',
         },
         {
           type: 'cta',
@@ -222,7 +222,7 @@ export const nearMeHub: SeoPage = {
             },
             {
               q: 'How accurate is the online estimate?',
-              a: 'It is a planning range built from the footage and material you enter, nothing else. It cannot price your gates, whether an old fence has to come out, or any required permit. The written quote after the measurement is the firm number.',
+              a: 'It is one price built from the footage and material you enter, nothing else. It cannot price whether an old fence has to come out, or any required permit. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes.',
             },
             {
               q: 'What areas do you cover?',
@@ -731,7 +731,7 @@ export const repairCostGuide: SeoPage = {
         },
         {
           type: 'p',
-          text: 'Price the two honestly against each other before you decide. The written repair quote is one side. The calculator on this site gives you the new fence range for the same footage in about half a minute, and it is the right yardstick to hold a repair quote against.',
+          text: 'Price the two honestly against each other before you decide. The written repair quote is one side. The calculator on this site gives you one price for a new fence on the same footage in about a minute, and it is the right yardstick to hold a repair quote against.',
         },
         {
           type: 'cta',

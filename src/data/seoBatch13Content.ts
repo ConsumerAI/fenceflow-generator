@@ -229,7 +229,7 @@ export const grapevineGates: SeoPage = {
         },
         {
           type: 'p',
-          text: "Machinery and ground work round out the total. The operator class tracks the leaf and its daily cycles, backup power and safety devices are already in, controls add their portion, and power adds a short trench on most lots, or a longer trench, or a solar setup, on a long drive. Questions about historic review, association approval, easements, or the Corps can add days to the schedule even when they add little to the construction, so the quote keeps that paperwork apart from the building work. What counts in the end is the written, itemized figure produced after the measuring visit, not any planning range.",
+          text: "Machinery and ground work round out the total. The operator class tracks the leaf and its daily cycles, backup power and safety devices are already in, controls add their portion, and power adds a short trench on most lots, or a longer trench, or a solar setup, on a long drive. Questions about historic review, association approval, easements, or the Corps can add days to the schedule even when they add little to the construction, so the quote keeps that paperwork apart from the building work. What counts in the end is the written, itemized figure produced after the measuring visit, when your contractor verifies the measurements on site at the same rate.",
         },
       ],
     },
@@ -277,7 +277,7 @@ export const grapevineGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "There are no prices in this page, on purpose. A low open iron front leaf, a tall solid rear gate, a long slide gate on a lake lot, and a high cycle commercial gate are four different machines, and one figure without a measurement would mislead all four buyers. What you get is a free measurement, an itemized written quote, and the site calculator ahead of time for a planning range.",
+          text: "There are no prices in this page, on purpose. A low open iron front leaf, a tall solid rear gate, a long slide gate on a lake lot, and a high cycle commercial gate are four different machines, and one figure without a measurement would mislead all four buyers. What you get is a free measurement, an itemized written quote, and one price from the site calculator ahead of time.",
         },
       ],
     },
@@ -516,7 +516,7 @@ export const lakeWorthGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "Machinery is only one slice of the number. The opening itself sets the scale of the job, since its width and height determine the leaf, the posts, and their footings, and here height is never just a taste question: the code band runs 4 feet to 8 feet for homes and 6 feet to 8 feet for other properties. Where the gate stands matters next. Putting a front yard gate behind the face of the house, keeping a corner gate out of the sight triangle, and steering a line clear of floodplain and drainage easements can each change the ground work. Only then does the build material come into it. On the site calculator you can frame a planning range using cedar, iron, pipe, pine, or pool mesh, while chain link and the other builds the code allows get priced when someone is standing at the opening. Last comes the machinery package: which operator class the leaf demands, backup power, the safety eyes and edges, the controls your household will use, and how power reaches the gate, usually a short run in town and sometimes a solar setup where a gate sits far from the house. The written, itemized figure that follows the visit is the one that counts, because by then the opening, the ground, and the permit path are all known.",
+          text: "Machinery is only one slice of the number. The opening itself sets the scale of the job, since its width and height determine the leaf, the posts, and their footings, and here height is never just a taste question: the code band runs 4 feet to 8 feet for homes and 6 feet to 8 feet for other properties. Where the gate stands matters next. Putting a front yard gate behind the face of the house, keeping a corner gate out of the sight triangle, and steering a line clear of floodplain and drainage easements can each change the ground work. Only then does the build material come into it. On the site calculator you can frame one price using cedar, iron, pipe, pine, or pool mesh, while chain link and the other builds the code allows get priced when someone is standing at the opening. Last comes the machinery package: which operator class the leaf demands, backup power, the safety eyes and edges, the controls your household will use, and how power reaches the gate, usually a short run in town and sometimes a solar setup where a gate sits far from the house. The written, itemized figure that follows the visit is the one that counts, because by then the opening, the ground, and the permit path are all known.",
         },
       ],
     },
@@ -568,7 +568,7 @@ export const lakeWorthGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "No honest gate price can be given from a web page, because the number turns on the opening, the ground, the power route, and in Lake Worth on where the code lets the gate stand and how tall it has to be. The quote form can frame a planning range, and the free measurement then turns it into an itemized written quote with leaf, operator, power, and ground work on separate lines. Staged approval is fine where a project needs splitting into parts, and each stage is quoted in writing before it starts.",
+          text: "No honest gate price can be given from a web page, because the number turns on the opening, the ground, the power route, and in Lake Worth on where the code lets the gate stand and how tall it has to be. The quote form can frame one price, and the free measurement then verifies the measurements for an itemized written quote with leaf, operator, power, and ground work on separate lines. Staged approval is fine where a project needs splitting into parts, and each stage is quoted in writing before it starts.",
         },
       ],
     },

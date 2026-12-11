@@ -718,7 +718,7 @@ export const argyleGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "No prices appear in this text, and that omission protects the reader. A compact leaf across a Waterbrook drive, paired leaves on a custom entrance, a sliding gate over gravel on acreage, and a hard working commercial installation are four unrelated builds wearing one label. Use the site calculator for a planning range, then let the free measurement produce the number that counts: itemized, written, tied to your ground.",
+          text: "No prices appear in this text, and that omission protects the reader. A compact leaf across a Waterbrook drive, paired leaves on a custom entrance, a sliding gate over gravel on acreage, and a hard working commercial installation are four unrelated builds wearing one label. Use the site calculator for one price, then let the free measurement verify the measurements at the same rate: the number that counts, itemized, written, tied to your ground.",
         },
       ],
     },

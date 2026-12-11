@@ -126,7 +126,7 @@ export const dallasGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: 'Five levers set the number. The opening itself: its width, and whether cars alone or trucks and trailers set it. The build: iron, wood on a steel frame, or pipe and steel for the working entries. The movement, swing or slide, which the slope and the swing room mostly decide for you. The operator class, matched to the gate\u2019s weight and how many cycles a day it will run. And the ground work: posts and footings set deep enough to hold alignment in clay that never stops moving. Two places hold this site\u2019s numbers, and page copy is not one of them: the calculator, which folds a gate allowance into a fence estimate for a planning range, and the written quote, where the visit converts your actual opening into an exact itemized figure.',
+          text: 'Five levers set the number. The opening itself: its width, and whether cars alone or trucks and trailers set it. The build: iron, wood on a steel frame, or pipe and steel for the working entries. The movement, swing or slide, which the slope and the swing room mostly decide for you. The operator class, matched to the gate\u2019s weight and how many cycles a day it will run. And the ground work: posts and footings set deep enough to hold alignment in clay that never stops moving. Two places hold this site\u2019s numbers, and page copy is not one of them: the calculator, which folds a gate allowance into a fence estimate for one price, and the written quote, where the visit converts your actual opening into an exact itemized figure.',
         },
         {
           type: 'links',
@@ -891,7 +891,7 @@ export const poolCodeGuide: SeoPage = {
         },
         {
           type: 'p',
-          text: 'Material choice interacts with the rules. The pool mesh fences built for exactly this job are a standing calculator material on this site, removable in sections for an open yard feel while standing as a code barrier when closed. Iron is the classic permanent answer, with the spacing of its pickets doing the code work. A wood privacy fence can serve as the barrier when its gate hardware and latch placement meet the city\u2019s spec. The calculator prices the footage in any of those materials for a planning range; the measurement visit confirms the code picture for your address before the written quote is built.',
+          text: 'Material choice interacts with the rules. The pool mesh fences built for exactly this job are a standing calculator material on this site, removable in sections for an open yard feel while standing as a code barrier when closed. Iron is the classic permanent answer, with the spacing of its pickets doing the code work. A wood privacy fence can serve as the barrier when its gate hardware and latch placement meet the city\u2019s spec. The calculator prices the footage in any of those materials for one price; the measurement visit confirms the code picture for your address before the written quote is built.',
         },
         {
           type: 'p',
@@ -997,7 +997,7 @@ export const gateCostGuide: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: 'Gate quotes confuse homeowners more than fence quotes do, because two gates that look identical from the street can be built from completely different machinery. A plain walk gate and an automated driveway gate are both \u201ca gate\u201d the way a bicycle and a pickup are both transportation. This guide separates the pieces every gate quote is actually made of, explains which levers move the number and which barely do, and shows you how to get an exact figure for your opening instead of a range off a page.',
+          text: 'Gate quotes confuse homeowners more than fence quotes do, because two gates that look identical from the street can be built from completely different machinery. A plain walk gate and an automated driveway gate are both \u201ca gate\u201d the way a bicycle and a pickup are both transportation. This guide separates the pieces every gate quote is actually made of, explains which levers move the number and which barely do, and shows you how to get an exact figure for your opening instead of a guess off a page.',
         },
         {
           type: 'p',
@@ -1066,7 +1066,7 @@ export const gateCostGuide: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: 'Run the estimate first if the gate comes with a fence: the calculator folds gates into the fence\u2019s planning range as their own line, which tells you the neighborhood of the number. For a gate on its own, an operator conversion, or anything commercial, the measurement is the path: describe the opening in the form, and your contractor will call within one business day to schedule your free measurement. He measures the opening, checks the slope and the existing posts, settles the power question, and the written quote prices the gate, the hardware, the operator, and the site work line by line. New gate installations are backed by a one-year workmanship warranty in writing.',
+          text: 'Run the estimate first if the gate comes with a fence: the calculator folds gates into the fence\u2019s price as their own line, which shows the gate\u2019s share of the number. For a gate on its own, an operator conversion, or anything commercial, the measurement is the path: describe the opening in the form, and your contractor will call within one business day to schedule your free measurement. He measures the opening, checks the slope and the existing posts, settles the power question, and the written quote prices the gate, the hardware, the operator, and the site work line by line. New gate installations are backed by a one-year workmanship warranty in writing.',
         },
         {
           type: 'links',

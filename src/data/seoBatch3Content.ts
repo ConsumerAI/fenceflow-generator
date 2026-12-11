@@ -932,7 +932,7 @@ export const metalCostGuide: SeoPage = {
         },
         {
           type: 'p',
-          text: 'It also has a head start the other guides on this site do not: the calculator here prices two of the family\u2019s main members directly. Iron and pipe are calculator materials, so your footage can produce a real planning range on this page before anybody visits. Aluminum, the family\u2019s light member, has its own guide on this site, and chain link, its working member, has one too. This page covers the structural core: iron and steel, in panels, in pipe, and in gates.',
+          text: 'It also has a head start the other guides on this site do not: the calculator here prices two of the family\u2019s main members directly. Iron and pipe are calculator materials, so your footage can produce one price before anybody visits. Aluminum, the family\u2019s light member, has its own guide on this site, and chain link, its working member, has one too. This page covers the structural core: iron and steel, in panels, in pipe, and in gates.',
         },
       ],
     },
@@ -1051,7 +1051,7 @@ export const metalCostGuide: SeoPage = {
           items: [
             {
               title: 'Run the calculator, then send the form.',
-              text: 'Iron and pipe price right here, so start with the planning range for your footage, then send the form so the real quote can be built at your fence line.',
+              text: 'Iron and pipe price right here, so start with one price for your footage, then send the form so the real quote can be built at your fence line.',
             },
             {
               title: 'Your contractor calls to schedule the measurement.',
@@ -1073,7 +1073,7 @@ export const metalCostGuide: SeoPage = {
           items: [
             {
               q: 'Is a metal fence more expensive than wood?',
-              a: 'Not automatically. Iron sits in the middle of the wood range on this site\u2019s own calculator: above pine, in cedar\u2019s neighborhood. Pipe runs its own math depending on rail count and finish. The lifetime comparison tilts further toward metal, because wood\u2019s stain and replacement schedule never stops billing. Run your footage in all three materials here and compare real ranges instead of reputations.',
+              a: 'Not automatically. Iron sits in the middle of the wood range on this site\u2019s own calculator: above pine, in cedar\u2019s neighborhood. Pipe runs its own math depending on rail count and finish. The lifetime comparison tilts further toward metal, because wood\u2019s stain and replacement schedule never stops billing. Run your footage in all three materials here and compare one price in each instead of reputations.',
             },
             {
               q: 'How long does a metal fence last?',

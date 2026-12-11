@@ -155,7 +155,7 @@ export const gatesHub: SeoPage = {
         },
         {
           type: "p",
-          text: "There are no prices on this page, on purpose. The calculator on this site gives you a planning range for the fence footage, with gates counted as their own line, and the measurement turns that range into an exact written number for the whole job.",
+          text: "There are no prices on this page, on purpose. The calculator on this site gives you one price for the fence footage, with gates counted as their own line. Your contractor verifies the measurements on site, at the same rate, for the written number for the whole job.",
         },
       ],
     },
@@ -515,7 +515,7 @@ export const woodCostGuide: SeoPage = {
   schemaService: {
     name: "Wood Fence Installation",
     description:
-      "Wood fence installation matching across Dallas Fort Worth. Run your footage through the calculator for a planning range, then send the form. Your contractor will call within one business day to schedule your free measurement. After he measures, you get a free, written, itemized quote and you decide.",
+      "Wood fence installation matching across Dallas Fort Worth. Run your footage through the calculator for one price, then send the form. Your contractor will call within one business day to schedule your free measurement. After he measures, you get a free, written, itemized quote and you decide.",
   },
   leadCity: "Dallas Fort Worth",
   showPartnerProof: true,
@@ -529,7 +529,7 @@ export const woodCostGuide: SeoPage = {
         },
         {
           type: "p",
-          text: "This guide lays out what actually sets a wood fence price: the species decision, the style decision, the posts nobody thinks about until a fence leans, and the footage that multiplies all of it. The calculator on this site prices cedar and pine directly, so by the end of this page you can have a planning range for your own yard in under a minute, and a path to the exact number after that.",
+          text: "This guide lays out what actually sets a wood fence price: the species decision, the style decision, the posts nobody thinks about until a fence leans, and the footage that multiplies all of it. The calculator on this site prices cedar and pine directly, so by the end of this page you can have one price for your own yard in under a minute, and a path to the written quote after that.",
         },
         {
           type: "cta",
@@ -649,10 +649,10 @@ export const woodCostGuide: SeoPage = {
           items: [
             {
               title: "Run the calculator.",
-              text: "Your footage, cedar or pine, and the range comes back in under a minute. No phone number needed for the estimate, and rough footage is fine.",
+              text: "Your footage, cedar or pine, and your price comes back in under a minute. No phone number needed for the estimate, and rough footage is fine.",
             },
             {
-              title: "Send the form when the range works.",
+              title: "Send the form when the price works.",
               text: "Your contractor will call within one business day to schedule your free measurement. He walks the line, checks the posts question against your actual ground, and settles style and gates with you in person.",
             },
             {
@@ -851,7 +851,7 @@ export const shermanGates: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "The levers are the same ones on the metroplex wide gates hub, wearing Sherman clothes. The width of the opening, and whether trucks and trailers set that width. The gate's build: iron, wood on steel, or pipe. The operator class the gate's weight and traffic demand. The power answer, wired from the house or solar at the entry, which on acreage can be the biggest single line on the page. And the posts and footings, set for clay on one side of town and sand on the other. Like the rest of this site, this page keeps its numbers in the calculator and the quote rather than in the copy: the calculator prices the fence footage with gates as their own line for a planning range, and the site visit turns the whole picture into an exact written number.",
+          text: "The levers are the same ones on the metroplex wide gates hub, wearing Sherman clothes. The width of the opening, and whether trucks and trailers set that width. The gate's build: iron, wood on steel, or pipe. The operator class the gate's weight and traffic demand. The power answer, wired from the house or solar at the entry, which on acreage can be the biggest single line on the page. And the posts and footings, set for clay on one side of town and sand on the other. Like the rest of this site, this page keeps its numbers in the calculator and the quote rather than in the copy: the calculator prices the fence footage with gates as their own line for one price, and the site visit verifies the measurements for the exact written number.",
         },
       ],
     },
@@ -974,7 +974,7 @@ export const nrhRepair: SeoPage = {
         },
         {
           type: "p",
-          text: "The fence repair cost guide on this site works that math in full, including how to hold a repair quote up against the calculator's new fence range for the same footage. The North Richland Hills wrinkle is the code line above: once you are replacing half the fence, the city is already treating your project as a new fence, so the honest comparison is a full replacement quote against a repair quote, both in writing, both free.",
+          text: "The fence repair cost guide on this site works that math in full, including how to hold a repair quote up against the calculator's one price for a new fence on the same footage. The North Richland Hills wrinkle is the code line above: once you are replacing half the fence, the city is already treating your project as a new fence, so the honest comparison is a full replacement quote against a repair quote, both in writing, both free.",
         },
         {
           type: "pull",

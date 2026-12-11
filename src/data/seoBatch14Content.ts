@@ -965,7 +965,7 @@ export const grandPrairieGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "This page carries no prices, deliberately. A 48 inch open iron front gate, a tall rear privacy gate, a wide slide gate on a lake side lot, and a commercial gate cycling all day are four different builds, and a single figure without a measurement would mislead every one of those buyers. Run the site calculator for a planning range, then take the free measurement and receive an itemized quote in writing.",
+          text: "This page carries no prices, deliberately. A 48 inch open iron front gate, a tall rear privacy gate, a wide slide gate on a lake side lot, and a commercial gate cycling all day are four different builds, and a single figure without a measurement would mislead every one of those buyers. Run the site calculator for one price, then take the free measurement and receive an itemized quote in writing.",
         },
       ],
     },

@@ -869,7 +869,7 @@ export const fortWorthGates: SeoPage = {
         },
         {
           type: 'p',
-          text: "No gate prices appear on this page, on purpose. Numbers live in two spots only: a planning range from the calculator, and an exact itemized figure in the written quote that follows the site visit.",
+          text: "No gate prices appear on this page, on purpose. Numbers live in two spots only: one price from the calculator, and an itemized figure in the written quote that follows the site visit.",
         },
       ],
     },
@@ -1264,7 +1264,7 @@ export const redOakRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Use the calculator on this site as the yardstick. Run your footage through it for a new fence range on the same yard, and hold the repair quote against that number. The repair cost guide and the repair or replace guide work that comparison in full. If the work lands on replacement, the warranty line applies there: every matched contractor backs the work with a one-year workmanship warranty in writing on new installations. Repairs are not warrantied as new work.",
+          text: "Use the calculator on this site as the yardstick. Run your footage through it for one price for a new fence on the same yard, and hold the repair quote against that number. The repair cost guide and the repair or replace guide work that comparison in full. If the work lands on replacement, the warranty line applies there: every matched contractor backs the work with a one-year workmanship warranty in writing on new installations. Repairs are not warrantied as new work.",
         },
         {
           type: 'links',
@@ -1522,7 +1522,7 @@ export const princetonRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "For the money test, price a brand new fence for the same yard with this site's calculator, then set that range beside your repair figure. The linked repair cost and repair or replace guides show the arithmetic in detail. One boundary matters if you do replace: written one-year workmanship coverage from every matched contractor attaches to that new installation, and to nothing shorter. A repair carries no such warranty.",
+          text: "For the money test, price a brand new fence for the same yard with this site's calculator, then set that price beside your repair figure. The linked repair cost and repair or replace guides show the arithmetic in detail. One boundary matters if you do replace: written one-year workmanship coverage from every matched contractor attaches to that new installation, and to nothing shorter. A repair carries no such warranty.",
         },
       ],
     },

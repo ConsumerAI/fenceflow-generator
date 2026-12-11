@@ -2246,7 +2246,7 @@ export const permitGuide: SeoPage = {
         },
         {
           "type": "p",
-          "text": "The path starts with the free online estimate on this page. Run your footage, pick a material, and get a planning range in about a minute, no phone number needed for the estimate itself. Send the form when you want the real number. Your contractor will call within one business day to schedule your free measurement, walk the line at your home, and hand you a free, written, itemized quote you can compare line by line. New installations are backed by a one year workmanship warranty in writing."
+          "text": "The path starts with the free online estimate on this page. Run your footage, pick a material, and get one price in about a minute, no phone number needed for the estimate itself. Send the form when you want it in writing. Your contractor will call within one business day to schedule your free measurement, walk the line at your home, and hand you a free, written, itemized quote you can compare line by line. New installations are backed by a one year workmanship warranty in writing."
         },
         {
           "type": "p",

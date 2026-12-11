@@ -45,7 +45,7 @@ Footage multiplies everything. Material, posts, concrete, and labor are all boug
 
 Walk the lines. Start at a corner, walk each run, and note turns, house tie ins, and gates. Measure each run separately and add them up. That total is what the calculator wants.
 
-If a tape is not practical, a phone map measurement gets you close enough for a planning range. Drop points along each line in a satellite view and let it add the distances.
+If a tape is not practical, a phone map measurement gets you close enough for one price. Drop points along each line in a satellite view and let it add the distances.
 
 This is why two yards on the same street price differently. One wraps a corner lot, has three gates, and needs a full tear out. The other is flat, has one gate, and starts cleared.
 
@@ -100,7 +100,7 @@ Rules vary as well. Height limits, permits, and association standards change by 
 ### Getting your number
 
 1. Measure your lines.: Walk each run, note the gates, add them up. A phone map measurement works too. Rough footage is enough.
-2. Run the calculator.: Pick a material, enter footage, get a planning range in about a minute. Try a second material on the same footage too.
+2. Run the calculator.: Pick a material, enter footage, get one price in about a minute. Try a second material on the same footage too.
 3. Send the form.: Say it plainly: replacement or new, material if you know it, gates, anything odd about the lot. All work welcome, any scale.
 4. Take the call and measurement.: Your contractor will call within one business day to schedule your free measurement. He walks the line and confirms what the calculator could not see.
 5. Decide off the written quote.: Itemized, each part on its own line. Every matched contractor backs the work with a one-year workmanship warranty in writing. If it works, schedule the build. If not, keep the quote.
@@ -124,13 +124,13 @@ Fence companies near me: The hub for every city and service covered. (https://fe
 ### Fence cost questions
 
 Q: Why will no one just give me one price for a new fence?
-A: A price without a measurement is a guess about a yard no one has seen. Footage, gates, tear out, and site conditions move the total too much. The calculator gives a planning range now.
+A: A price without a measurement is a guess about a yard no one has seen. Footage, gates, tear out, and site conditions move the total too much. The calculator gives one price now.
 
 Q: What is the cheapest way to fence a yard?
 A: Start with footage, since simplifying a line saves more than most material swaps. Pine is the budget wood, chain link the utility pick where privacy is not the point. Distrust savings taken on posts.
 
 Q: How do I measure my fence line without special tools?
-A: Use a satellite view on your phone, drop points at corners and gates, and let it total each run. Or walk it with a long tape. Either is close enough for a planning range.
+A: Use a satellite view on your phone, drop points at corners and gates, and let it total each run. Or walk it with a long tape. Either is close enough for one price.
 
 Q: Why did my neighbor pay less for what looks like the same fence?
 A: It may not be the same fence. Compare footage, posts, board grade, gates, and whether tear out and permits were included. Totals hide those differences. Itemized lines reveal them.
@@ -143,7 +143,7 @@ A: Often one or both, depending on your city, fence height, and neighborhood rul
 
 ### Start with your footage
 
-You do not need the whole job figured out. You need rough footage, a material you lean toward, and a written quote you can compare line by line. The calculator gives the range, the measurement gives the truth about your lot. Homes, businesses, ranches, and acreage are all welcome, and no job is too large to price properly.
+You do not need the whole job figured out. You need rough footage, a material you lean toward, and a written quote you can compare line by line. The calculator gives one price, and your contractor verifies the measurements on site, at the same rate. Homes, businesses, ranches, and acreage are all welcome, and no job is too large to price properly.
 
 Get my free fence quote
 Free. No obligation. Your contractor will call within one business day to schedule your free measurement.
@@ -211,7 +211,7 @@ Every fence reaches the point where repair money is better spent on a new fence,
 
 The working rule: repair when the damage is local. A storm hit, a gate post, one bad side where the rest of the line stands sound. Replace when the failure is general: posts going along the whole run, rails rotting where they meet the posts, a lean that comes back every spring no matter who straightens it.
 
-Price the two honestly against each other before you decide. The written repair quote is one side. The calculator on this site gives you the new fence range for the same footage in about half a minute, and it is the right yardstick to hold a repair quote against.
+Price the two honestly against each other before you decide. The written repair quote is one side. The calculator on this site gives you one price for a new fence on the same footage in about a minute, and it is the right yardstick to hold a repair quote against.
 
 Estimate a new fence instead
 Rough footage is fine. No phone number needed for the estimate.
@@ -286,7 +286,7 @@ Source: https://fencestexas.com/guides/wood-fence-cost
 
 Wood is the fence Dallas Fort Worth is built out of. Drive any established neighborhood in the metroplex and you are looking at wood: cedar in the newer subdivisions, pine where the budget ran the meeting, board-on-board anywhere two story homes look into each other's yards. What a wood fence costs is a question with a real answer, and unlike most fence questions, you can get most of the way to it yourself.
 
-This guide lays out what actually sets a wood fence price: the species decision, the style decision, the posts nobody thinks about until a fence leans, and the footage that multiplies all of it. The calculator on this site prices cedar and pine directly, so by the end of this page you can have a planning range for your own yard in under a minute, and a path to the exact number after that.
+This guide lays out what actually sets a wood fence price: the species decision, the style decision, the posts nobody thinks about until a fence leans, and the footage that multiplies all of it. The calculator on this site prices cedar and pine directly, so by the end of this page you can have one price for your own yard in under a minute, and a path to the written quote after that.
 
 Estimate my fence cost
 Rough footage is fine. No phone number needed for the estimate.
@@ -329,8 +329,8 @@ Fence companies near me: Start with your city and route the job to the contracto
 
 ### Getting your number
 
-1. Run the calculator.: Your footage, cedar or pine, and the range comes back in under a minute. No phone number needed for the estimate, and rough footage is fine.
-2. Send the form when the range works.: Your contractor will call within one business day to schedule your free measurement. He walks the line, checks the posts question against your actual ground, and settles style and gates with you in person.
+1. Run the calculator.: Your footage, cedar or pine, and your price comes back in under a minute. No phone number needed for the estimate, and rough footage is fine.
+2. Send the form when the price works.: Your contractor will call within one business day to schedule your free measurement. He walks the line, checks the posts question against your actual ground, and settles style and gates with you in person.
 3. Decide off the written quote.: Itemized, with tear-out, gates, and permit on their own lines, and every matched contractor backing the work with a one-year workmanship warranty in writing. If the number works, sign. If it does not, the paper is yours to keep, and nobody follows up to argue about it.
 
 ### Questions wood fence shoppers ask
@@ -643,7 +643,7 @@ Source: https://fencestexas.com/guides/metal-fence-cost
 
 Metal is the fence family people price when the fence is supposed to outlast the conversation. Ornamental iron across a front yard in Highland Park. Pipe fencing running a ranch line outside Decatur. Steel around a commercial yard in Irving. It is one family with very different members, and what a metal fence costs depends on which member you mean, how it is built, and how it is finished. This guide sorts the family out and walks the levers that set the number.
 
-It also has a head start the other guides on this site do not: the calculator here prices two of the family’s main members directly. Iron and pipe are calculator materials, so your footage can produce a real planning range on this page before anybody visits. Aluminum, the family’s light member, has its own guide on this site, and chain link, its working member, has one too. This page covers the structural core: iron and steel, in panels, in pipe, and in gates.
+It also has a head start the other guides on this site do not: the calculator here prices two of the family’s main members directly. Iron and pipe are calculator materials, so your footage can produce one price before anybody visits. Aluminum, the family’s light member, has its own guide on this site, and chain link, its working member, has one too. This page covers the structural core: iron and steel, in panels, in pipe, and in gates.
 
 ### The metal family, sorted
 
@@ -683,14 +683,14 @@ A guide that only sells is an ad. Metal is wrong where privacy is the point: pic
 
 ### How to get an exact metal number
 
-1. Run the calculator, then send the form.: Iron and pipe price right here, so start with the planning range for your footage, then send the form so the real quote can be built at your fence line.
+1. Run the calculator, then send the form.: Iron and pipe price right here, so start with one price for your footage, then send the form so the real quote can be built at your fence line.
 2. Your contractor calls to schedule the measurement.: Your contractor will call within one business day to schedule your free measurement. Spec, finish, gates, and ground all get settled standing at the actual run.
 3. Read the itemized quote and decide.: Panels or pipe, posts, finish, gates, tear-out, and any permit on their own lines, with the build spec named. Every matched contractor backs new installation work with a one-year workmanship warranty in writing. Sign what works, pass on what does not. The quote is free either way.
 
 ### Questions metal shoppers ask
 
 Q: Is a metal fence more expensive than wood?
-A: Not automatically. Iron sits in the middle of the wood range on this site’s own calculator: above pine, in cedar’s neighborhood. Pipe runs its own math depending on rail count and finish. The lifetime comparison tilts further toward metal, because wood’s stain and replacement schedule never stops billing. Run your footage in all three materials here and compare real ranges instead of reputations.
+A: Not automatically. Iron sits in the middle of the wood range on this site’s own calculator: above pine, in cedar’s neighborhood. Pipe runs its own math depending on rail count and finish. The lifetime comparison tilts further toward metal, because wood’s stain and replacement schedule never stops billing. Run your footage in all three materials here and compare one price in each instead of reputations.
 
 Q: How long does a metal fence last?
 A: Measured in decades when the spec and finish are honest. Steel does not rot, does not warp, and does not feed insects. Its lifespan is set by the finish holding back rust and by the posts holding their ground, in that order. The fences that fail early are almost always finish failures on thin tube, which is why the spec belongs in the written quote.
@@ -745,7 +745,7 @@ Board on board means the pickets overlap each other, so every seam is covered by
 
 ### The levers that set the price
 
-Footage is the master variable, and it multiplies everything else. Rough footage is fine for a planning range in the calculator. The free measurement is where the exact line gets walked.
+Footage is the master variable, and it multiplies everything else. Rough footage is fine for one price in the calculator. The free measurement is where the exact line gets walked.
 
 Height is the next lever. Six feet is the standard build, with standard board length and standard posts. Eight feet changes more than the view. The boards are longer, the posts need to be stronger, and in some places the taller fence starts a permit conversation the six foot fence does not.
 
@@ -782,8 +782,8 @@ Expect boards to move in the first summer. New wood shrinks as it dries, and on 
 
 ### Getting your number
 
-1. Run the calculator first.: Pick cedar or pine, enter your footage and gate count, and the planning range comes back for your yard. Because privacy is a style built in wood, choosing your wood is what prices the privacy build. Try the same footage in both woods if you are torn.
-2. Send the form when the range works.: Your contractor will call within one business day to schedule your free measurement. At the visit the line gets walked, ground and posts get judged, and height, style, and gates get settled.
+1. Run the calculator first.: Pick cedar or pine, enter your footage and gate count, and one price comes back for your yard. Because privacy is a style built in wood, choosing your wood is what prices the privacy build. Try the same footage in both woods if you are torn.
+2. Send the form when the price works.: Your contractor will call within one business day to schedule your free measurement. At the visit the line gets walked, ground and posts get judged, and height, style, and gates get settled.
 3. Decide off the written quote.: The exact number arrives as a written, itemized quote. Every matched contractor backs the work with a one-year workmanship warranty in writing for new installations.
 
 Wood fence cost guide: Cedar versus pine, board styles, and the levers that set a wood fence price. (https://fencestexas.com/guides/wood-fence-cost)
@@ -816,7 +816,7 @@ Free. No obligation. Your contractor will call within one business day to schedu
 
 ### The short version
 
-A privacy fence is a promise about sight lines, built in wood, priced by footage, height, material, style, posts, gates, tear out, and ground. The cost answers in stages: a planning range from the calculator, then the exact number from a free measurement and a written itemized quote, for a backyard, a side line, or a commercial enclosure at any scale.
+A privacy fence is a promise about sight lines, built in wood, priced by footage, height, material, style, posts, gates, tear out, and ground. The cost answers in stages: one price from the calculator, then the written itemized quote from a free measurement, with the measurements verified on site at the same rate, for a backyard, a side line, or a commercial enclosure at any scale.
 
 ### Privacy fences by city
 
@@ -840,7 +840,7 @@ Source: https://fencestexas.com/guides/cedar-fence-cost
 
 Cedar is the default premium fence wood in Dallas Fort Worth, and the material the calculator on this site lists first, as Cedar (Most Common). Homeowners often choose it before they know what it costs, then ask the fair question this page answers: what are you paying for, and what moves the number?
 
-This guide stays on the wood itself: why western red cedar carries a premium, how grade and cut change the material bill, why the posts matter more than the boards over time, and how cedar ages in a Texas yard. By the end you can pick cedar, enter your footage, and get a planning range for your own yard.
+This guide stays on the wood itself: why western red cedar carries a premium, how grade and cut change the material bill, why the posts matter more than the boards over time, and how cedar ages in a Texas yard. By the end you can pick cedar, enter your footage, and get one price for your own yard.
 
 Get my free fence quote
 Free. No obligation. Your contractor will call within one business day to schedule your free measurement.
@@ -865,7 +865,7 @@ A cedar quote is a lumber list before it is a price. Grade, thickness, and overl
 
 ### The levers that move your quote
 
-Footage is the lever everything else multiplies. A rough measurement is fine for the planning range, because the free measurement visit is where the real number gets set. Height is next. Six feet is the standard privacy height across the metroplex. Eight feet means longer boards, longer posts, and more material on every foot.
+Footage is the lever everything else multiplies. A rough measurement is fine for one price, because the free measurement visit is where your contractor verifies the measurements, at the same rate. Height is next. Six feet is the standard privacy height across the metroplex. Eight feet means longer boards, longer posts, and more material on every foot.
 
 Posts deserve their own paragraph, because in Dallas Fort Worth clay the post choice matters more than the board choice over the long life of the fence. Cedar fences here are very commonly built on steel posts, and that is not an upsell habit. Clay swells when wet and shrinks when dry, and it works on posts all year. Wood posts meet the ground at the exact point where rot starts. Steel posts remove that problem and hold their line through the clay cycle, so premium boards hang on a skeleton built to outlast them. Read the post line on a quote before the picket line.
 
@@ -890,8 +890,8 @@ Free. No obligation. Your contractor will call within one business day to schedu
 
 ### Getting your number
 
-1. Run the calculator with cedar selected.: Cedar is the default material, listed as Cedar (Most Common). Enter your footage, pick height and style, and the planning range comes back for your yard.
-2. Send the form when the range works.: Your contractor will call within one business day to schedule your free measurement. The line gets walked, and posts, gates, grade, and style get settled against your actual ground.
+1. Run the calculator with cedar selected.: Cedar is the default material, listed as Cedar (Most Common). Enter your footage, pick height and style, and one price comes back for your yard.
+2. Send the form when the price works.: Your contractor will call within one business day to schedule your free measurement. The line gets walked, and posts, gates, grade, and style get settled against your actual ground.
 3. Decide off the written quote.: The quote comes back itemized, with tear out, gates, and posts on their own lines. Every matched contractor backs the work with a one-year workmanship warranty in writing.
 
 Wood fence cost guide: The full wood picture: cedar, pine, styles, and posts. (https://fencestexas.com/guides/wood-fence-cost)
@@ -922,7 +922,7 @@ A: Yes. Cedar work is quoted the same way at any scale, residential and commerci
 
 ### The short version
 
-Cedar costs more because the wood does more: it resists rot and insects on its own, stays flat, and finishes well. Grade, style, posts, gates, and footage decide where your yard lands. Run the calculator with cedar selected for your planning range, then let the free measurement turn it into an itemized written quote.
+Cedar costs more because the wood does more: it resists rot and insects on its own, stays flat, and finishes well. Grade, style, posts, gates, and footage decide where your yard lands. Run the calculator with cedar selected for your price, then let the free measurement verify the measurements for an itemized written quote.
 
 ### Cedar fences by city
 
@@ -969,7 +969,7 @@ Iron is the fence a lot of Dallas Fort Worth does not get to choose, and once it
 
 ### Where iron sits on cost
 
-Pine is the budget wood, running about half of cedar per foot. Cedar sits at the top of the wood ladder. Iron sits between pine and cedar per foot. That surprises people both ways: iron feels like it should cost the most because it is metal, and like it should cost less because a see through run holds less material. The reality lands in the middle, and the levers below push a job toward one end of its range or the other.
+Pine is the budget wood, running about half of cedar per foot. Cedar sits at the top of the wood ladder. Iron sits between pine and cedar per foot. That surprises people both ways: iron feels like it should cost the most because it is metal, and like it should cost less because a see through run holds less material. The reality lands in the middle, and the levers below push a job's total one way or the other.
 
 Get my free fence quote
 Free. No obligation. Your contractor will call within one business day to schedule your free measurement.
@@ -1000,8 +1000,8 @@ The two look alike from the street, and the aluminum fence cost guide linked bel
 
 ### Getting your number
 
-1. Run the calculator.: Your footage in iron, and the planning range comes back fast. Rough footage is fine, and no phone number is needed for the estimate itself.
-2. Send the form when the range works.: Your contractor will call within one business day to schedule your free measurement. He walks the line, checks slope, walls, and gates, and confirms any city or HOA iron requirement.
+1. Run the calculator.: Your footage in iron, and one price comes back fast. Rough footage is fine, and no phone number is needed for the estimate itself.
+2. Send the form when the price works.: Your contractor will call within one business day to schedule your free measurement. He walks the line, checks slope, walls, and gates, and confirms any city or HOA iron requirement.
 3. Decide off the written quote.: Itemized, with panels or custom work, posts, gates, and tear out on their own lines. Every matched contractor backs the work with a one-year workmanship warranty in writing. If the number works, sign. If it does not, the paper is yours to keep.
 
 Get my free fence quote
@@ -1025,7 +1025,7 @@ Q: Do panels or custom welded work cost more?
 A: Custom welded in place work generally costs more, because the fence is fabricated at your line to fit your slope, angles, and wall tops exactly. Prebuilt panels are the more efficient build and suit most straight, level runs and pool enclosures.
 
 Q: How does iron compare to cedar and pine on price?
-A: Iron sits between them per foot. Pine runs about half of cedar, and iron lands in the middle. Style, height, gates, and fabrication move an iron job within its own range. The calculator prices all three against your same footage.
+A: Iron sits between them per foot. Pine runs about half of cedar, and iron lands in the middle. Style, height, gates, and fabrication move an iron job's total. The calculator prices all three against your same footage.
 
 Q: Will my iron fence rust?
 A: It can, and an honest guide should say so. Powder coat is the rust defense, and rust tends to start at the ground line, at welds, and where the coating gets chipped. Caught early, it is a small touch up. Galvanized steel costs more up front and pushes rust years further out.
@@ -1035,7 +1035,7 @@ A: Yes. Long iron runs on commercial properties, acreage lines, and HOA common a
 
 ### The short version
 
-Iron keeps pools visible, satisfies the iron rules covering so many back lines and front yards, and holds its line in Texas heat without rotting or warping. Its price sits between pine and cedar, set by footage, height, style, fabrication, posts, and gates, and its one real demand is respect for the finish that keeps rust away. Run your footage through the calculator, and if the range works, get the free measurement and itemized quote. Residential or commercial, short pool line or long run, the quote is free.
+Iron keeps pools visible, satisfies the iron rules covering so many back lines and front yards, and holds its line in Texas heat without rotting or warping. Its price sits between pine and cedar, set by footage, height, style, fabrication, posts, and gates, and its one real demand is respect for the finish that keeps rust away. Run your footage through the calculator, and if the price works, get the free measurement and itemized quote. Residential or commercial, short pool line or long run, the quote is free.
 
 ### Iron fences by city
 
@@ -1087,6 +1087,7 @@ Dallas requires a fence permit for a fence over 4 feet tall in a front yard, ove
 The application runs on a site plan that has to show easements, alleys, fire lanes, and visibility triangles, and fencing inside an easement takes written permission from the utility. Highland Park and University Park are separate municipalities with their own rules; Dallas code does not follow a Dallas mailing address into those cities.
 
 Fences in Dallas: Fence installation and replacement in Dallas, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/dallas)
+Dallas fence permit page: The full Dallas permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/dallas/fence-permits)
 
 ### Allen fence permit rules
 
@@ -1095,6 +1096,7 @@ Allen treats fences as a listed permit type, applied for through the city Citize
 Where Allen really stands out is upkeep, because its Code Compliance page writes the maintenance standard in numbers. A fence may not lean more than twelve inches out of vertical measured at the top. Broken or missing parts totaling twenty square feet have to be repaired or replaced. A fence likely to fall has to be repaired, replaced, or removed, and no fence may be propped up with external bracing. On pools, the city documents agree that gates must be self closing and self latching; they do not agree with each other on the barrier height, so this guide states no Allen pool height and neither should anyone else without checking the current documents.
 
 Fences in Allen: Fences in Allen: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/allen)
+Allen fence permit page: The full Allen permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/allen/fence-permits)
 
 ### Alvarado fence permit rules
 
@@ -1103,6 +1105,7 @@ Alvarado publishes its own Fence Permit Application through the Community Develo
 The form carries one placement rule worth planning around: structures may not encroach into easements. If your back line runs along a drainage or utility easement, the site plan is where that conversation happens, before posts are bought.
 
 Fences in Alvarado: Planning a fence in Alvarado? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/alvarado)
+Alvarado fence permit page: The full Alvarado permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/alvarado/fence-permits)
 
 ### Anna fence permit rules
 
@@ -1111,6 +1114,7 @@ Anna requires a fence permit before a fence is built, and the city application a
 Side and rear residential fences in Anna run from a minimum of 6 feet to no taller than 8 feet, measured from average lot grade, and corner lot and alley fences must be tapered for clear visibility. One local relief: the city does not enforce which side of the fence faces out, and it does not enforce stain color or style.
 
 Fences in Anna: Fence work in Anna of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/anna)
+Anna fence permit page: The full Anna permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/anna/fence-permits)
 
 ### Arlington fence permit rules
 
@@ -1119,6 +1123,7 @@ Arlington works on a replacement threshold. A fence permit is required when more
 Height is capped at 8 feet, measured from the highest adjacent grade within ten feet of the fence. Front yards are a different world: no taller than 4 feet, ornamental metal railing at least 75 percent transparent, and no wood pickets or solid fences at all. A fence next to a public street shows its smooth side to the street, and new chain link is not a permitted privacy material, though an existing chain link fence may be replaced with chain link or an approved material.
 
 Fences in Arlington: Fence installation and replacement in Arlington, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/arlington)
+Arlington fence permit page: The full Arlington permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/arlington/fence-permits)
 
 ### Aubrey fence permit rules
 
@@ -1127,6 +1132,7 @@ Aubrey routes fence work through Development Services on a combined application 
 The maintenance code is specific. Fences must stay structurally sound and in good repair, may not lean more than ten degrees out of vertical, and damaged or missing components totaling twenty square feet or more must be repaired or replaced. Pool enclosures may have no opening greater than four inches.
 
 Fences in Aubrey: Fences in Aubrey: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/aubrey)
+Aubrey fence permit page: The full Aubrey permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/aubrey/fence-permits)
 
 ### Azle fence permit rules
 
@@ -1135,6 +1141,7 @@ Azle is the metroplex exception that proves the permit rule. Its fence article l
 Front yard fences on residential lots may be built only up to four feet tall, at least 50 percent open, outside the visibility triangle. No fence may be built into, across, or within a recorded drainage easement without city council approval, owners must keep fences in good repair and sound structural condition, and materials not manufactured as fencing, plywood and corrugated steel panels are the named examples, are not allowed.
 
 Fences in Azle: Planning a fence in Azle? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/azle)
+Azle fence permit page: The full Azle permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/azle/fence-permits)
 
 ### Bedford fence permit rules
 
@@ -1143,6 +1150,7 @@ Bedford states its trigger in the city newsletter, in the Code Tip of the Month:
 Applications run online through the city OpenGov portal, and the city publishes a Fence Permit Application, a Fence Information handout, and fence illustrations alongside it. A fence application and plan review come before installation, not after.
 
 Fences in Bedford: Fence work in Bedford of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/bedford)
+Bedford fence permit page: The full Bedford permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/bedford/fence-permits)
 
 ### Benbrook fence permit rules
 
@@ -1151,6 +1159,7 @@ Benbrook puts its rule in the city newsletter in plain words: a city fence permi
 Site plans must be submitted with the application, and constructed fences need to be inspected. The permit rule covers commercial work on the same terms as residential work.
 
 Fences in Benbrook: Fence installation and replacement in Benbrook, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/benbrook)
+Benbrook fence permit page: The full Benbrook permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/benbrook/fence-permits)
 
 ### Carrollton fence permit rules
 
@@ -1159,6 +1168,7 @@ Carrollton counts linear feet. A fence permit is required for any new fence over
 A site plan showing the proposed fence location goes with the application through the CityServe Portal, and an inspection is required on completion. One caution the city states itself: skipping the permit threshold is not permission to obstruct drainage or visibility easements, and no fence belongs in a drainage easement or a visibility, access, or maintenance easement unless the city authorizes it.
 
 Fences in Carrollton: Fences in Carrollton: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/carrollton)
+Carrollton fence permit page: The full Carrollton permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/carrollton/fence-permits)
 
 ### Cedar Hill fence permit rules
 
@@ -1167,6 +1177,7 @@ Cedar Hill code starts from a broad base: a person wishing to construct a new fe
 Behind the front facade of the main structure, no fence or wall may exceed eight feet. In front of a single family or townhouse structure, fences are barred with one exception: decorative fences up to four feet are permitted in front yards, and chain link, woven wire mesh, vinyl mesh, and metal panel do not count as decorative. Gates designed for vehicles must sit at least twenty feet back from the property line or right of way line, alleys excepted.
 
 Fences in Cedar Hill: Planning a fence in Cedar Hill? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/cedar-hill)
+Cedar Hill fence permit page: The full Cedar Hill permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/cedar-hill/fence-permits)
 
 ### Celina fence permit rules
 
@@ -1175,6 +1186,7 @@ Celina permits fence work broadly: all fence construction, alterations, addition
 The maximum residential height is eight feet. Front yard fences are allowed only up to thirty six inches and must be split rail, wrought iron, picket, or decorative masonry, generally fifty percent open. Submittals include the permit application, an association approval letter where one applies, and a survey or plot plan, filed through MYGOV. A footing inspection is required when posts are added or replaced, a final inspection is required for every fence project within five business days of completion, and every installer must register with the city as a general contractor.
 
 Fences in Celina: Fence work in Celina of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/celina)
+Celina fence permit page: The full Celina permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/celina/fence-permits)
 
 ### Cleburne fence permit rules
 
@@ -1183,6 +1195,7 @@ Cleburne draws its permit line by height. A building permit is required for fenc
 Front yards carry their own standard regardless of material: at least 50 percent transparency. A front yard fence is limited to three feet at the property line, and may reach four feet only where every portion above three feet sits outside the sight visibility triangle. Fences must sit entirely within private property or along mutual property lines and may not encroach on rights of way.
 
 Fences in Cleburne: Fence installation and replacement in Cleburne, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/cleburne)
+Cleburne fence permit page: The full Cleburne permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/cleburne/fence-permits)
 
 ### Colleyville fence permit rules
 
@@ -1191,6 +1204,7 @@ Colleyville requires a fence permit before erecting a fence, or any part of a fe
 No fence in a residential district may exceed eight feet above ground level at the fence line. Beyond the front facade of the house, no fence or freestanding wall over thirty inches tall, and none more than 25 percent opaque, may be built. A twenty five foot visibility triangle must stay clear at street intersections.
 
 Fences in Colleyville: Fences in Colleyville: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/colleyville)
+Colleyville fence permit page: The full Colleyville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/colleyville/fence-permits)
 
 ### Coppell fence permit rules
 
@@ -1199,6 +1213,7 @@ Coppell lists five permit triggers: the fence is new, its height, location, or m
 Coppell allows the tallest standard backyard fence in this guide: nine feet maximum, measured from the ground on the inside of the fence. Fences are not allowed in front yards, floodplains, floodways, or drainage easements. Metal posts are required, set in concrete piers, and the typical inspection pair is a pier inspection and a final fence inspection. Chain link, barbed wire, and sheet metal are prohibited materials, and all contractors must be registered with the city.
 
 Fences in Coppell: Planning a fence in Coppell? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/coppell)
+Coppell fence permit page: The full Coppell permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/coppell/fence-permits)
 
 ### Crowley fence permit rules
 
@@ -1207,6 +1222,7 @@ Crowley runs fence permitting through its Community Development Department, with
 The mirror image sits in the same structure. Replacing an existing fence with the same type, in the same location, at less than half of the fence, is the category the ordinance treats as no charge work. Half the fence, same materials, same place: that is the Crowley line between a repair and a project.
 
 Fences in Crowley: Fence work in Crowley of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/crowley)
+Crowley fence permit page: The full Crowley permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/crowley/fence-permits)
 
 ### Decatur fence permit rules
 
@@ -1215,6 +1231,7 @@ Decatur issues fence permits, and its adopted fee schedule lists residential fen
 No fence or wall is permitted within the required front yard of a single family lot adjacent to a public street, and no residential fence may sit closer than fifteen feet to a public street, with an exception for continuous corner lots where the fence may run to the side property line. On a corner lot with a second street frontage, a six foot fence needs a ten foot setback from the property line, and building it at the line takes a variance; the city denied a fence permit application on exactly that location question in a 2026 case.
 
 Fences in Decatur: Fence installation and replacement in Decatur, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/decatur)
+Decatur fence permit page: The full Decatur permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/decatur/fence-permits)
 
 ### Denton fence permit rules
 
@@ -1223,6 +1240,7 @@ Denton requires a fence permit application, with plan submittal through eTRAKiT 
 The maximum allowed fence height is eight feet, and no fence higher than forty eight inches may be built within the required front yard setback. A fence twenty four inches or higher along a property line may not be built within a twenty five foot visibility triangle where two streets intersect. Barbed wire, razor wire, and electrified fences are not permitted in residential areas, structural posts and framing members must face the interior of the lot, and the governing rules sit in Section 7.7.8 of the Denton Development Code.
 
 Fences in Denton: Fences in Denton: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/denton)
+Denton fence permit page: The full Denton permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/denton/fence-permits)
 
 ### DeSoto fence permit rules
 
@@ -1231,6 +1249,7 @@ DeSoto requires a permit from the building official before a fence is constructe
 The maximum height in any residentially zoned district is eight feet, and no fence may extend further than the front building line of a house on a platted residential lot, except in the single family estate and agriculture districts, where a fence may reach the front property line. DeSoto writes its wood stockade construction into the code itself: steel vertical posts, three horizontal stringers, nonrusting and noncorrosive fasteners, and posts and rails on the inside of the fence. A fence may not lean more than ten degrees out of perpendicular, and broken, loose, or missing parts must be repaired with comparable materials.
 
 Fences in DeSoto: Planning a fence in DeSoto? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/desoto)
+DeSoto fence permit page: The full DeSoto permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/desoto/fence-permits)
 
 ### Duncanville fence permit rules
 
@@ -1239,6 +1258,7 @@ Duncanville requires a permit to build or replace a fence, and defines the repai
 Permits are valid for six months from issue, with an extension available from the Building Official. Retaining walls over four feet in height, measured from the bottom of the footing to the top of the wall, require a permit as well, and the city directs homeowners to check their association deed restrictions for requirements the city does not administer.
 
 Fences in Duncanville: Fence work in Duncanville of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/duncanville)
+Duncanville fence permit page: The full Duncanville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/duncanville/fence-permits)
 
 ### Ennis fence permit rules
 
@@ -1247,6 +1267,7 @@ Ennis is the simplest entry in this guide, and one of the most useful. The city 
 No permit does not mean no oversight. The same city answer says the fence must be inspected by the building inspections department. The paperwork disappears in Ennis; the inspection does not.
 
 Fences in Ennis: Fence installation and replacement in Ennis, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/ennis)
+Ennis fence permit page: The full Ennis permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/ennis/fence-permits)
 
 ### Euless fence permit rules
 
@@ -1255,6 +1276,7 @@ Euless requires a fence permit before erecting a fence, or any part of a fence o
 No fence in a residential district may exceed eight feet above ground level at the fence line. In the required front yard of a one or two family lot under half an acre, no fence or freestanding wall over thirty six inches may extend in, and a twenty five foot visibility triangle at street intersections must stay clear. Barbed wire and electrically charged fences are prohibited.
 
 Fences in Euless: Fences in Euless: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/euless)
+Euless fence permit page: The full Euless permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/euless/fence-permits)
 
 ### Everman fence permit rules
 
@@ -1263,6 +1285,7 @@ Everman states its rule on the city site in one sentence: you do need a permit f
 That makes Everman a clean city to plan in: fix what stands and the city stays out of it, change what stands or add new fence and the permit comes first. Fence disrepair, separately, is one of the code violations the city says it enforces most, alongside unpermitted structures.
 
 Fences in Everman: Planning a fence in Everman? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/everman)
+Everman fence permit page: The full Everman permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/everman/fence-permits)
 
 ### Fairview fence permit rules
 
@@ -1271,6 +1294,7 @@ Fairview requires a fence permit, and its application form requires a plat with 
 Fairview fence design is the outlier in the northern suburbs. Town regulations limit backyard fencing to a maximum of six feet in height and require fences to be fifty percent see through, so a solid privacy fence is not the default product here. Front yard fences are limited to four feet. A taller or more solid design is a variance request to the Zoning Board of Adjustment, as in the town's own 2026 staff report on an eight foot privacy fence request.
 
 Fences in Fairview: Fence work in Fairview of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/fairview)
+Fairview fence permit page: The full Fairview permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/fairview/fence-permits)
 
 ### Farmers Branch fence permit rules
 
@@ -1279,6 +1303,7 @@ Farmers Branch requires a permit to construct any type of fence or retaining wal
 No fence may be built in any front yard. The maximum height is eight feet six inches in any rear or side yard, measured from the interior adjacent finished grade to the highest portion of the fence. Every residential fence needs at least one gate no less than three feet wide in a portion next to a public right of way, and where a utility easement sits inside the fenced area, a gate must provide access to that easement too.
 
 Fences in Farmers Branch: Fence installation and replacement in Farmers Branch, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/farmers-branch)
+Farmers Branch fence permit page: The full Farmers Branch permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/farmers-branch/fence-permits)
 
 ### Flower Mound fence permit rules
 
@@ -1287,6 +1312,7 @@ Flower Mound starts from one of the widest permit bases in this guide: all new f
 Applications run through eTRAKiT with a site plan, work must start within forty five days of issuance, and a final inspection must happen within sixty days. In the required front yard no fence or wall may stand over four feet above adjacent grade; rear and side yard fencing caps at eight feet. Lots next to a dedicated park, trail, or open space take wrought iron or tubular steel fences, minimum four feet tall, so the open land stays visible from the yard.
 
 Fences in Flower Mound: Fences in Flower Mound: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/flower-mound)
+Flower Mound fence permit page: The full Flower Mound permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/flower-mound/fence-permits)
 
 ### Forest Hill fence permit rules
 
@@ -1295,6 +1321,7 @@ Forest Hill writes its fence construction standards directly into Section 9.02.1
 In the required front yard, no fence or structure over four feet above the average grade of the yard may be built or maintained. Decorative ornamental iron up to six feet is allowed only on lots over one acre, between the front building line and the front property line, and any front fence must keep at least seventy five percent visibility. No structure, fence, or gate may be built in an easement, and upkeep is codified: fences must be maintained to the article at all times and may not lean more than twenty percent out of vertical alignment.
 
 Fences in Forest Hill: Planning a fence in Forest Hill? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/forest-hill)
+Forest Hill fence permit page: The full Forest Hill permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/forest-hill/fence-permits)
 
 ### Forney fence permit rules
 
@@ -1303,6 +1330,7 @@ Forney requires a building permit before constructing a fence over two feet in h
 Rear yard and alley line fences may reach eight feet. In the front yard, no fence over four feet may stand between the front building line and the parkway, and a front fence without at least fifty percent through vision is prohibited. Side yards allow eight feet up to the building line, with lower limits on certain corner lots. No fence may be built on or protrude over any easement, right of way, or city or public utility property.
 
 Fences in Forney: Fence work in Forney of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/forney)
+Forney fence permit page: The full Forney permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/forney/fence-permits)
 
 ### Frisco fence permit rules
 
@@ -1311,6 +1339,7 @@ Frisco requires a fence permit prior to construction of new and replacement fenc
 Frisco signature rule is in the posts. All vertical posts on fences over four feet must be galvanized steel, at least two and three eighths inches in diameter, set in an eight inch diameter concrete footing. Under seven feet, posts may be spaced up to eight feet on center with footings at least twenty four inches deep; at seven feet or taller, spacing tightens to six feet on center and footings deepen to at least thirty six inches. Wood must be stained, pressure treated, painted, or sealed, and sections running parallel to a street keep exposed posts and rails on the inside of the lot.
 
 Fences in Frisco: Fence installation and replacement in Frisco, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/frisco)
+Frisco fence permit page: The full Frisco permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/frisco/fence-permits)
 
 ### Garland fence permit rules
 
@@ -1319,6 +1348,7 @@ Garland starts from the broadest simple statement in this guide: generally, a pe
 No fence on residential property may stand higher than eight feet, measured from the top of the fence to the nearest grade on the applicant side, and masonry fences four feet or more in height must be engineered. The application needs a site plan showing property lines, structures, fence location, gates, easements, an alley if there is one, and a pool if there is one. Visibility triangles stay clear twenty five feet from a street and alley intersection and forty five feet from a two street intersection, and a fence inside a utility or maintenance easement must be built with metal posts and removable sections.
 
 Fences in Garland: Fences in Garland: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/garland)
+Garland fence permit page: The full Garland permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/garland/fence-permits)
 
 ### Glenn Heights fence permit rules
 
@@ -1327,6 +1357,7 @@ Glenn Heights answers the permit question in its own permitting FAQ: permits and
 That threshold makes Glenn Heights one of the more generous repair cities in the southern metroplex. A storm damaged section under the line is a repair; a full side replacement crosses it and becomes permitted work with an inspection at the end.
 
 Fences in Glenn Heights: Planning a fence in Glenn Heights? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/glenn-heights)
+Glenn Heights fence permit page: The full Glenn Heights permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/glenn-heights/fence-permits)
 
 ### Grand Prairie fence permit rules
 
@@ -1335,6 +1366,7 @@ Grand Prairie requires an approved permit from the Building Inspections Division
 The submittal is a real package: a dimensioned site plan, typically the survey from the home sale, showing property lines, easements, roadways and drives, and existing and proposed structures, plus an architectural and structural plan that complies with the Unified Development Code, and a fence may not block or impede drainage. On height, no fence along the front street property line, or between the required front yard setback and that line, may exceed thirty six inches, though a transparent fence, wrought iron, chain link, rail, or picket at least half open, may reach forty eight inches in the front yard. Everywhere else on the property the cap is eight feet, and corner lots keep a thirty foot visibility triangle clear at intersections.
 
 Fences in Grand Prairie: Fence work in Grand Prairie of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/grand-prairie)
+Grand Prairie fence permit page: The full Grand Prairie permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/grand-prairie/fence-permits)
 
 ### Granbury fence permit rules
 
@@ -1343,6 +1375,7 @@ Granbury fence permit application states the base rule without hedging: all fenc
 Two Granbury wrinkles deserve a plan. Fences over six feet require engineered plans. And inside the Historic Preservation Overlay, no fence work visible from a public right of way may proceed without a Certificate of Appropriateness from the Historic Preservation Commission; the historic guidelines allow decorative front yard fences no higher than forty eight inches and require a twenty five foot visibility triangle.
 
 Fences in Granbury: Fence installation and replacement in Granbury, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/granbury)
+Granbury fence permit page: The full Granbury permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/granbury/fence-permits)
 
 ### Grapevine fence permit rules
 
@@ -1351,6 +1384,7 @@ Grapevine fence ordinance is one of the oldest in this guide, carried in Chapter
 Rear yard and side yard fences cap at eight feet. In the front yard, fences must be thirty six inches or less and at least fifty percent through vision, with a noted exception for very large R-20 lots, over fifty thousand square feet, which may go to forty eight inches in the same open style. Contractor claims of a lower Grapevine standard circulate; the ordinance text is what the city applies.
 
 Fences in Grapevine: Fences in Grapevine: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/grapevine)
+Grapevine fence permit page: The full Grapevine permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/grapevine/fence-permits)
 
 ### Greenville fence permit rules
 
@@ -1359,6 +1393,7 @@ Greenville Fence and Retaining Wall Permit Packet draws the permit line with fou
 Metal fence posts are required, with pier holes at least eighteen inches deep and six inches in diameter, and the fence cannot interfere with drainage. The maximum height in the rear yard is eight feet. Front yard fences top out at forty eight inches and must be at least fifty percent open. Pool and spa fences are subject to the pool barrier requirements and require inspection.
 
 Fences in Greenville: Planning a fence in Greenville? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/greenville)
+Greenville fence permit page: The full Greenville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/greenville/fence-permits)
 
 ### Haltom City fence permit rules
 
@@ -1367,6 +1402,7 @@ Haltom City requires a permit from the building official before erecting a fence
 Residential privacy and security enclosures cap at six feet, decorative fences at four feet with no more than half the surface solid, and residential subdivision enclosures at eight feet. A completed fence must be inspected, and the building official issues a card of acceptance if it complies or rejects it if it does not.
 
 Fences in Haltom City: Fence work in Haltom City of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/haltom-city)
+Haltom City fence permit page: The full Haltom City permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/haltom-city/fence-permits)
 
 ### Heath fence permit rules
 
@@ -1375,6 +1411,7 @@ Heath runs fence work through a city permit application filed at City Hall, and 
 Front yard fences must be ornamental wrought iron or tubular steel with an average transparency of seventy five percent open area, and lakefront fences carry the same openness rule to protect lake views, though a privacy fence is allowed on a lakefront lot when it sits more than thirty five feet from the rear property line and entirely behind the house. No fence may sit in a sight triangle or protrude over a property line, parallel fencing on a single lot is banned, and driveway gates must be offset at least thirty feet from street pavement.
 
 Fences in Heath: Fence installation and replacement in Heath, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/heath)
+Heath fence permit page: The full Heath permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/heath/fence-permits)
 
 ### Hurst fence permit rules
 
@@ -1383,6 +1420,7 @@ Hurst requires a permit to erect or construct any fence or wall in the city. The
 The city fence building permit application covers new, replacement, and repair work, and asks for material, height, and total linear feet. The submittal requires legible detailed plans and a survey or lot drawing showing all structures, flatwork, and easements, the fence location marked, and the location and swing direction of every gate. The application states its signature rule in capitals: metal fence posts are required for new or replacement fences. Retaining walls over four feet on the application must be sealed by a Texas Registered Professional Engineer.
 
 Fences in Hurst: Fences in Hurst: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/hurst)
+Hurst fence permit page: The full Hurst permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/hurst/fence-permits)
 
 ### Hutchins fence permit rules
 
@@ -1391,6 +1429,7 @@ Hutchins Article 3.13 sets a low permit trigger: no fence shall be constructed o
 No fence may exceed eight feet above natural grade. In residential districts, a front yard fence may not exceed four feet above grade, may only be placed along and parallel to the side property line, and must carry at least six square inches of openings in any given square foot of surface, an openness requirement that rules out a solid front fence. Maintenance is codified too: a fence may not lean so that its axis is more than twenty degrees out of perpendicular alignment with its base.
 
 Fences in Hutchins: Planning a fence in Hutchins? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/hutchins)
+Hutchins fence permit page: The full Hutchins permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/hutchins/fence-permits)
 
 ### Irving fence permit rules
 
@@ -1399,6 +1438,7 @@ Irving requires a permit for any new fence or replacement fence. If a contractor
 In the front yard it is unlawful to build a fence that exceeds forty eight inches or allows less than fifty percent through visibility. Rear and side yards allow up to eight feet in a residential district and ten feet in a non residential district. Metal posts must be used on new or replacement wood fences, a gate or other opening at least three feet wide is required, and any masonry fence over four feet needs a design by a registered engineer or registered architect. Pool, hot tub, and spa enclosures must comply with the building code and Chapter 36 of the city code.
 
 Fences in Irving: Fence work in Irving of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/irving)
+Irving fence permit page: The full Irving permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/irving/fence-permits)
 
 ### Joshua fence permit rules
 
@@ -1407,6 +1447,7 @@ Joshua height limit has a story the ordinance tells itself. In 2020 the city cou
 The city requires a permit before building a fence. The application is the city building permit application with fence as the project type, filed with a plot plan showing the enclosure, easements, setback lines, and visibility triangles, submitted to Permits and Inspections. Fences may be erected on the rear lot line unless they encroach on easements that require access, such as a service alley, and may run on the side lot lines of an interior lot.
 
 Fences in Joshua: Fence installation and replacement in Joshua, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/joshua)
+Joshua fence permit page: The full Joshua permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/joshua/fence-permits)
 
 ### Justin fence permit rules
 
@@ -1415,6 +1456,7 @@ Justin publishes a Residential Fence Submittal Guide: all permit applications go
 The guide defines a replacement fence with a precision worth quoting in plain terms: removing an existing fence and installing a new one in its exact location, with the same materials and the same height, where the work covers fifty one percent or more of the total length. City code adds the placement rules: no fence on or protruding over a city or public right of way, nothing inside the twenty five by twenty five foot visibility triangle, and fence sections parallel to a public street or park face their finished side outward.
 
 Fences in Justin: Fences in Justin: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/justin)
+Justin fence permit page: The full Justin permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/justin/fence-permits)
 
 ### Kaufman fence permit rules
 
@@ -1423,6 +1465,7 @@ Kaufman Residential Fence Review Checklist, submitted with a building permit app
 No residential fence may sit closer than twenty feet to a public street except on continuous corner lots, and vehicle gates must be set back at least twenty feet from the property line. Pool fences must comply with the Standard Swimming Pool Code, and submittals include a survey showing property lines with the fence location marked, plus contractor registration.
 
 Fences in Kaufman: Planning a fence in Kaufman? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/kaufman)
+Kaufman fence permit page: The full Kaufman permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/kaufman/fence-permits)
 
 ### Keller fence permit rules
 
@@ -1431,6 +1474,7 @@ Keller draws the lowest linear foot trigger in this guide. All new fences, and r
 Two more Keller rules shape designs. When sixty percent or more of a legal non conforming fence is replaced, the whole fence must adhere to current code. And every property adjacent to a park, trail, open space or common space area, a drainage easement, or a drainage way must fence in wrought iron or tubular steel, not wood. Wood fencing next to a street or alley shows its smooth side out with hardware facing inside. Keller publishes no general maximum residential height, so this guide states none. Pool fences must be at least four feet tall, with self closing, self latching gates and no gaps greater than four inches.
 
 Fences in Keller: Fence work in Keller of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/keller)
+Keller fence permit page: The full Keller permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/keller/fence-permits)
 
 ### Lake Dallas fence permit rules
 
@@ -1439,6 +1483,7 @@ Lake Dallas requires a permit for all fences being built, altered, repaired, or 
 Height in Lake Dallas depends on the zoning district, which makes it the entry in this guide where a zoning map matters most. Fences may not exceed six feet in the R-14000 and R-1-4000A zones, and may reach eight feet in the R-16000, R-1-7200, and R-1-10000 zones. Front yard fences may not exceed three feet, except chain link, which may reach four feet, and no front yard fence may be built of solid material. Allowed materials are wood, chain link, wrought iron, and PVC, and every fence must be maintained in a safe and aesthetically pleasing condition.
 
 Fences in Lake Dallas: Fence installation and replacement in Lake Dallas, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/lake-dallas)
+Lake Dallas fence permit page: The full Lake Dallas permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/lake-dallas/fence-permits)
 
 ### Lake Worth fence permit rules
 
@@ -1447,6 +1492,7 @@ Lake Worth fence rules sit in Code Article 3.12, and the permit rule has two hal
 In residential districts the height band runs both ways: maximum eight feet, minimum four feet. Corner lots keep clear the triangular area formed twenty five feet from the intersection of a street and an alley, or forty five feet from the intersection of two streets. Every new or materially rebuilt fence is subject to city inspection at any time, and work without a permit can be red tagged.
 
 Fences in Lake Worth: Fences in Lake Worth: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/lake-worth)
+Lake Worth fence permit page: The full Lake Worth permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/lake-worth/fence-permits)
 
 ### Lancaster fence permit rules
 
@@ -1455,6 +1501,7 @@ Lancaster requires a fence permit. The city FAQ lists fences among the residenti
 The code limits fences to no more than eight feet, and the front yard maximum is four feet; a 2024 city ordinance granting a special exception describes Section 6.07.004 in exactly those terms. Inside a vision triangle a fence may not exceed two and one half feet in height, and the triangle runs twenty five feet back along intersecting streets and ten feet back along an alley.
 
 Fences in Lancaster: Planning a fence in Lancaster? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/lancaster)
+Lancaster fence permit page: The full Lancaster permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/lancaster/fence-permits)
 
 ### Lavon fence permit rules
 
@@ -1463,6 +1510,7 @@ Lavon regulates fences under Article 4.06 of its city code, and a permit is requ
 The code definition that matters most to a Lavon homeowner planning a repair: a repair is a replacement of materials not exceeding forty percent of the fence, and not changing its scope, location, or dimensions. Work inside that definition is repair work; work past it is construction, and construction is permitted.
 
 Fences in Lavon: Fence work in Lavon of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/lavon)
+Lavon fence permit page: The full Lavon permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/lavon/fence-permits)
 
 ### Lewisville fence permit rules
 
@@ -1471,6 +1519,7 @@ Lewisville draws the tightest replacement trigger in the metroplex. Any new fenc
 No fence may exceed eight feet in height measured from the finished grade. If a contractor does the work, that contractor must be registered in the City of Lewisville. Applications go to Building Inspections through MGO Connect, the permit fee is paid before issuance, and a Fence Final inspection closes the job. The submittal is a copy of the property survey, or a city provided aerial, showing the fence location with height, fencing material, all access gates, and any clear vision areas noted; a gate over six feet wide requires a driveway approach approved by the City Engineer.
 
 Fences in Lewisville: Fence installation and replacement in Lewisville, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/lewisville)
+Lewisville fence permit page: The full Lewisville permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/lewisville/fence-permits)
 
 ### Mansfield fence permit rules
 
@@ -1479,6 +1528,7 @@ Mansfield requires a fence permit before construction of a new or replacement wo
 The city wood privacy fence standards are written down to the stringer. Vertical posts must be galvanized steel pipe, two and three eighths inch minimum outside diameter, spaced no more than eight feet on center in concrete footings at least twenty four inches deep for a six foot fence and thirty six inches deep for an eight foot fence. One horizontal stringer is required for every two feet of height, planks must be at least five eighths of an inch thick with at least a one inch gap off the ground, and posts and stringers sit on the inside of the fence. Replacement or repair of an existing wood privacy fence under fifty percent of the total linear footage on the property is exempt from those standards, though a permit is always required for any fence construction over six feet in height.
 
 Fences in Mansfield: Fences in Mansfield: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/mansfield)
+Mansfield fence permit page: The full Mansfield permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/mansfield/fence-permits)
 
 ### Mesquite fence permit rules
 
@@ -1487,6 +1537,7 @@ Mesquite answers the repair question in its own Building Inspection FAQ, in the 
 The same answer draws the two lines that turn a Mesquite repair into permitted work. Moving any portion of the fence requires a permit application, and changing the material requires one too. Half the fence, same boards, same line: no permit. Anything more ambitious: apply first.
 
 Fences in Mesquite: Planning a fence in Mesquite? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/mesquite)
+Mesquite fence permit page: The full Mesquite permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/mesquite/fence-permits)
 
 ### Midlothian fence permit rules
 
@@ -1495,6 +1546,7 @@ Midlothian requires a fence permit, obtained from the Building Inspections Depar
 The general height cap is unusually precise: no fence or screening device over eight feet three inches above the highest adjacent grade within ten feet of the fence. Front yard fences cap at four feet, and no fence is allowed in the front yard between the building setback and the right of way lines. Replacements, expansions, and structural additions must conform to current standards, so an old fence is not grandfathered once it is replaced. The application requires a site plan showing the property, all existing buildings, property lines, easements, rights of way, and streets, and the city states that accurate placement is the sole responsibility of the contractor.
 
 Fences in Midlothian: Fence work in Midlothian of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/midlothian)
+Midlothian fence permit page: The full Midlothian permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/midlothian/fence-permits)
 
 ### Murphy fence permit rules
 
@@ -1503,6 +1555,7 @@ Murphy requires a permit before any fence is constructed. The application requir
 The maximum height on residentially zoned property is eight feet, measured from the grade on the applicant side of the fence, or from the top of a retaining wall when the fence sits on one. Front yard fencing is limited to four feet and must be at least fifty percent open. A fence repair permit is required once a repair replaces fifteen linear feet or more of fencing, or five or more posts, and repairs must use comparable materials in a comparable color. Murphy even sets post depth by fence height in its requirements: three feet for a fence eight feet or higher, two feet for a six foot fence, and eighteen inches for a fence four feet or lower. A gate at least thirty six inches wide is required, and a twenty five foot visibility triangle applies at street intersections.
 
 Fences in Murphy: Fence installation and replacement in Murphy, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/murphy)
+Murphy fence permit page: The full Murphy permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/murphy/fence-permits)
 
 ### North Richland Hills fence permit rules
 
@@ -1511,6 +1564,7 @@ North Richland Hills requires a building permit for installing a fence, or for r
 Walls and fences may be no greater than eight feet in height, and masonry columns may exceed the maximum by no more than eight inches. Front yard fences are tightly limited: they are allowed only on single family or agricultural lots with at least one hundred feet of street frontage, must be open and nonsight barring in wrought iron or ornamental metal, and may not exceed four feet, though lots over one acre with two hundred feet or more of frontage may go to six feet in the same open style. The screening and fencing article applies to all new construction and to any job where fifty percent or more of an existing fence requires replacement. Owners must keep fences in good repair, and dilapidated fences must be repaired or replaced. Every swimming pool must be surrounded by a six foot fence with a self closing and self latching gate.
 
 Fences in North Richland Hills: Fences in North Richland Hills: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/north-richland-hills)
+North Richland Hills fence permit page: The full North Richland Hills permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/north-richland-hills/fence-permits)
 
 ### Pilot Point fence permit rules
 
@@ -1519,6 +1573,7 @@ Pilot Point requires a fence permit from Development Services before constructin
 A fence along a lot line on residentially zoned property may reach eight feet above ground level, measured from the grade adjacent to the fence on the applicant side, or from the top of a retaining wall when the fence sits on one. Within five business days of completion, the installer must schedule a final inspection, and fences must be maintained in as near as possible their accepted condition. Decorative or ornamental fences are allowed in the front yard in the SF-E and SF-1 districts at no higher than forty eight inches and no more than fifty percent solid.
 
 Fences in Pilot Point: Planning a fence in Pilot Point? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/pilot-point)
+Pilot Point fence permit page: The full Pilot Point permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/pilot-point/fence-permits)
 
 ### Plano fence permit rules
 
@@ -1527,6 +1582,7 @@ Plano requires a permit to build or replace a fence, and gives repairs a percent
 The maximum height is eight feet. In the required front yard the maximum drops to forty inches, and the fence must be at least fifty percent open. Corner lots must comply with sight visibility clips, and pool and spa fences carry special requirements. Masonry fences, brick columns, and retaining walls over four feet require a design signed and sealed by a Texas Registered Engineer, and if a new fence would run parallel to and within three feet of an existing fence on the same lot, the existing fence must be removed.
 
 Fences in Plano: Fence work in Plano of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/plano)
+Plano fence permit page: The full Plano permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/plano/fence-permits)
 
 ### Princeton fence permit rules
 
@@ -1535,6 +1591,7 @@ Princeton states its rule in the city FAQ with no carve outs: permits are requir
 Fences may be built up to six feet in height from grade in rear and side yards, using schedule forty steel posts, which ties Princeton with Fairview for the lowest backyard cap in this guide. Front yard fences max out at forty eight inches, and barbed wire is not allowed in the city.
 
 Fences in Princeton: Fence installation and replacement in Princeton, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/princeton)
+Princeton fence permit page: The full Princeton permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/princeton/fence-permits)
 
 ### Prosper fence permit rules
 
@@ -1543,6 +1600,7 @@ Prosper requires a fence permit from the Building Inspection Division before ins
 The maximum fence height is eight feet measured from grade. Wood fences visible from any adjacent street must be board on board with a top rail, and wrought iron fences are required next to open space, hike and bike trails, and parks. Fences may not cross property lines, may not run lengthwise within a public easement, and may not be located within a floodplain. The submittal takes a site plan or survey showing the fence location and all easements, plus a construction plan, through the town online permitting portal.
 
 Fences in Prosper: Fences in Prosper: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/prosper)
+Prosper fence permit page: The full Prosper permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/prosper/fence-permits)
 
 ### Richardson fence permit rules
 
@@ -1551,6 +1609,7 @@ Richardson requires a permit to construct any fence two and a half feet in heigh
 The maximum height is eight feet, measured from the rear property line to the front wall of the house. Beyond the front wall, toward the front property line, fences are limited to three feet, must be decorative in nature, may not create a traffic hazard, and any fencing in the front yard area requires approval by the Building Official. Richardson also codifies upkeep: a fence may not stand more than twenty percent, eighteen degrees, out of vertical alignment, and damaged, removed, or missing portions must be repaired or replaced with comparable materials.
 
 Fences in Richardson: Planning a fence in Richardson? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/richardson)
+Richardson fence permit page: The full Richardson permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/richardson/fence-permits)
 
 ### Richland Hills fence permit rules
 
@@ -1559,6 +1618,7 @@ Richland Hills Screening and Fencing Ordinance makes it unlawful to erect a fenc
 The repair exception runs parallel to the trigger: where repairs and replacements use the same material, height, and location, no permit is required to repair or replace less than fifty linear feet of any given fence line segment. Behind the minimum required front yard line, no fence or wall may exceed eight feet. In front of a single family or duplex structure, no fence is permitted except decorative fences with openings of at least fifty percent of the fence area and no more than three feet tall. Fence posts must be sixteen gauge metal with metal caps, set in concrete footings.
 
 Fences in Richland Hills: Fence work in Richland Hills of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/richland-hills)
+Richland Hills fence permit page: The full Richland Hills permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/richland-hills/fence-permits)
 
 ### Roanoke fence permit rules
 
@@ -1567,6 +1627,7 @@ Roanoke states its fence permit triggers in the city commercial building packet,
 Retaining walls over four feet require engineering as well. Below those triggers, Roanoke does not ask for the separate fence permit the packet describes, which puts it with Southlake and Azle among the cities in this guide whose permit net is aimed at the tall, the masonry, and the pool side of the market.
 
 Fences in Roanoke: Fence installation and replacement in Roanoke, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/roanoke)
+Roanoke fence permit page: The full Roanoke permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/roanoke/fence-permits)
 
 ### Rockwall fence permit rules
 
@@ -1575,6 +1636,7 @@ Rockwall requires a fence permit, and the city handout calls for a completed per
 For existing and infill single family and duplex properties not governed by a Planned Development District, the Unified Development Code standards quoted in city case files are unusually material specific. Solid fencing is built from standard cedar, spruce is prohibited, pickets must be at least half an inch thick, and height runs from a minimum of six feet to a maximum of eight feet, with posts, fasteners, and bolts hot dipped galvanized or stainless steel. Transparent fencing in the same standards is wrought iron, four to eight feet, and is required along subdivision perimeters, open space, and similar edges. A front yard fence needs an exception from the Planning and Zoning Commission; if one is granted, wood caps at forty two inches and wrought iron or decorative metal at forty eight inches, both at least fifty percent transparent.
 
 Fences in Rockwall: Fences in Rockwall: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/rockwall)
+Rockwall fence permit page: The full Rockwall permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/rockwall/fence-permits)
 
 ### Rowlett fence permit rules
 
@@ -1583,6 +1645,7 @@ Rowlett requires a permit from the Building Inspection Division to build or repl
 Height in the front yard is the Rowlett rule to plan around. No fence in a required front yard may exceed thirty six inches, and key lots, the corner lots with two front yards, are capped at thirty six inches in both front yards. The city handout also directs homeowners to contact their association, if they have one, for deed restriction requirements on top of the city permit.
 
 Fences in Rowlett: Planning a fence in Rowlett? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/rowlett)
+Rowlett fence permit page: The full Rowlett permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/rowlett/fence-permits)
 
 ### Royse City fence permit rules
 
@@ -1591,6 +1654,7 @@ Royse City Fence Permit Information Guide states the base rule in one line: a pe
 The maximum height may not exceed eight feet from grade. Fence posts must be two and three eighths inch steel. Privacy fences on corner lots may be erected no closer than seven feet of the side property line, and pool barrier fences must comply with Section 305 of the 2018 International Swimming Pool and Spa Code.
 
 Fences in Royse City: Fence work in Royse City of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/royse-city)
+Royse City fence permit page: The full Royse City permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/royse-city/fence-permits)
 
 ### Saginaw fence permit rules
 
@@ -1599,6 +1663,7 @@ Saginaw fence and retaining wall permit application lists its permit types on th
 Decorative front fences are capped at a maximum height of three feet, with pickets separated by six inches or more. Every contractor must be registered with the city and hold general liability insurance with the city named as certificate holder before the permit is released.
 
 Fences in Saginaw: Fence installation and replacement in Saginaw, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/saginaw)
+Saginaw fence permit page: The full Saginaw permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/saginaw/fence-permits)
 
 ### Sanger fence permit rules
 
@@ -1607,6 +1672,7 @@ Sanger fence article, Article 3.2000 of the city code, is the most absolute perm
 All fences must be built of wood, masonry, wrought iron, chain link, vinyl, or another material approved by the building official, all fence posts must be wood or metal, and no fence may exceed eight feet in height. No part of a fence, including guy wires and braces, may be built on or protrude over a city easement or public property.
 
 Fences in Sanger: Fences in Sanger: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/sanger)
+Sanger fence permit page: The full Sanger permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/sanger/fence-permits)
 
 ### Sherman fence permit rules
 
@@ -1615,6 +1681,7 @@ Sherman requires a permit for any new fence construction; fences and screening d
 Front yard fences in Sherman cap at four feet, must be decorative, and must carry openings of at least fifty percent of the fence area; chain link and woven wire are expressly not decorative, so they are prohibited in front yards. Side and rear fences may reach eight feet along the required property lines. No fence may sit within the twenty five foot sight triangle at a street intersection, or the ten foot triangle where a street meets an alley, and metal panel fences are not permitted in any district.
 
 Fences in Sherman: Planning a fence in Sherman? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/sherman)
+Sherman fence permit page: The full Sherman permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/sherman/fence-permits)
 
 ### Southlake fence permit rules
 
@@ -1623,6 +1690,7 @@ Southlake does not run a general fence permit. A separate fence permit, submitte
 Above the permit list sits the variance line. Perimeter fences over eight feet in height require a variance from the Zoning Board of Adjustment. A rear yard fence set at least ten feet inside the property line gets more room: it may reach fourteen feet before a variance is required.
 
 Fences in Southlake: Fence work in Southlake of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/southlake)
+Southlake fence permit page: The full Southlake permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/southlake/fence-permits)
 
 ### Springtown fence permit rules
 
@@ -1631,6 +1699,7 @@ Springtown building code does the opposite of the usual small fence exemption. N
 In plain terms, the fences most cities excuse from permitting are exactly the fences Springtown names. The city adopted the 2018 International Building Code with North Central Texas Council of Governments amendments, and the fence permit rule rides on that adoption.
 
 Fences in Springtown: Fence installation and replacement in Springtown, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/springtown)
+Springtown fence permit page: The full Springtown permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/springtown/fence-permits)
 
 ### Sunnyvale fence permit rules
 
@@ -1639,6 +1708,7 @@ Sunnyvale sets its residential fence heights in Section 3.06.05 of its Unified D
 Every front yard fence must keep fifty percent visibility, half open or cut out space. Heights above eight feet, or alternative fence types, need Town Council approval through a site plan process. One narrow exception is worth knowing for acreage owners: chain link, otherwise prohibited for new residential construction, is allowed around private sports courts in the rear yard of a lot of at least one acre, capped at nine feet including posts, under Ordinance 2024-07.
 
 Fences in Sunnyvale: Fences in Sunnyvale: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/sunnyvale)
+Sunnyvale fence permit page: The full Sunnyvale permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/sunnyvale/fence-permits)
 
 ### Terrell fence permit rules
 
@@ -1647,6 +1717,7 @@ Terrell requires a fence permit from the Municipal Development Department to con
 Any fence or wall to the rear of the minimum required front yard line may not exceed eight feet. No fence is permitted within the required front yard of a single family or duplex lot adjacent to a public street, and no residential fence may sit closer than fifteen feet to a public street, with a corner lot exception. Decorative fences with openings of at least fifty percent of the fence area and no more than four feet in height are permitted in front yards. Gates designed for vehicles must be set back at least twenty five feet from the property line.
 
 Fences in Terrell: Planning a fence in Terrell? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/terrell)
+Terrell fence permit page: The full Terrell permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/terrell/fence-permits)
 
 ### The Colony fence permit rules
 
@@ -1655,6 +1726,7 @@ The Colony requires a permit for any new fence or gate installation, and to repa
 The maintenance code gives the city a measurable upkeep standard. Fences may not lean out of vertical alignment by more than one and a half inches per foot of fence height, and broken, loose, damaged, rotting, or missing parts must be repaired or replaced, or the fence and its posts completely removed. A fence enclosing a swimming pool or spa must be repaired immediately; the code gives pool fences no grace period.
 
 Fences in The Colony: Fence work in The Colony of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/the-colony)
+The Colony fence permit page: The full The Colony permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/the-colony/fence-permits)
 
 ### Venus fence permit rules
 
@@ -1663,6 +1735,7 @@ Venus states on its permitting pages that any new construction or alteration to 
 Applications run through the MyGov portal. For a homeowner unsure whether a specific job crosses the line, the city offers a Permit Determination Form for asking exactly that question before work starts, which is the cheapest permit research tool in this entire guide.
 
 Fences in Venus: Fence installation and replacement in Venus, with the free online estimate and a written quote after a free measurement. (https://fencestexas.com/venus)
+Venus fence permit page: The full Venus permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/venus/fence-permits)
 
 ### Watauga fence permit rules
 
@@ -1671,6 +1744,7 @@ Watauga makes it unlawful to construct or replace a fence without first obtainin
 Post construction is written into the code: new fences, and existing fences being repaired or replaced, use minimum thirteen gauge metal posts for vertical supports, with hollow posts capped, set in concrete at least two feet into the ground. Fences facing public property, a public thoroughfare, or public view show the finished side out with posts inside. Maintenance is codified as well: a fence leaning more than fifteen degrees from vertical, or buckling, sagging, or deteriorating, must be repaired or replaced with materials and color similar to the original construction.
 
 Fences in Watauga: Fences in Watauga: new builds, replacements, and repairs, quoted in writing after a free measurement. (https://fencestexas.com/watauga)
+Watauga fence permit page: The full Watauga permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/watauga/fence-permits)
 
 ### White Settlement fence permit rules
 
@@ -1679,6 +1753,7 @@ White Settlement requires a building permit before any fence goes up: it is unla
 The ordinance defines a dilapidated fence in numbers a homeowner can check with a level and a tape. An eight foot section more than fifteen degrees out of vertical alignment counts as dilapidated, and so does an eight foot section of wood fence with ten percent of its pickets or structural elements damaged, missing, or rotted; fences in that state must be repaired or replaced by the owner. Bracing is restricted too: fences may not be braced by guy wires, braces, or any other material visible from a public street, right of way, alleyway, or city controlled property or easement.
 
 Fences in White Settlement: Planning a fence in White Settlement? Start with the free estimate, then a free measurement and an itemized written quote. (https://fencestexas.com/white-settlement)
+White Settlement fence permit page: The full White Settlement permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/white-settlement/fence-permits)
 
 ### Wylie fence permit rules
 
@@ -1687,6 +1762,7 @@ Wylie requires a permit from the building official to install a fence, or to mak
 The repair exception is narrow and written in days: a property owner may replace up to one pole, or a short run of pickets or rails, in any given thirty day period to repair a damaged fence without a permit. The maximum height is eight feet along the rear yard or alley line and on any side yard line up to the building line of the house. In front yards the maximum is four feet between the building line and the front property line, ornamental fencing on lots over half an acre may reach eight feet with masonry columns, and all ornamental fences must be at least fifty percent transparent. No fence may be built within a drainage easement unless the city engineer first determines in writing that it will not interfere with the natural flow of water.
 
 Fences in Wylie: Fence work in Wylie of every size, from one side to a full perimeter, with permits handled as part of the job. (https://fencestexas.com/wylie)
+Wylie fence permit page: The full Wylie permit page: what triggers a permit, the height limits, the repair rules, and how the permit gets handled as part of the job. (https://fencestexas.com/wylie/fence-permits)
 
 ### Fence permit questions
 
@@ -1712,7 +1788,7 @@ A: No. They are separate approvals from separate authorities, and either one can
 
 Reading a shelf of municipal rulebooks is nobody's idea of a good Saturday, and it does not have to be yours. When a fence goes through Fences Texas, the permit is part of the job: the contractor checks what your city requires for your address, pulls any required permit, builds to the height and material rules your city and your association enforce, and schedules the inspection where your city wants one. You never stand in line at a permit office.
 
-The path starts with the free online estimate on this page. Run your footage, pick a material, and get a planning range in about a minute, no phone number needed for the estimate itself. Send the form when you want the real number. Your contractor will call within one business day to schedule your free measurement, walk the line at your home, and hand you a free, written, itemized quote you can compare line by line. New installations are backed by a one year workmanship warranty in writing.
+The path starts with the free online estimate on this page. Run your footage, pick a material, and get one price in about a minute, no phone number needed for the estimate itself. Send the form when you want it in writing. Your contractor will call within one business day to schedule your free measurement, walk the line at your home, and hand you a free, written, itemized quote you can compare line by line. New installations are backed by a one year workmanship warranty in writing.
 
 Every kind of fence work is welcome here: a single leaning side on a suburban lot, a full perimeter replacement, commercial fencing, ranch and acreage lines, and very large scale projects measured in thousands of feet. Small repair or mile of pipe fence, the process is the same: estimate, one call, free measurement, written quote.
 

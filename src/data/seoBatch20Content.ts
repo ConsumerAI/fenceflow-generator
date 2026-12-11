@@ -344,7 +344,7 @@ export const carrolltonGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "Contrast a lone leaf sitting a short trench away from the house panel with paired leaves spanning a wide frontage. Add a solar slider routed clear of a drainage easement, a straightforward motor conversion, and a commercial entrance cycling throughout the working day. Those are five separate builds wearing one label. Run your own numbers through the calculator, picking from the five materials it handles, to develop a rough planning range. The measurement visit then converts that range into a written figure built around your opening and your ground.",
+          text: "Contrast a lone leaf sitting a short trench away from the house panel with paired leaves spanning a wide frontage. Add a solar slider routed clear of a drainage easement, a straightforward motor conversion, and a commercial entrance cycling throughout the working day. Those are five separate builds wearing one label. Run your own numbers through the calculator, picking from the five materials it handles, to develop one price for your fence. The measurement visit then verifies the measurements for a written figure built around your opening and your ground.",
         },
       ],
     },
@@ -1055,7 +1055,7 @@ export const irvingGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "Printing a figure here would mislead more than it helped, so this page prints none. Compare the jobs hiding behind one label: a compact leaf on an older lot, a street facing entrance shaped by the four foot, half open front rule, a slider tucked inside an alley fence line, a motor bolted to a healthy manual gate in Las Colinas, a yard entrance passing trucks hour after hour. Beyond the label, they share almost nothing. Use the calculator first with cedar, iron, pipe, pine, or pool mesh to sketch a planning range. The figure worth acting on arrives after the free measurement, in writing, for your opening alone.",
+          text: "Printing a figure here would mislead more than it helped, so this page prints none. Compare the jobs hiding behind one label: a compact leaf on an older lot, a street facing entrance shaped by the four foot, half open front rule, a slider tucked inside an alley fence line, a motor bolted to a healthy manual gate in Las Colinas, a yard entrance passing trucks hour after hour. Beyond the label, they share almost nothing. Use the calculator first with cedar, iron, pipe, pine, or pool mesh to sketch one price for your fence. The figure worth acting on arrives after the free measurement, in writing, for your opening alone.",
         },
       ],
     },

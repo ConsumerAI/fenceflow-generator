@@ -133,7 +133,7 @@ export const argyleRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Price both directions before you choose. The calculator on this site gives you a range for a brand new fence on your lot from your own footage, and the repair quote goes next to it. The two guides linked below work through that comparison in full. If replacement wins, that is where the warranty lives: a one year workmanship warranty in writing, covering new installations. Repair work is not warrantied as new work.",
+          text: "Price both directions before you choose. The calculator on this site gives you one price for a brand new fence on your lot from your own footage, and the repair quote goes next to it. The two guides linked below work through that comparison in full. If replacement wins, that is where the warranty lives: a one year workmanship warranty in writing, covering new installations. Repair work is not warrantied as new work.",
         },
         {
           type: 'links',
@@ -397,7 +397,7 @@ export const colleyvilleRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Run the numbers both ways before deciding. The calculator on this site turns your footage into a range for a new fence, and the written repair quote sits beside it for a straight comparison. The guides below take the comparison further. A new installation carries a one year workmanship warranty in writing. Repair work does not carry that warranty as new work.",
+          text: "Run the numbers both ways before deciding. The calculator on this site turns your footage into one price for a new fence, and the written repair quote sits beside it for a straight comparison. The guides below take the comparison further. A new installation carries a one year workmanship warranty in writing. Repair work does not carry that warranty as new work.",
         },
         {
           type: 'links',
@@ -666,7 +666,7 @@ export const grandPrairieRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Make that comparison with numbers. Your footage in the calculator on this site returns a range for a brand new fence; the written repair quote goes alongside it. The two guides below carry the fuller framework. Replacement carries a one year workmanship warranty in writing on new installations. Repairs are not warrantied as new work.",
+          text: "Make that comparison with numbers. Your footage in the calculator on this site returns one price for a brand new fence; the written repair quote goes alongside it. The two guides below carry the fuller framework. Replacement carries a one year workmanship warranty in writing on new installations. Repairs are not warrantied as new work.",
         },
         {
           type: 'links',
@@ -930,7 +930,7 @@ export const midlothianRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Compare the two with real numbers. The calculator on this site gives a range for a new fence from your own footage, and the itemized repair quote belongs next to it. The guides below work the comparison through. New installations carry a one year workmanship warranty in writing; repairs do not carry that warranty as new work.",
+          text: "Compare the two with real numbers. The calculator on this site gives one price for a new fence from your own footage, and the itemized repair quote belongs next to it. The guides below work the comparison through. New installations carry a one year workmanship warranty in writing; repairs do not carry that warranty as new work.",
         },
         {
           type: 'links',
@@ -1211,7 +1211,7 @@ export const whiteSettlementRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Price the two paths side by side. The calculator on this site turns your footage into a range for a new fence; the written repair quote sits next to it. The guides below carry the comparison in full. A new installation comes with a one year workmanship warranty in writing. Repairs are not warrantied as new work.",
+          text: "Price the two paths side by side. The calculator on this site turns your footage into one price for a new fence; the written repair quote sits next to it. The guides below carry the comparison in full. A new installation comes with a one year workmanship warranty in writing. Repairs are not warrantied as new work.",
         },
         {
           type: 'links',
@@ -1524,7 +1524,7 @@ export const redOakGates: SeoPage = {
         },
         {
           type: 'p',
-          text: "No gate prices appear on this page, on purpose. Numbers live in the calculator's planning range and in the exact itemized figure in the written quote that follows the site visit.",
+          text: "No gate prices appear on this page, on purpose. Numbers live in the calculator's one price and in the itemized figure in the written quote that follows the site visit.",
         },
         {
           type: 'p',
