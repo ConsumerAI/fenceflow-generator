@@ -2056,6 +2056,22 @@ document.getElementById("smSendBtn").addEventListener("click",function(){
  window.FC.sendLead(nm,ph,em,window.__timeline).then(function(ok){
   if(!ok){ btn.disabled=false; done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
   var s=(window.FC && window.FC.frozenSnapshot && window.FC.frozenSnapshot()) || buildSummary();
+  if(window.__fcSendArea==="waitlist"){
+   // Out-of-area success copy (Dec 11, 2026, saver v5): honest
+   // about what just happened. No partner in their area yet, no
+   // call coming, the estimate is theirs, and the project stays
+   // saved and ready if a partner opens there.
+   done.style.color="#1c2733";
+   done.innerHTML="<b>Done.</b> Your project is saved.<br>" +
+    "&middot; Fences Texas estimate "+estimateNumber()+" &middot; "+estimateDateText()+"<br>" +
+    "&middot; Your drawing on your yard, "+s.ft+" ft in "+(points.length-1)+" runs<br>" +
+    "&middot; Design: "+specText()+"<br>" +
+    "&middot; Estimate: $"+s.price.toLocaleString()+"<br>" +
+    "We do not have an installation partner in your area yet, so no one will call you about this project. Your estimate is yours to keep and use with any fence company you choose. Your project stays saved here, and if a partner opens in your area, your drawing and estimate are ready to send.";
+   window.__converted="waitlist";
+   document.getElementById("smPhotos").style.display="block";
+   return;
+  }
   done.style.color="#1c2733";
   done.innerHTML="<b>Done.</b> Here is exactly what your contractor receives:<br>" +
    "&middot; Fences Texas estimate "+estimateNumber()+" &middot; "+estimateDateText()+"<br>" +
@@ -2588,6 +2604,19 @@ window.FC = (function(){
    }
    return { city: city, zip: zip };
  }
+ // DFW coverage set (Dec 11, 2026, saver v5): the same lists as
+ // public.saver_service_eligible in the database. 3-digit prefixes
+ // covering the site's published DFW cities, plus the full-ZIP
+ // exception for Bridgeport (76426). An address whose ZIP cannot be
+ // parsed is treated as in-area: today's path, never punished for
+ // a parse failure.
+ var DFW_PREFIXES = { "750":1, "751":1, "752":1, "753":1, "754":1, "760":1, "761":1, "762":1 };
+ var DFW_ZIPS = { "76426":1 };
+ function dfwEligible(zip){
+   if (!zip || zip.length < 5) return true;
+   if (DFW_ZIPS[zip]) return true;
+   return !!DFW_PREFIXES[zip.slice(0,3)];
+ }
  function money(n){ return "$" + n.toLocaleString("en-US"); }
  function segListOf(est){
    var segs = [];
@@ -2998,6 +3027,12 @@ window.FC = (function(){
    } else {
      dd = designDetails(snap);
    }
+   // Service eligibility (Dec 11, 2026, saver v5): a Send from
+   // outside the DFW coverage set is a waitlist submission, flagged
+   // on the row so nothing downstream mistakes it for a partner
+   // lead. In-area rows carry no flag and are exactly the rows they
+   // always were.
+   if (stage === "S7" && !dfwEligible(cz.zip)) dd.service_area = "out_of_area_waitlist";
    var estNo = (typeof estimateNumber === "function") ? estimateNumber() : "";
    var estDate = (typeof estimateDateText === "function") ? estimateDateText() : "";
    var msgLines = [
@@ -3112,10 +3147,38 @@ window.FC = (function(){
    if (sendDoneKey === key) { window.__fcLastSend = "ok"; return Promise.resolve(true); }
    if (sendFlight) return sendFlight;
    var contact = { name: nm, phone: ph, email: savedEmail };
+   var area = dfwEligible(parseCityZip(addrText()).zip) ? "dfw" : "waitlist";
+   window.__fcSendArea = area;
    sendFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSend = "error"; return false; }
-     return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){ return post("leads", leadRow(contact, "S7")); }).then(function(ok){
+     return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){
+       if (area === "waitlist") {
+         // Out-of-area Send (Dec 11, 2026, saver v5): no partner
+         // serves this ZIP yet, so nothing is handed to a
+         // contractor and no one-business-day promise is made. The
+         // project is stored as a save (S6, which also starts the
+         // follow-up program with eligibility already false) plus
+         // the flagged waitlist row (S7). The estimate email that
+         // goes out is the Save version, because nothing has been
+         // sent to a company and it says exactly that. Neither the
+         // Meta Lead event nor GA4 generate_lead fires: a waitlist
+         // submission is not a partner lead.
+         return post("leads", leadRow(contact, "S6")).then(function(okSave){
+           if (!okSave) { window.__fcLastSend = "error"; return false; }
+           return post("leads", leadRow(contact, "S7")).then(function(ok){
+             window.__fcLastSend = ok ? "ok" : "error";
+             if (ok) {
+               sendDoneKey = key;
+               fireStage("S7", { sent: true, service_area: "out_of_area_waitlist" });
+               requestEstimateEmail("S6");
+             }
+             return ok;
+           });
+         });
+       }
+       return post("leads", leadRow(contact, "S7")); }).then(function(ok){
+     if (area === "waitlist") return ok;
      window.__fcLastSend = ok ? "ok" : "error";
      if (ok) {
        sendDoneKey = key;
