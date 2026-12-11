@@ -54,6 +54,7 @@ export function getSitemapRoutes() {
   const routes = [
     { path: '/', changefreq: 'monthly', priority: '1.0' },
     { path: '/fence-companies-near-me', changefreq: 'monthly', priority: '0.9' },
+    { path: '/security-fencing', changefreq: 'monthly', priority: '0.8' },
     { path: '/fence-calculator', changefreq: 'monthly', priority: '0.9' },
     { path: '/embed', changefreq: 'monthly', priority: '0.6' },
     { path: '/embeds', changefreq: 'monthly', priority: '0.6' },

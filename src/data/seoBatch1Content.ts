@@ -443,6 +443,11 @@ export const commercialHub: SeoPage = {
               text: 'Gate systems and operators for driveways, yards, and facility entrances.',
             },
             {
+              label: 'Security fencing',
+              href: '/security-fencing',
+              text: 'Security fencing services for properties where the fence has to discourage entry, slow a forced attempt, and control the gates.',
+            },
+            {
               label: 'Fence companies near me',
               href: '/fence-companies-near-me',
               text: 'The hub for every city and service the network covers across Dallas Fort Worth.',

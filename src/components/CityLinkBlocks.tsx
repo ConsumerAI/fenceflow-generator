@@ -123,6 +123,16 @@ export function CityLinkBlocks({ page }: { page: Wave1Page }) {
                     : 'Residential fencing across Dallas Fort Worth'}
                 </Link>
               </li>
+              {(citySlug === 'arlington' || citySlug === 'mansfield') && !isCourts && (
+                <li>
+                  <Link
+                    to="/security-fencing"
+                    className="text-texas-terracotta hover:text-texas-earth transition-colors"
+                  >
+                    Security fencing across Dallas Fort Worth
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
           <div>
