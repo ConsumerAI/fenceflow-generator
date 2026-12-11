@@ -6,9 +6,8 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- reCAPTCHA Enterprise script -->
-    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LeEdQkrAAAAAI1P7Tj_bNCck6aXpH9cZxFszIA2"></script>
-    
+    <!-- reCAPTCHA Enterprise is lazy-loaded by useRecaptcha on pages with forms -->
+
     <!-- Preload critical fonts -->
     <link 
       rel="preload" 
@@ -18,14 +17,19 @@
       crossorigin
     />
     
-    <!-- Preload critical images -->
-    <link 
-      rel="preload" 
-      href="/logo.svg" 
-      as="image" 
-      type="image/svg+xml"
+    <!-- Web fonts: load async so the stylesheet never blocks first render -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" />
+    </noscript>
+
     <!-- Preconnect to external domains -->
     <link rel="preconnect" href="https://yybkjsuqcihqzlbnjjtk.supabase.co" />
     

@@ -25,27 +25,27 @@ import PartnerProof from '@/components/PartnerProof';
 const services: ServiceInfo[] = [{
   title: "Residential Fencing",
   description: "Beautiful, durable fencing solutions for homes across DFW, enhancing privacy, security, and property value.",
-  icon: "/images/residential-board-on-board.jpg",
+  icon: "/images/residential-board-on-board.webp",
   benefits: ["Classic wood fences with Texas craftsmanship", "Elegant iron and aluminum designs", "Privacy fences with premium materials", "Pool enclosures meeting safety codes", "Custom gates with optional automation"]
 }, {
   title: "Commercial Fencing",
   description: "Secure, professional fencing for businesses, industrial sites, and commercial properties throughout the metroplex.",
-  icon: "/images/commercial-fencing.jpg",
+  icon: "/images/commercial-fencing.webp",
   benefits: ["High-security perimeter fencing", "Decorative commercial frontage", "Industrial-grade materials", "Property line demarcation", "Code-compliant installations"]
 }, {
   title: "Athletic Courts and Sports Facilities",
   description: "Specialized fencing for tennis courts, basketball courts, and other recreational areas with durability in mind.",
-  icon: "/images/pickleball-complex.jpg",
+  icon: "/images/pickleball-complex.webp",
   benefits: ["Ball containment systems", "Wind screens and privacy panels", "Custom heights and configurations", "Specialized gates for easy access", "Weather-resistant materials"]
 }, {
   title: "Access Control",
   description: "Custom gate solutions for controlled entry points, enhancing security while adding aesthetic appeal.",
-  icon: "/images/automatic-gate-star.jpg",
+  icon: "/images/automatic-gate-star.webp",
   benefits: ["Custom entry gates", "Pedestrian access points", "Matching fence-gate combinations", "Heavy-duty commercial gates", "Decorative and functional designs"]
 }, {
   title: "Automatic Gates",
   description: "Sophisticated automated gate systems for convenient access control with remote operation and smart features.",
-  icon: "/images/automatic-gate-star.jpg",
+  icon: "/images/automatic-gate-star.webp",
   benefits: ["Remote control operation", "Keypad and card reader integration", "Smartphone connectivity options", "Safety sensors and features", "Battery backup systems"]
 }];
 
@@ -170,7 +170,7 @@ const Index = () => {
 
                   <figure>
                     <img
-                      src="/images/residential-board-on-board.jpg"
+                      src="/images/residential-board-on-board.webp"
                       alt="Board-on-board cedar privacy fence with trim and cap rail on a stone base in a suburban backyard"
                       className="w-full rounded-lg shadow-md object-cover"
                       loading="lazy"
@@ -246,8 +246,10 @@ const Index = () => {
             <div className="container mx-auto px-4 md:px-8">
               <figure>
                 <img
-                  src="/images/pickleball-complex.jpg"
+                  src="/images/pickleball-complex.webp"
                   alt="Pickleball court complex with blue playing surfaces, black chain-link enclosures, and LED court lighting"
+                  width={1600}
+                  height={1200}
                   className="w-full rounded-lg shadow-md object-cover"
                   loading="lazy"
                 />
@@ -358,7 +360,7 @@ const Index = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <figure>
                   <img
-                    src="/images/commercial-fencing.jpg"
+                    src="/images/commercial-fencing.webp"
                     alt="Black ornamental steel picket fence enclosing a playground in front of a brick institutional building"
                     className="w-full rounded-lg shadow-md object-cover"
                     loading="lazy"

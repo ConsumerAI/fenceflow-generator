@@ -13,23 +13,23 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 // partner confirms which job it depicts.
 const images = [
   {
-    src: "/images/pickleball-complex.jpg",
+    src: "/images/pickleball-complex.webp",
     alt: "Pickleball court complex with blue playing surfaces, black chain-link enclosures, and LED court lighting"
   },
   {
-    src: "/images/residential-board-on-board.jpg",
+    src: "/images/residential-board-on-board.webp",
     alt: "Board-on-board cedar privacy fence with trim and cap rail on a stone base in a suburban backyard"
   },
   {
-    src: "/images/automatic-gate-star.jpg",
+    src: "/images/automatic-gate-star.webp",
     alt: "Black wrought-iron double swing driveway gate with Texas star medallions"
   },
   {
-    src: "/images/commercial-fencing.jpg",
+    src: "/images/commercial-fencing.webp",
     alt: "Black ornamental steel picket fence enclosing a playground in front of a brick institutional building"
   },
   {
-    src: "/images/tennis-court.jpg",
+    src: "/images/tennis-court.webp",
     alt: "Tennis court with blue surface and pickleball lines, chain-link fencing with windscreens"
   },
 ];
