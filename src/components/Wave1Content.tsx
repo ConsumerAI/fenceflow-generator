@@ -273,7 +273,7 @@ function Wave1Layout({ page, canonicalPath }: { page: Wave1Page; canonicalPath: 
             <BodySection key={i} section={section} tinted={i % 2 === 1} />
           ))}
           <CityLinkBlocks page={page} />
-          {/* Partner proof: real Fence Fanatics reviews, after the main
+          {/* Partner proof: real installation partner reviews, after the main
               content sections and before the final form section */}
           <PartnerProof />
           <section className="py-16 md:py-20 bg-texas-terracotta/10">
