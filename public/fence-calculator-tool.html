@@ -36,6 +36,52 @@
  #finishBar{bottom:10px}
  #finishBtn{padding:12px 26px !important;font-size:16px !important}
 }
+/* Design options inside the estimate popup (Dec 11, 2026): the panel
+   keeps its own look, stretches to the popup width, and the duplicate
+   material row in the fence controls hides (the panel's own material
+   buttons drive the same state). */
+#smDesign #designPanel{max-width:none !important}
+#smDesign #fenceCtl>div{display:none}
+#smDesign #fenceCanvas{width:100% !important;height:auto !important}
+/* Mobile chrome (Dec 11, 2026): at phone widths the desktop panel and
+   the floating finish bar give way to the top card, design sheet,
+   bottom pill, and right rail. The chrome appears once the visitor has
+   arrived at an address (body.fb-arrived, set by frameHouse). */
+#mTop,#mDesign,#mBar,#mRail,#mReopen{display:none}
+@media (max-width:700px){
+ body.fb-arrived #hud{display:none !important}
+ body.fb-arrived #finishBar{display:none !important}
+ body.fb-arrived #mTop{display:flex !important;position:fixed;top:10px;left:10px;right:10px;z-index:45;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:10px 12px;color:#16303f;box-shadow:0 8px 24px rgba(0,0,0,.25);align-items:flex-start;gap:10px;box-sizing:border-box}
+ #mExit{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:0;background:rgba(22,48,63,.08);color:#16303f;font-size:15px;font-weight:700;cursor:pointer;line-height:1}
+ #mTopMid{flex:1 1 auto;min-width:0}
+ #mTitle{font-weight:800;font-size:16px;line-height:1.25}
+ #mHint{font-size:12.5px;color:#5a6b76;margin-top:1px;line-height:1.35}
+ #mReadout{font-size:13.5px;font-weight:800;margin-top:3px;color:#16303f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mPrimary{flex:0 0 auto;background:#d17547;color:#fff;border:0;border-radius:999px;padding:10px 13px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(209,117,71,.35)}
+ #mPrimary:disabled{background:#e8edf0;color:#9fb0ba;box-shadow:none;cursor:default}
+ body.fb-arrived #mDesign{position:fixed;left:10px;right:10px;z-index:44;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:10px 12px;color:#16303f;box-shadow:0 8px 24px rgba(0,0,0,.22);max-height:44vh;overflow-y:auto;box-sizing:border-box}
+ #mDesign #designPanel{max-width:none !important;background:transparent !important;padding:2px !important;margin-top:0 !important;color:#16303f}
+ #mDesign #fenceCanvas{width:100% !important;height:auto !important}
+ #mDesign #fenceCtl{margin-top:8px}
+ #mDesign button{margin:0 6px 6px 0;background:#f5b301;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:13px;color:#1c2733}
+ #mDesign button.secondary{background:#e8edf0;color:#16303f}
+ #mDesign button.dbtn{background:#e8edf0;color:#16303f}
+ #mDesign button.dbtn.active{background:#16303f;color:#fff}
+ body.fb-arrived #mRail{display:flex !important;position:fixed;right:10px;top:34%;z-index:45;flex-direction:column;gap:10px;align-items:center}
+ #mRail button{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#16303f;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0}
+ #m3dReady{font-size:9px;color:#16303f;background:rgba(255,255,255,.94);border-radius:8px;padding:3px 4px;width:46px;text-align:center;line-height:1.2;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+ body.fb-arrived #mBar{display:flex !important;position:fixed;left:10px;right:10px;bottom:12px;z-index:45;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:7px 8px;box-shadow:0 8px 24px rgba(0,0,0,.25);justify-content:space-around;align-items:stretch;box-sizing:border-box}
+ #mBar .mb{flex:1 1 0;background:transparent;border:0;color:#16303f;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;border-radius:14px;line-height:1.2}
+ #mBar .mb .mbi{font-size:16px;line-height:1.1}
+ #mBar .mb:disabled{opacity:.32;cursor:default}
+ /* Focus mode off (Dec 11, 2026): the visitor tapped the top card X
+    and is back on the page, with the tool in its page window again.
+    The chrome hides and one pill offers the way back in; the drawing
+    itself stays exactly as it was. */
+ body.fb-notfocus #mTop,body.fb-notfocus #mBar,body.fb-notfocus #mRail{display:none !important}
+ body.fb-notfocus #mDesign{display:none !important}
+ body.fb-arrived.fb-notfocus #mReopen{display:block !important;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:45;background:#d17547;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+}
 </style></head>
 <body><div id="c"></div>
 <div id="veil"><div>Loading your yard in 3D...</div><div style="font-size:13px;opacity:.75">Streaming Google's photorealistic model of your property</div></div>
@@ -55,8 +101,32 @@
 </div>
 
 <div id="finishBar" style="display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:40">
- <button id="finishBtn" style="background:#f5b301;color:#1c2733;font-size:17px;font-weight:800;border:0;border-radius:12px;padding:14px 34px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.4)">See my estimate</button>
+ <button id="finishBtn" style="background:#f5b301;color:#1c2733;font-size:17px;font-weight:800;border:0;border-radius:12px;padding:14px 34px;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,0.4)">See estimate</button>
 </div>
+<!-- Mobile chrome (Dec 11, 2026): the phone layout follows the pattern
+     Chase approved from the AreaMap walk: a frosted top card with the
+     state title, one hint line, and the primary action always visible;
+     a bottom pill with only the current state's actions, unavailable
+     ones grayed rather than hidden; and a right rail with map controls
+     only. Shown at 700px and under once the visitor has arrived; the
+     desktop panel is unchanged. -->
+<div id="mTop" style="display:none">
+ <button id="mExit" aria-label="Start over">&#10005;</button>
+ <div id="mTopMid">
+  <div id="mTitle">Your fence line</div>
+  <div id="mHint">Tap Draw, then tap where your fence starts</div>
+  <div id="mReadout" style="display:none"></div>
+ </div>
+ <button id="mPrimary" disabled>See estimate</button>
+</div>
+<div id="mDesign" style="display:none"></div>
+<div id="mRail" style="display:none">
+ <button id="mRecenter" aria-label="Back to your yard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16303f" stroke-width="2"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="#16303f" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></button>
+ <button id="mViewBtn">3D</button>
+ <div id="m3dReady" style="display:none">3D view ready</div>
+</div>
+<div id="mBar" style="display:none"></div>
+<button id="mReopen" style="display:none">&#8599; Back to your yard</button>
 <div id="summaryModal" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px">
  <div style="background:#fff;border-radius:16px;padding:24px 24px 18px;max-width:450px;width:94%;color:#1c2733;box-shadow:0 18px 50px rgba(0,0,0,0.35)">
   <div id="smBrand" style="border-bottom:2px solid #1c2733;padding-bottom:10px;margin-bottom:12px">
@@ -69,6 +139,15 @@
    <a href="#" id="smClose" style="color:#7c8b98;text-decoration:none;font-size:14px">Keep designing</a>
   </div>
   <div id="smRecap" style="font-size:13.5px;color:#4a5a68;margin-top:2px"></div>
+  <!-- Design options live in the popup now (Dec 11, 2026, Chase's
+       ruling): the map screen shows footage only, and material, height,
+       style, and gates are picked here, repricing the estimate below
+       live. The design panel and fence controls are moved into this
+       container by script at startup; their handlers are unchanged, so
+       the popup-final choices are the design of record at freeze. -->
+  <div id="smDesign" style="margin-top:12px;border-top:1px solid #e3e9ee;padding-top:12px">
+   <div id="smGatesRow" style="display:none;margin-top:8px;font-size:13.5px;color:#1c2733"><span id="smGatesCount"></span> <button id="smGateRemove" type="button" style="margin-left:8px;background:#e8edf0;color:#16303f;border:0;border-radius:8px;padding:6px 10px;font-weight:700;font-size:12.5px;cursor:pointer">Remove last gate</button></div>
+  </div>
   <div id="smBody" style="margin-top:12px;font-size:14.5px;line-height:1.55"></div>
   <div id="smSend" style="margin-top:18px;border-top:1px solid #e3e9ee;padding-top:14px">
    <div style="font-weight:700;font-size:15px">Make it real</div>
@@ -259,9 +338,14 @@ function start(base){
    // window.__fbDisable=true turns the watch into a log-only observer.
    window.__fbLog=[];
    function fbLog(w,entry){ entry.seq=w.seq; entry.watch=w.id; try{ window.__fbLog.push(entry); }catch(e){} try{ console.log("[fb]",JSON.stringify(entry)); }catch(e){} }
-   function probeScenePixels(scn,done){
+   function probeScenePixelsTol(scn,tol,done){
      // One-shot readback hooked into postRender so the canvas still
      // holds the frame. Returns {oliveFrac, n} or null when unreadable.
+     // tol is the per-channel distance from the exact globe base color
+     // (119,129,95) that still counts as base color: 38 is the loose
+     // box the original watches grade with; 10 is the tight box the
+     // snapshot gate proved (real imagery reads near zero tight, a
+     // bare globe reads near one).
      var finished=false;
      function finish(v){ if(finished){ return; } finished=true; try{ scn.postRender.removeEventListener(listener); }catch(e){} done(v); }
      function listener(scene, time){
@@ -278,7 +362,7 @@ function start(base){
              if(!px||px.length<3){ continue; }
              n++;
              var r=px[0],g=px[1],b=px[2];
-             if(Math.abs(r-119)<=38 && Math.abs(g-129)<=38 && Math.abs(b-95)<=38 && g>=b && g>=r-10){ olive++; }
+             if(Math.abs(r-119)<=tol && Math.abs(g-129)<=tol && Math.abs(b-95)<=tol && g>=b && g>=r-10){ olive++; }
            }
          }
          if(!n){ finish(null); return; }
@@ -289,6 +373,7 @@ function start(base){
      catch(e){ finish(null); }
      setTimeout(function(){ finish(null); },1500);
    }
+   function probeScenePixels(scn,done){ probeScenePixelsTol(scn,38,done); }
    function probeCanvasPixels(done){ probeScenePixels(viewer.scene,done); }
    var fbWatch=null, fbWatchSeq=0;
    function scheduleTileFallback(seq){
@@ -330,8 +415,78 @@ function start(base){
      var note=document.getElementById("fb3dNote");
      if(note){ note.style.display="block"; }
      if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
+     if(window.__noteMobileFallback){ window.__noteMobileFallback(); }
      setImageryMode("esri");
    }
+   // Tight pixel watch (Dec 11, 2026, Defect 1): the watch above grades
+   // with the loose color box and lets a still-loading tileset downgrade
+   // every void read to "loading". At 4020 Hildring Dr E the tileset
+   // loads its root and never paints (oliveFrac 1.0 on every read for
+   // minutes, allTilesLoaded never latching), so the downgrade made a
+   // permanently void view indistinguishable from a loading one and the
+   // only rescue was the 30 s deadline at the final scheduled check: a
+   // half minute of green screen, which loses the visitor. This watch
+   // grades the rendered canvas with the tight tolerance the snapshot
+   // gate proved (plus or minus 10 per channel around the exact base
+   // color): real imagery reads near zero, a bare globe near one. It
+   // arms on every entry into 3D, re-arms when the camera settles
+   // somewhere new, verifies on the first clean read, and convicts on
+   // two consecutive void reads once the tileset queues have drained,
+   // or sooner when the void is near total, with a hard 45 s bound.
+   var pxWatch=null;
+   function pxRevert(w,reason,probe){
+     if(w.done){ return; }
+     w.done=true; if(pxWatch===w){ pxWatch=null; }
+     if(fbWatch){ stopFbWatch(fbWatch); }
+     window.__fbFiredSeq=w.seq;
+     fbLog(w,{ev:"fire",reason:reason,oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
+              fails:(window.__tileFailedCount||0)-(window.__flightFailBase||0)});
+     var note=document.getElementById("fb3dNote");
+     if(note){ note.style.display="block"; }
+     if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
+     if(window.__noteMobileFallback){ window.__noteMobileFallback(); }
+     setImageryMode("esri");
+   }
+   function armPxWatch(seq){
+     if(window.__fbDisable||window.__fbUserOverride){ return; }
+     if(pxWatch){ pxWatch.done=true; }
+     var w={ id:"px", seq:seq, done:false, startT:Date.now(), voidStreak:0, timer:null };
+     pxWatch=w; window.__pxWatch=w;
+     var step=function(){
+       if(w.done||pxWatch!==w){ return; }
+       if(w.seq!==window.__flightSeq){ w.done=true; return; }
+       if(window.__fbUserOverride){ w.done=true; return; }
+       if(imageryMode!=="3d"){ w.done=true; return; }
+       if(drawing||gateMode||window.__draggingPoint){ w.timer=setTimeout(step,2000); return; }
+       probeScenePixelsTol(viewer.scene,10,function(probe){
+         if(w.done||pxWatch!==w){ return; }
+         var elapsed=Date.now()-w.startT;
+         if(probe && typeof probe.oliveFrac==="number"){
+           fbLog(w,{ev:"px-check",elapsed:Math.round(elapsed/100)/10,oliveFrac:Math.round(probe.oliveFrac*100)/100});
+           if(probe.oliveFrac<=0.10){
+             w.done=true; if(pxWatch===w){ pxWatch=null; }
+             fbLog(w,{ev:"px-verified",elapsed:Math.round(elapsed/100)/10,oliveFrac:Math.round(probe.oliveFrac*100)/100});
+             return;
+           }
+           var drained=false;
+           try{ var st=tileset&&tileset.statistics; drained=!!window.__flightTilesLoaded || (!!st && (st.numberOfPendingRequests||0)===0 && (st.numberOfTilesProcessing||0)===0); }catch(e){}
+           if(probe.oliveFrac>=0.55 && (drained || elapsed>=20000 || (probe.oliveFrac>=0.85 && elapsed>=12000))){ w.voidStreak++; }
+           else if(probe.oliveFrac<0.55){ w.voidStreak=0; }
+           if(w.voidStreak>=2){ pxRevert(w,"px-void",probe); return; }
+           if(elapsed>=45000){
+             if(probe.oliveFrac>=0.55){ pxRevert(w,"px-void-deadline",probe); return; }
+             w.done=true; if(pxWatch===w){ pxWatch=null; } return;
+           }
+         }
+         w.timer=setTimeout(step,2000);
+       });
+     };
+     w.timer=setTimeout(step,2500);
+   }
+   window.__armPxWatch=armPxWatch;
+   try{ viewer.camera.moveEnd.addEventListener(function(){
+     if(window.__imageryMode==="3d" && !pxWatch && !window.__fbUserOverride){ armPxWatch(window.__flightSeq||0); }
+   }); }catch(e){}
    function runFbCheck(w,k,fromInteract){
      try{
        if(w.stopped||w.fired||w.verified||fbWatch!==w){ return; }
@@ -406,7 +561,7 @@ function start(base){
    function startBg3dVerify(seq,lat,lng){
      stopBg3dVerify();
      if(window.__fbDisable){ bgLog(seq,{ev:"bg-skip",reason:"disabled"}); return; }
-     var b={ seq:seq, timers:[], startT:Date.now(), voidStreak:0, latchStreak:0, imgStreak:0, done:false, viewer:null, div:null, tilesLoaded:false, fails:0 };
+     var b={ seq:seq, timers:[], startT:Date.now(), voidStreak:0, latchStreak:0, imgStreak:0, done:false, viewer:null, div:null, tilesLoaded:false, fails:0, voidSeenTight:false };
      bgv=b;
      // The 3D tile traffic waits briefly so the flat view's tiles, the
      // first impression, are requested first.
@@ -460,13 +615,24 @@ function start(base){
      var elapsed=Date.now()-b.startT;
      probeScenePixels(b.viewer.scene,function(probe){
        if(bgv!==b||b.done){ return; }
+       // Tight second read (Dec 11, 2026): the verifier must grade what
+       // the user will actually see. A frame can pass the loose box (or
+       // verify on the tilesLoaded latch when readback fails) while the
+       // rendered pixels are still the bare globe, so a tight read that
+       // shows the exact base color dominating blocks both the imagery
+       // verdict and any later latch verdict for this address.
+       probeScenePixelsTol(b.viewer.scene,10,function(tprobe){
+       if(bgv!==b||b.done){ return; }
+       var tight=(tprobe && typeof tprobe.oliveFrac==="number")?tprobe.oliveFrac:null;
+       if(tight!==null && tight>=0.55){ b.voidSeenTight=true; }
        var verdict;
        if(probe && typeof probe.oliveFrac==="number"){
          if(probe.oliveFrac<=0.40){ verdict="imagery"; }
          else if(probe.oliveFrac>=0.65){ verdict="void"; }
          else { verdict=(probe.oliveFrac>=0.50)?"voidish":"mixed"; }
+         if(verdict==="imagery" && tight!==null && tight>0.50){ verdict="mixed"; }
        } else {
-         verdict=(b.tilesLoaded && b.fails<=10)?"latch":"unknown";
+         verdict=(b.tilesLoaded && b.fails<=10 && !b.voidSeenTight)?"latch":"unknown";
        }
        // A void read while this tileset is still loading its first tiles is
        // not evidence: the globe is bare because nothing has painted yet,
@@ -478,6 +644,7 @@ function start(base){
        if((verdict==="void"||verdict==="voidish") && (!b.tilesLoaded || bBusy)){ verdict="loading"; }
        bgLog(b.seq,{ev:"bg-check",k:k,elapsed:Math.round(elapsed/100)/10,verdict:verdict,
          oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,
+         tight:(tight===null?null:Math.round(tight*100)/100),
          n:(probe&&probe.n)?probe.n:null,fails:b.fails});
        // Verification takes two consecutive imagery reads, so a single
        // anomalous frame (a cleared frame can read as zero olive) can
@@ -503,6 +670,7 @@ function start(base){
          }
          bgFinish(b,"unavailable","never-verified",probe); return;
        }
+       });
      });
    }
    window.TARGET={lat:32.9342,lng:-97.2296};
@@ -531,6 +699,8 @@ function start(base){
          window.__flightTilesLoaded=false;
          window.__flightFailBase=window.__tileFailedCount||0;
          window.__fb3dReady=false; window.__fb3dHintShown=false; window.__fbVisited3d=false;
+         window.__mHintOverride=null;
+         try{ document.body.classList.add("fb-arrived"); }catch(e){}
          var fnote=document.getElementById("fb3dNote"); if(fnote){ fnote.style.display="none"; }
          if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
          if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
@@ -543,7 +713,10 @@ function start(base){
          window.__frameOffsetM=0;
          try{
            if(window.innerWidth<=700){
-             var hudEl=document.getElementById("hud");
+             // Dec 11, 2026: on a phone the overlay is the mobile top
+             // card now, not the desktop panel; measure whichever one
+             // is actually on screen.
+             var hudEl=(IS_MOBILE && document.getElementById("mTop"))?document.getElementById("mTop"):document.getElementById("hud");
              var ph=hudEl?hudEl.getBoundingClientRect().height:0;
              if(ph>0){ window.__frameOffsetM=((ph/2+16)/window.innerHeight)*(2*70*Math.tan(Cesium.Math.toRadians(30))); }
            }
@@ -552,6 +725,8 @@ function start(base){
          if(window.__ensureMainTileset){ window.__ensureMainTileset(); }
          setImageryMode("esri");
          fbLog({seq:seq,id:"arr"},{ev:"arrive",mode:"flat"});
+         if(window.syncMobileChrome){ window.syncMobileChrome(); }
+         if(window.__setFocusMode){ window.__setFocusMode(true); }
          if(window.__startBg3dVerify){ window.__startBg3dVerify(seq,lat,lng); }
        }catch(e){ window.__flying=false; }
      };
@@ -601,8 +776,15 @@ function syncPanelVisibility(){
  document.body.classList.toggle("drawing", !!(drawing || gateMode));
  var show=points.length>1 && !drawing && !gateMode;
  dp.style.display=show?"block":"none";
- var fb=document.getElementById("finishBar"); if(fb){ fb.style.display=show?"block":"none"; }
+ // The way to the estimate stays on screen in every post-draw state,
+ // gate mode included (Dec 11, 2026): tying finishBar to the same gate
+ // as the design panel hid it while gates were being placed, and on a
+ // phone the gate-mode panel hides the only other exit ("Done adding
+ // gates" lives in fenceCtl, which the slim drawing bar removes), so
+ // placing a gate stranded the user with no visible way forward.
+ var fb=document.getElementById("finishBar"); if(fb){ fb.style.display=(points.length>1 && !drawing)?"block":"none"; }
  if(show && window.__initFence3D){ window.__initFence3D(); }
+ if(window.syncMobileChrome){ window.syncMobileChrome(); }
 }
 function refreshLine(){
  if(lineEntity){viewer.entities.remove(lineEntity);lineEntity=null;}
@@ -618,18 +800,36 @@ function refreshLine(){
  var ro=document.getElementById("readout");
  var segDiv=document.getElementById("segments");
  if(points.length>1){
-   ro.textContent=(IS_MOBILE && (drawing || gateMode))?compactPriceText():priceText();
+   // The map screen shows footage only (Dec 11, 2026, Chase's ruling):
+   // no dollar figure anywhere on the map. The true estimate, with the
+   // design options that set it, lives in the estimate popup.
+   ro.textContent=footageText();
    var est=computeEstimate();
    var rows="";
    est.sides.forEach(function(sd){
-     rows+="<div><b>"+sd.label+"</b>&nbsp; "+sd.ft+" ft fence &nbsp;"+rateNum(sd.rate)+"/ft &nbsp;<span style='color:#ffd75e'>$"+sd.price.toLocaleString()+"</span></div>";
+     rows+="<div><b>"+sd.label+"</b>&nbsp; "+sd.ft+" ft fence</div>";
    });
-   if(est.gates){ rows+="<div><b>+</b>&nbsp; "+est.gates.count+" gate"+(est.gates.count>1?"s":"")+" &nbsp;<span style='color:#ffd75e'>$"+est.gates.price.toLocaleString()+"</span></div>"; }
+   if(est.gates){ rows+="<div><b>+</b>&nbsp; "+est.gates.count+" gate"+(est.gates.count>1?"s":"")+"</div>"; }
    segDiv.innerHTML=rows;
  } else { segDiv.innerHTML=""; }
  syncPanelVisibility();
  if(points.length===1){ ro.textContent="First corner set. Click the next corner."; }
  else if(points.length===0){ ro.textContent=""; }
+ // Live reprice inside the estimate popup (Dec 11, 2026): every design
+ // or gate change funnels through refreshLine, so when the popup is
+ // open it rebuilds its summary from the same state. The rebuild also
+ // re-freezes through captureFrozen's signature check, so what the
+ // popup shows is exactly what Save and Send store.
+ if(window.__refreshSummaryIfOpen){ window.__refreshSummaryIfOpen(); }
+}
+// Footage-only readout for the map screen: "229 ft · 4 segments",
+// plus a gate count when gates exist. No prices, per the Dec 11 ruling.
+function footageText(){
+ var ft=Math.round(totalFeet());
+ var segs=Math.max(0,points.length-1);
+ var s=ft+" ft \u00B7 "+segs+" segment"+(segs===1?"":"s");
+ if(gates.length){ s+=" \u00B7 "+gates.length+" gate"+(gates.length>1?"s":""); }
+ return s;
 }
 function addPoint(cart){
  points.push(cart); if(window.updateHint){updateHint();}
@@ -647,7 +847,7 @@ function setupDrawing(){
    if(dragging){return;}
    if(!drawing){return;}
    var cart=pickGround(click);
-   if(cart){addPoint(cart);}
+   if(cart){ redoStack.length=0; addPoint(cart); }
  },Cesium.ScreenSpaceEventType.LEFT_CLICK);
  handler.setInputAction(function(down){
    if(drawing){return;}
@@ -687,12 +887,15 @@ function setupDrawing(){
    var n=document.getElementById("drawNote"); if(!n){return;}
    n.style.display="block";
    if(window.innerWidth<=700){ var h=document.getElementById("hint"); if(h){ h.style.visibility="hidden"; } }
+   // On a phone the panel note lives in the mobile top card hint line.
+   if(IS_MOBILE){ window.__mHintOverride="Drawing is top down so measurements stay exact."; if(window.syncMobileChrome){ window.syncMobileChrome(); } }
    if(drawNoteTimer){ clearTimeout(drawNoteTimer); }
    drawNoteTimer=setTimeout(hideDrawNote,6000);
  }
  function hideDrawNote(){
    var n=document.getElementById("drawNote"); if(n){ n.style.display="none"; }
    var h=document.getElementById("hint"); if(h){ h.style.visibility=""; }
+   if(IS_MOBILE && window.__mHintOverride==="Drawing is top down so measurements stay exact."){ window.__mHintOverride=null; if(window.syncMobileChrome){ window.syncMobileChrome(); } }
    if(drawNoteTimer){ clearTimeout(drawNoteTimer); drawNoteTimer=null; }
  }
  window.__hideDrawNote=hideDrawNote;
@@ -724,11 +927,13 @@ function setupDrawing(){
  if(ib){ ib.addEventListener("click",function(){ if(imageryMode==="esri"){ window.__fbUserOverride=!!(window.__fbFiredSeq&&window.__fbFiredSeq===window.__flightSeq); } setImageryMode(imageryMode==="3d"?"esri":"3d"); }); }
  document.getElementById("clearBtn").addEventListener("click",function(){
    points=[]; pointEntities.forEach(function(e){viewer.entities.remove(e);}); pointEntities=[]; gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
+   redoStack.length=0;
    refreshLine(); updateHint();
  });
  document.getElementById("undoBtn").addEventListener("click",function(){
    if(points.length===0){return;}
-   points.pop();
+   var p=points.pop();
+   if(p){ redoStack.push(p); }
    var e=pointEntities.pop(); if(e){viewer.entities.remove(e);}
    refreshLine(); updateHint();
  });
@@ -736,6 +941,23 @@ function setupDrawing(){
 
 
 var gateMode=false, gates=[], gateEntities=[];
+// Redo stack for the mobile bottom bar (Dec 11, 2026): undo keeps the
+// popped corner here; a fresh tap on the map clears it, like any editor.
+var redoStack=[];
+function redoPoint(){
+ if(!redoStack.length){ return; }
+ var p=redoStack.pop();
+ addPoint(p);
+ if(window.updateHint){ updateHint(); }
+ if(window.syncMobileChrome){ window.syncMobileChrome(); }
+}
+function undoGate(){
+ if(!gates.length){ return; }
+ gates.pop();
+ var e=gateEntities.pop(); if(e){ viewer.entities.remove(e); }
+ refreshLine();
+ if(window.syncMobileChrome){ window.syncMobileChrome(); }
+}
 function nearestOnLine(cart){
  var best=null,bestD=1e12;
  for(var i=1;i<points.length;i++){
@@ -964,11 +1186,13 @@ window.__showFb3dHint=function(){
   if((window.__imageryMode||"3d")!=="esri"){ return; }
   window.__fb3dHintShown=true;
   var sp=document.getElementById("fb3dReady"); if(sp){ sp.style.display="inline"; }
+  var mr=document.getElementById("m3dReady"); if(mr){ mr.style.display="block"; }
   var btn=document.getElementById("imageryBtn"); if(btn){ btn.classList.add("fbPulse"); }
   try{ window.__fbLog.push({ev:"upgrade-offer",seq:window.__flightSeq||0,watch:"ui"}); }catch(e){}
 };
 window.__hideFb3dHint=function(){
   var sp=document.getElementById("fb3dReady"); if(sp){ sp.style.display="none"; }
+  var mr=document.getElementById("m3dReady"); if(mr){ mr.style.display="none"; }
   var btn=document.getElementById("imageryBtn"); if(btn){ btn.classList.remove("fbPulse"); }
 };
 function setImageryMode(m){
@@ -1025,6 +1249,10 @@ function setImageryMode(m){
    ctl.minimumZoomDistance=10;
    if(wasFlat){ applyOrbit(); }
    if(wasFlat && !window.__fbUserOverride && window.__scheduleTileFallback){ try{ window.__scheduleTileFallback(window.__flightSeq||0); }catch(e){} }
+   // Tight pixel watch arms on every entry into 3D (Dec 11, 2026): it
+   // is the rescue that grades the actual rendered pixels, including
+   // entries the older watch does not cover (a return from drawing).
+   if(window.__armPxWatch){ try{ window.__armPxWatch(window.__flightSeq||0); }catch(e){} }
  }
 }
 // Flat stage pan: Cesium's 3D camera controller has no left-drag pan with rotate
@@ -1428,6 +1656,13 @@ function clampSegLabels(){
  if(!IS_MOBILE || !viewer){ return; }
  var W=window.innerWidth, H=window.innerHeight;
  var hudB=0; try{ hudB=document.getElementById("hud").getBoundingClientRect().bottom; }catch(e){}
+ // On a phone the overlay is the mobile chrome (Dec 11, 2026): labels
+ // must also clear the top card and, in the design state, the design
+ // sheet under it.
+ try{ if(window.innerWidth<=700){
+   var mtB=document.getElementById("mTop"); if(mtB){ hudB=Math.max(hudB,mtB.getBoundingClientRect().bottom); }
+   var mdB=document.getElementById("mDesign"); if(mdB && mdB.style.display!=="none"){ hudB=Math.max(hudB,mdB.getBoundingClientRect().bottom); }
+ } }catch(e){}
  for(var i=0;i<segLabelEntities.length;i++){
    var e=segLabelEntities[i]; if(!e || !e.label){ continue; }
    var pos=null; try{ pos=e.position.getValue(viewer.clock.currentTime); }catch(err){}
@@ -1455,7 +1690,11 @@ function wireFence(){
  document.getElementById("gateBtn").addEventListener("click",function(){
    gateMode=!gateMode; window.__gateMode=gateMode;
    this.textContent=gateMode?"Done adding gates":"Add a gate";
-   document.getElementById("hint").textContent=gateMode?(window.innerWidth<=700?"Tap your fence line where each gate goes.":"Click on your fence line where each gate goes. Each gate adds $"+gatePrice()+" to the estimate."):"";
+   document.getElementById("hint").textContent=gateMode?(window.innerWidth<=700?"Tap your fence line where each gate goes.":"Click on your fence line where each gate goes."):"";
+   // The gate button now lives inside the estimate popup (Dec 11,
+   // 2026): entering gate mode closes the popup so the line is on
+   // screen to tap. Leaving gate mode just re-syncs the chrome.
+   if(gateMode){ var sm=document.getElementById("summaryModal"); if(sm){ sm.style.display="none"; } }
    syncPanelVisibility();
  });
  var gateHandler=new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
@@ -1486,6 +1725,7 @@ setInterval(function(){
 function clearAllDrawing(){
  points=[]; pointEntities.forEach(function(e){viewer.entities.remove(e);}); pointEntities=[];
  gates=[]; gateEntities.forEach(function(e){viewer.entities.remove(e);}); gateEntities=[];
+ redoStack.length=0;
  refreshLine();
 }
 function yardArrive(lat,lng,formatted){
@@ -1686,9 +1926,60 @@ function buildSummary(){
  try { if (window.FC && window.FC.captureFrozen) window.FC.captureFrozen(est); } catch(e) {}
  return {ft:est.ft, price:est.price, point:est.point};
 }
+// Popup gates row + live reprice hook (Dec 11, 2026): the popup shows
+// how many gates are placed and can remove the last one; every design
+// or gate change routes through refreshLine, which calls the hook, so
+// an open popup always displays the current state and the freeze that
+// Save and Send store is the one on screen.
+function updateSmGatesRow(){
+ var row=document.getElementById("smGatesRow"); if(!row){ return; }
+ var c=document.getElementById("smGatesCount");
+ if(gates.length){ row.style.display="block"; if(c){ c.textContent=gates.length+" gate"+(gates.length>1?"s":"")+" placed on your line."; } }
+ else { row.style.display="none"; }
+}
+function refreshSummaryIfOpen(){
+ var sm=document.getElementById("summaryModal");
+ if(sm && sm.style.display==="flex"){ buildSummary(); updateSmGatesRow(); }
+}
+window.__refreshSummaryIfOpen=refreshSummaryIfOpen;
+// Design option buttons (Dec 11, 2026): bound once here, not inside
+// the 3D preview initializer. These buttons set the material, height,
+// and style that computeEstimate prices and captureFrozen stores, and
+// since Dec 11 they live inside the estimate popup, where they must
+// work the moment the popup opens, CDN or no CDN. The preview, when
+// loaded, re-renders through its sync hook.
+function syncDesignButtons(){
+ document.querySelectorAll("[data-dmat]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-dmat")===fenceMat); });
+ document.querySelectorAll("[data-dh]").forEach(function(b){ b.classList.toggle("active", +b.getAttribute("data-dh")===window.DESIGN.height); });
+ document.querySelectorAll("[data-ds]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ds")===window.DESIGN.style); });
+ var sr=document.getElementById("styleRow"); if(sr){ sr.style.display = fenceMat==="iron" ? "none" : "flex"; }
+}
+function designChanged(){
+ syncDesignButtons();
+ if(window.__fencePreviewSync){ try{ window.__fencePreviewSync(); }catch(e){} }
+ try{ refreshLine(); }catch(e){}
+}
+document.querySelectorAll("[data-dmat]").forEach(function(b){ b.addEventListener("click",function(){
+ fenceMat=b.getAttribute("data-dmat"); designChanged(); }); });
+document.querySelectorAll("[data-dh]").forEach(function(b){ b.addEventListener("click",function(){
+ window.DESIGN.height=+b.getAttribute("data-dh"); designChanged(); }); });
+document.querySelectorAll("[data-ds]").forEach(function(b){ b.addEventListener("click",function(){
+ window.DESIGN.style=b.getAttribute("data-ds"); designChanged(); }); });
+try{ syncDesignButtons(); }catch(e){}
 document.getElementById("finishBtn").addEventListener("click",function(){
+ // Coming from gate mode, See my estimate is also the way out of it:
+ // leave gate mode cleanly first so the summary state (and the panel
+ // behind it when the modal closes) is the design state, gates placed.
+ if(gateMode){
+   gateMode=false; window.__gateMode=false;
+   var gb=document.getElementById("gateBtn"); if(gb){ gb.textContent="Add a gate"; }
+   var hn=document.getElementById("hint"); if(hn){ hn.textContent=""; }
+   syncPanelVisibility();
+ }
  buildSummary();
+ updateSmGatesRow();
  document.getElementById("summaryModal").style.display="flex";
+ setTimeout(function(){ try{ if(window.__fence3dStarted && typeof buildFence==="function"){ buildFence(); } }catch(e){} },80);
 });
 document.getElementById("smClose").addEventListener("click",function(ev){
  ev.preventDefault(); document.getElementById("summaryModal").style.display="none";
@@ -1766,6 +2057,162 @@ document.getElementById("photoInput").addEventListener("change",function(ev){
  }
  ev.target.value="";
 });
+
+// ===== Mobile chrome (Dec 11, 2026) =====
+// Phone layout in the pattern Chase approved: the map stays fullscreen
+// and the only overlays are the frosted top card (state title, one hint
+// line, the primary action always visible), the design sheet under it
+// in the design state, a bottom pill whose buttons belong to the
+// current state (unavailable ones grayed, never hidden, so the layout
+// never jumps), and a right rail with map controls only. Every button
+// drives the existing desktop handlers by id, so behavior, pricing, and
+// stage events are exactly the ones the panel already had. Desktop is
+// untouched: everything here is inert above 700px.
+function mEl(id){ return document.getElementById(id); }
+// Design options live in the estimate popup on every viewport (Dec 11,
+// 2026): move the design panel and the fence controls into the popup's
+// design container, ahead of its gates row. Handlers are attached by
+// id and class, so the move is safe, and the map screen keeps no
+// design pickers at all.
+(function(){
+  var host=mEl("smDesign"), row=mEl("smGatesRow");
+  var dp=mEl("designPanel"), fc=mEl("fenceCtl");
+  if(host&&dp){ host.insertBefore(dp,row); }
+  if(host&&fc){ host.insertBefore(fc,row); }
+  var rm=mEl("smGateRemove");
+  if(rm){ rm.addEventListener("click",function(){ undoGate(); }); }
+})();
+function mState(){
+  if(gateMode){ return "gates"; }
+  if(drawing){ return "drawing"; }
+  if(points.length>1){ return "done"; }
+  return "arrived";
+}
+function mBarBtn(act,icon,label,disabled){
+  return '<button class="mb" data-act="'+act+'"'+(disabled?" disabled":"")+'>'+
+    '<span class="mbi">'+icon+'</span>'+label+'</button>';
+}
+function buildMBar(st){
+  var bar=mEl("mBar"); if(!bar){ return; }
+  var h="";
+  if(st==="arrived"){
+    h+=mBarBtn("draw","&#9998;","Draw",false);
+    h+=mBarBtn("undo","&#8617;","Undo",points.length===0);
+    h+=mBarBtn("clear","&#10005;","Clear",points.length===0&&gates.length===0);
+    h+=mBarBtn("done","&#10003;","Done",true);
+  } else if(st==="drawing"){
+    h+=mBarBtn("undo","&#8617;","Undo",points.length===0);
+    h+=mBarBtn("redo","&#8618;","Redo",redoStack.length===0);
+    h+=mBarBtn("clear","&#10005;","Clear",points.length===0&&gates.length===0);
+    h+=mBarBtn("done","&#10003;","Done",points.length<2);
+  } else if(st==="done"){
+    h+=mBarBtn("gates","&#9776;","Gates",false);
+    h+=mBarBtn("editline","&#9998;","Edit line",false);
+  } else if(st==="gates"){
+    h+=mBarBtn("undogate","&#8617;","Undo gate",gates.length===0);
+    h+=mBarBtn("gatedone","&#10003;","Done",false);
+  }
+  bar.innerHTML=h;
+}
+function syncMobileChrome(){
+  if(!IS_MOBILE){ return; }
+  var top=mEl("mTop"); if(!top){ return; }
+  var st=mState();
+  var title=mEl("mTitle"), hint=mEl("mHint"), ro=mEl("mReadout");
+  if(st==="arrived"){ title.textContent="Your fence line"; hint.textContent="Tap Draw, then tap where your fence starts"; }
+  else if(st==="drawing"){
+    title.textContent="Your fence line";
+    hint.textContent=(points.length===0)?"Tap where your fence starts":((points.length<3)?"Tap the next corner":"Tap your first corner again to close the loop");
+  }
+  else if(st==="done"){ title.textContent="Your fence line"; hint.textContent="Your line is done"; }
+  else if(st==="gates"){ title.textContent="Add your gates"; hint.textContent="Tap your fence line to place a gate"; }
+  if(window.__mHintOverride){ hint.textContent=window.__mHintOverride; }
+  if(points.length>1){
+    // Footage only on the map screen, in every state (Dec 11, 2026).
+    ro.style.display="block";
+    ro.textContent=(st==="drawing")?(Math.round(totalFeet())+" ft so far"):footageText();
+  }
+  else if(points.length===1){ ro.style.display="block"; ro.textContent="First corner set"; }
+  else { ro.style.display="none"; ro.textContent=""; }
+  mEl("mPrimary").disabled=!(points.length>1);
+  buildMBar(st);
+  var vb=mEl("mViewBtn"); if(vb){ vb.textContent=(window.__imageryMode==="3d")?"Flat":"3D"; }
+}
+window.syncMobileChrome=syncMobileChrome;
+window.__noteMobileFallback=function(){
+  window.__mHintOverride="3D is not available at this address yet. You are drawing on the latest satellite view.";
+  syncMobileChrome();
+};
+// Full-viewport focus mode (Dec 11, 2026): on a phone, once the yard
+// loads, the tool asks its parent page to stretch the frame over the
+// whole viewport (the parent owns the frame element; the tool only
+// sends the message). The top card X comes back here: focus off, the
+// parent restores the page and its scroll position, and everything
+// drawn so far stays drawn. The reopen pill brings focus back. No
+// Fullscreen API: iPhone Safari does not support it for elements, and
+// the parent-side fixed overlay works everywhere.
+var focusOn=false;
+function setFocusMode(on){
+  if(!IS_MOBILE){ return; }
+  if(on===focusOn){ return; }
+  focusOn=on;
+  document.body.classList.toggle("fb-notfocus",!on);
+  try{ window.parent.postMessage({type:"fb-focus-mode",on:on},window.location.origin); }catch(e){}
+  // The frame is about to change size under the canvas; nudge Cesium
+  // to refit once the parent has applied it.
+  setTimeout(function(){ try{ if(viewer){ viewer.resize(); } }catch(e){} },350);
+  syncMobileChrome();
+}
+window.__setFocusMode=setFocusMode;
+function mPrimaryGo(){
+  if(points.length<2){ return; }
+  window.__mHintOverride=null;
+  if(drawing){ mEl("drawBtn").click(); }
+  mEl("finishBtn").click();
+}
+function mExitAll(){
+  // The X leaves focus mode (Dec 11, 2026): back to the page, scroll
+  // position restored by the parent, drawing and address preserved.
+  // Starting over lives on the bottom bar Clear button.
+  setFocusMode(false);
+}
+function mRecenterFn(){
+  if(!window.TARGET||!viewer){ return; }
+  try{
+    if(window.__imageryMode==="3d"){ applyOrbit(); }
+    else {
+      var h=110;
+      try{ h=Cesium.Cartesian3.distance(viewer.camera.positionWC,Cesium.Cartesian3.fromDegrees(window.TARGET.lng,window.TARGET.lat,0)); }catch(e){}
+      h=Math.max(70,Math.min(160,h));
+      viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+      var destLat=window.TARGET.lat+((window.__frameOffsetM||0)/111320);
+      viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(window.TARGET.lng,destLat,h),
+        orientation:{heading:0,pitch:Cesium.Math.toRadians(-89.9),roll:0}});
+    }
+  }catch(e){}
+}
+if(IS_MOBILE){
+  mEl("mPrimary").addEventListener("click",mPrimaryGo);
+  mEl("mExit").addEventListener("click",mExitAll);
+  mEl("mReopen").addEventListener("click",function(){ setFocusMode(true); });
+  mEl("mRecenter").addEventListener("click",mRecenterFn);
+  mEl("mViewBtn").addEventListener("click",function(){
+    mEl("imageryBtn").click();
+    syncMobileChrome();
+  });
+  mEl("mBar").addEventListener("click",function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest("[data-act]"):null;
+    if(!b||b.disabled){ return; }
+    var act=b.getAttribute("data-act");
+    if(act==="draw"||act==="done"||act==="editline"){ mEl("drawBtn").click(); }
+    else if(act==="undo"){ mEl("undoBtn").click(); }
+    else if(act==="redo"){ redoPoint(); }
+    else if(act==="clear"){ mEl("clearBtn").click(); }
+    else if(act==="gates"||act==="gatedone"){ mEl("gateBtn").click(); }
+    else if(act==="undogate"){ undoGate(); }
+    syncMobileChrome();
+  });
+}
 
 tryCdn(0);
 </script>
@@ -1882,12 +2329,11 @@ function initFence3D(){
     document.querySelectorAll("[data-ds]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-ds")===window.DESIGN.style); });
     var sr=document.getElementById("styleRow"); if(sr){ sr.style.display = fenceMat==="iron" ? "none" : "flex"; }
   }
-  document.querySelectorAll("[data-dmat]").forEach(function(b){ b.addEventListener("click",function(){
-    fenceMat=b.getAttribute("data-dmat"); build(); markActive(); try{ refreshLine(); }catch(e){} }); });
-  document.querySelectorAll("[data-dh]").forEach(function(b){ b.addEventListener("click",function(){
-    window.DESIGN.height=+b.getAttribute("data-dh"); build(); markActive(); try{ refreshLine(); }catch(e){} }); });
-  document.querySelectorAll("[data-ds]").forEach(function(b){ b.addEventListener("click",function(){
-    window.DESIGN.style=b.getAttribute("data-ds"); build(); markActive(); try{ refreshLine(); }catch(e){} }); });
+  // The option buttons are bound once at startup in the main script
+  // (Dec 11, 2026): they carry the estimate's state and must work even
+  // if this preview library is still loading or fails to load. The
+  // preview only needs to re-render when they change, via this hook.
+  window.__fencePreviewSync=function(){ build(); markActive(); };
   markActive();
 
   var dragging=false,lastX=0,idleFor=9999;
