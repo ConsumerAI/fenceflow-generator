@@ -721,7 +721,7 @@ export const lucasGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "Printing a figure here would mislead you, so none appears. A single leaf on a short subdivision drive, a pair of leaves closing an acreage entrance with electricity to bring from a distant panel, a solar powered sliding gate at a pasture opening, a motor conversion on a sound manual gate, and a business entrance cycling through the day are separate builds sharing one name. Use the calculator for a planning range with cedar, iron, pipe, pine, or pool mesh, then let the free measurement produce the written figure for your opening, your ground, and your power route.",
+          text: "Printing a figure here would mislead you, so none appears. A single leaf on a short subdivision drive, a pair of leaves closing an acreage entrance with electricity to bring from a distant panel, a solar powered sliding gate at a pasture opening, a motor conversion on a sound manual gate, and a business entrance cycling through the day are separate builds sharing one name. Use the calculator for one price with cedar, iron, pipe, pine, or pool mesh, then let the free measurement verify the measurements at the same rate for the written figure for your opening, your ground, and your power route.",
         },
       ],
     },

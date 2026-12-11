@@ -481,7 +481,7 @@ export const privacyCostGuide: SeoPage = {
   datePublished: '2026-12-01',
   breadcrumbLabel: "Privacy Fence Cost",
   metaTitle: "Privacy Fence Cost in Dallas Fort Worth | Fences Texas",
-  metaDescription: "What a privacy fence costs in Dallas Fort Worth comes down to height, footage, cedar versus pine, and board style. Run the calculator for a planning range, then get a free itemized quote.",
+  metaDescription: "What a privacy fence costs in Dallas Fort Worth comes down to height, footage, cedar versus pine, and board style. Run the calculator for one price, then get a free itemized quote.",
   businessDescription: "Fences Texas matches Dallas Fort Worth homeowners with a local fence contractor. You describe the job once, he measures and quotes it in writing, and you decide.",
   schemaService: {
     name: "Privacy Fence Installation",
@@ -526,7 +526,7 @@ export const privacyCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "Footage is the master variable, and it multiplies everything else. Rough footage is fine for a planning range in the calculator. The free measurement is where the exact line gets walked.",
+          text: "Footage is the master variable, and it multiplies everything else. Rough footage is fine for one price in the calculator. The free measurement is where the exact line gets walked.",
         },
         {
           type: "p",
@@ -606,10 +606,10 @@ export const privacyCostGuide: SeoPage = {
           items: [
           {
             title: "Run the calculator first.",
-            text: "Pick cedar or pine, enter your footage and gate count, and the planning range comes back for your yard. Because privacy is a style built in wood, choosing your wood is what prices the privacy build. Try the same footage in both woods if you are torn.",
+            text: "Pick cedar or pine, enter your footage and gate count, and one price comes back for your yard. Because privacy is a style built in wood, choosing your wood is what prices the privacy build. Try the same footage in both woods if you are torn.",
           },
           {
-            title: "Send the form when the range works.",
+            title: "Send the form when the price works.",
             text: "Your contractor will call within one business day to schedule your free measurement. At the visit the line gets walked, ground and posts get judged, and height, style, and gates get settled.",
           },
           {
@@ -689,7 +689,7 @@ export const privacyCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "A privacy fence is a promise about sight lines, built in wood, priced by footage, height, material, style, posts, gates, tear out, and ground. The cost answers in stages: a planning range from the calculator, then the exact number from a free measurement and a written itemized quote, for a backyard, a side line, or a commercial enclosure at any scale.",
+          text: "A privacy fence is a promise about sight lines, built in wood, priced by footage, height, material, style, posts, gates, tear out, and ground. The cost answers in stages: one price from the calculator, then the written itemized quote from a free measurement, with the measurements verified on site at the same rate, for a backyard, a side line, or a commercial enclosure at any scale.",
         }
       ],
     },
@@ -721,7 +721,7 @@ export const cedarCostGuide: SeoPage = {
   datePublished: '2026-12-01',
   breadcrumbLabel: "Cedar Fence Cost",
   metaTitle: "Cedar Fence Cost in Dallas Fort Worth: Grades, Styles, and Posts | Fences Texas",
-  metaDescription: "What a cedar fence costs in Dallas Fort Worth comes down to grade, board style, posts, and footage. Pick cedar in the calculator for a planning range, then get a free itemized quote.",
+  metaDescription: "What a cedar fence costs in Dallas Fort Worth comes down to grade, board style, posts, and footage. Pick cedar in the calculator for one price, then get a free itemized quote.",
   businessDescription: "Fences Texas matches Dallas Fort Worth homeowners with a local fence contractor. You describe the job once, he measures and quotes it in writing, and you decide.",
   schemaService: {
     name: "Cedar Fence Installation",
@@ -739,7 +739,7 @@ export const cedarCostGuide: SeoPage = {
         },
         {
           type: "p",
-          text: "This guide stays on the wood itself: why western red cedar carries a premium, how grade and cut change the material bill, why the posts matter more than the boards over time, and how cedar ages in a Texas yard. By the end you can pick cedar, enter your footage, and get a planning range for your own yard.",
+          text: "This guide stays on the wood itself: why western red cedar carries a premium, how grade and cut change the material bill, why the posts matter more than the boards over time, and how cedar ages in a Texas yard. By the end you can pick cedar, enter your footage, and get one price for your own yard.",
         },
         {
           type: "cta",
@@ -791,7 +791,7 @@ export const cedarCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "Footage is the lever everything else multiplies. A rough measurement is fine for the planning range, because the free measurement visit is where the real number gets set. Height is next. Six feet is the standard privacy height across the metroplex. Eight feet means longer boards, longer posts, and more material on every foot.",
+          text: "Footage is the lever everything else multiplies. A rough measurement is fine for one price, because the free measurement visit is where your contractor verifies the measurements, at the same rate. Height is next. Six feet is the standard privacy height across the metroplex. Eight feet means longer boards, longer posts, and more material on every foot.",
         },
         {
           type: "p",
@@ -846,10 +846,10 @@ export const cedarCostGuide: SeoPage = {
           items: [
           {
             title: "Run the calculator with cedar selected.",
-            text: "Cedar is the default material, listed as Cedar (Most Common). Enter your footage, pick height and style, and the planning range comes back for your yard.",
+            text: "Cedar is the default material, listed as Cedar (Most Common). Enter your footage, pick height and style, and one price comes back for your yard.",
           },
           {
-            title: "Send the form when the range works.",
+            title: "Send the form when the price works.",
             text: "Your contractor will call within one business day to schedule your free measurement. The line gets walked, and posts, gates, grade, and style get settled against your actual ground.",
           },
           {
@@ -929,7 +929,7 @@ export const cedarCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "Cedar costs more because the wood does more: it resists rot and insects on its own, stays flat, and finishes well. Grade, style, posts, gates, and footage decide where your yard lands. Run the calculator with cedar selected for your planning range, then let the free measurement turn it into an itemized written quote.",
+          text: "Cedar costs more because the wood does more: it resists rot and insects on its own, stays flat, and finishes well. Grade, style, posts, gates, and footage decide where your yard lands. Run the calculator with cedar selected for your price, then let the free measurement verify the measurements for an itemized written quote.",
         }
       ],
     },
@@ -1028,7 +1028,7 @@ export const ironCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "Pine is the budget wood, running about half of cedar per foot. Cedar sits at the top of the wood ladder. Iron sits between pine and cedar per foot. That surprises people both ways: iron feels like it should cost the most because it is metal, and like it should cost less because a see through run holds less material. The reality lands in the middle, and the levers below push a job toward one end of its range or the other.",
+          text: "Pine is the budget wood, running about half of cedar per foot. Cedar sits at the top of the wood ladder. Iron sits between pine and cedar per foot. That surprises people both ways: iron feels like it should cost the most because it is metal, and like it should cost less because a see through run holds less material. The reality lands in the middle, and the levers below push a job's total one way or the other.",
         },
         {
           type: "cta",
@@ -1096,10 +1096,10 @@ export const ironCostGuide: SeoPage = {
           items: [
           {
             title: "Run the calculator.",
-            text: "Your footage in iron, and the planning range comes back fast. Rough footage is fine, and no phone number is needed for the estimate itself.",
+            text: "Your footage in iron, and one price comes back fast. Rough footage is fine, and no phone number is needed for the estimate itself.",
           },
           {
-            title: "Send the form when the range works.",
+            title: "Send the form when the price works.",
             text: "Your contractor will call within one business day to schedule your free measurement. He walks the line, checks slope, walls, and gates, and confirms any city or HOA iron requirement.",
           },
           {
@@ -1165,7 +1165,7 @@ export const ironCostGuide: SeoPage = {
           },
           {
             q: "How does iron compare to cedar and pine on price?",
-            a: "Iron sits between them per foot. Pine runs about half of cedar, and iron lands in the middle. Style, height, gates, and fabrication move an iron job within its own range. The calculator prices all three against your same footage.",
+            a: "Iron sits between them per foot. Pine runs about half of cedar, and iron lands in the middle. Style, height, gates, and fabrication move an iron job's total. The calculator prices all three against your same footage.",
           },
           {
             q: "Will my iron fence rust?",
@@ -1184,7 +1184,7 @@ export const ironCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "Iron keeps pools visible, satisfies the iron rules covering so many back lines and front yards, and holds its line in Texas heat without rotting or warping. Its price sits between pine and cedar, set by footage, height, style, fabrication, posts, and gates, and its one real demand is respect for the finish that keeps rust away. Run your footage through the calculator, and if the range works, get the free measurement and itemized quote. Residential or commercial, short pool line or long run, the quote is free.",
+          text: "Iron keeps pools visible, satisfies the iron rules covering so many back lines and front yards, and holds its line in Texas heat without rotting or warping. Its price sits between pine and cedar, set by footage, height, style, fabrication, posts, and gates, and its one real demand is respect for the finish that keeps rust away. Run your footage through the calculator, and if the price works, get the free measurement and itemized quote. Residential or commercial, short pool line or long run, the quote is free.",
         }
       ],
     },
@@ -1293,7 +1293,7 @@ export const masterCostGuide: SeoPage = {
         },
         {
           type: "p",
-          text: "If a tape is not practical, a phone map measurement gets you close enough for a planning range. Drop points along each line in a satellite view and let it add the distances.",
+          text: "If a tape is not practical, a phone map measurement gets you close enough for one price. Drop points along each line in a satellite view and let it add the distances.",
         },
         {
           type: "p",
@@ -1413,7 +1413,7 @@ export const masterCostGuide: SeoPage = {
           },
           {
             title: "Run the calculator.",
-            text: "Pick a material, enter footage, get a planning range in about a minute. Try a second material on the same footage too.",
+            text: "Pick a material, enter footage, get one price in about a minute. Try a second material on the same footage too.",
           },
           {
             title: "Send the form.",
@@ -1509,7 +1509,7 @@ export const masterCostGuide: SeoPage = {
           items: [
           {
             q: "Why will no one just give me one price for a new fence?",
-            a: "A price without a measurement is a guess about a yard no one has seen. Footage, gates, tear out, and site conditions move the total too much. The calculator gives a planning range now.",
+            a: "A price without a measurement is a guess about a yard no one has seen. Footage, gates, tear out, and site conditions move the total too much. The calculator gives one price now.",
           },
           {
             q: "What is the cheapest way to fence a yard?",
@@ -1517,7 +1517,7 @@ export const masterCostGuide: SeoPage = {
           },
           {
             q: "How do I measure my fence line without special tools?",
-            a: "Use a satellite view on your phone, drop points at corners and gates, and let it total each run. Or walk it with a long tape. Either is close enough for a planning range.",
+            a: "Use a satellite view on your phone, drop points at corners and gates, and let it total each run. Or walk it with a long tape. Either is close enough for one price.",
           },
           {
             q: "Why did my neighbor pay less for what looks like the same fence?",
@@ -1540,7 +1540,7 @@ export const masterCostGuide: SeoPage = {
       blocks: [
         {
           type: "p",
-          text: "You do not need the whole job figured out. You need rough footage, a material you lean toward, and a written quote you can compare line by line. The calculator gives the range, the measurement gives the truth about your lot. Homes, businesses, ranches, and acreage are all welcome, and no job is too large to price properly.",
+          text: "You do not need the whole job figured out. You need rough footage, a material you lean toward, and a written quote you can compare line by line. The calculator gives one price, and your contractor verifies the measurements on site, at the same rate. Homes, businesses, ranches, and acreage are all welcome, and no job is too large to price properly.",
         },
         {
           type: "cta",

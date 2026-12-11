@@ -396,7 +396,7 @@ export const saginawRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Second: what does new cost, set beside the cost of fixing? Put your footage into the calculator on this site, get the range for a brand new fence on this yard, and place the repair quote next to that figure. The two guides linked above walk through that comparison in full. The pattern arguing for starting over looks like this: post after post testing soft down the whole line, a lean that keeps coming back a season after each reset, rails failing at one joint and then another. Then the fence is aging out as a whole, and each fix returns less service than the one before it. Should the numbers point to replacement, that is where the warranty sits: one year on workmanship, in writing, covering new installations only. Repair work does not carry that warranty as new work would.",
+          text: "Second: what does new cost, set beside the cost of fixing? Put your footage into the calculator on this site, get one price for a brand new fence on this yard, and place the repair quote next to that figure. The two guides linked above walk through that comparison in full. The pattern arguing for starting over looks like this: post after post testing soft down the whole line, a lean that keeps coming back a season after each reset, rails failing at one joint and then another. Then the fence is aging out as a whole, and each fix returns less service than the one before it. Should the numbers point to replacement, that is where the warranty sits: one year on workmanship, in writing, covering new installations only. Repair work does not carry that warranty as new work would.",
         },
         {
           type: 'links',
@@ -956,7 +956,7 @@ export const carrolltonRepair: SeoPage = {
         },
         {
           type: 'p',
-          text: "Use the calculator on this site as the yardstick: run your yard's footage through it for a new fence range, then hold the repair quote against that range. If the numbers land on replacement, the warranty line belongs to that side of the decision: new installations carry a one year workmanship warranty in writing. Repairs are not warrantied as new work.",
+          text: "Use the calculator on this site as the yardstick: run your yard's footage through it for one price for a new fence, then hold the repair quote against that price. If the numbers land on replacement, the warranty line belongs to that side of the decision: new installations carry a one year workmanship warranty in writing. Repairs are not warrantied as new work.",
         },
         {
           type: 'links',

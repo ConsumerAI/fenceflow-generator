@@ -324,7 +324,7 @@ export const coppellGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "A printed figure here would pretend unlike entrances cost alike. A single leaf a short trench from the house panel, paired leaves on a wide frontage, a solar sliding gate clear of a drainage easement, a motor conversion on a sound manual leaf, and a corridor business entrance cycling all day are five different builds. Run the calculator with cedar, iron, pipe, pine, or pool mesh for a planning range, then let the measurement visit turn that range into a written figure fitted to your opening, your ground, and your power route.",
+          text: "A printed figure here would pretend unlike entrances cost alike. A single leaf a short trench from the house panel, paired leaves on a wide frontage, a solar sliding gate clear of a drainage easement, a motor conversion on a sound manual leaf, and a corridor business entrance cycling all day are five different builds. Run the calculator with cedar, iron, pipe, pine, or pool mesh for one price, then let the measurement visit verify the measurements for a written figure fitted to your opening, your ground, and your power route.",
         },
       ],
     },
@@ -631,7 +631,7 @@ export const sachseGates: SeoPage = {
       blocks: [
         {
           type: 'p',
-          text: "A printed figure here would point you in the wrong direction, so none is printed. A short single leaf on a subdivision drive with power nearby, a paired leaf on a corner lot shaped around a sight triangle, a sliding leaf on a creek side lot with a steel requirement, a motor added to a sound manual gate, and a yard entrance cycling trucks all day have almost nothing in common beyond the word gate. Run the calculator with cedar, iron, pipe, pine, or pool mesh to get a planning range first. The number that matters comes later, once the free measurement has been done and the figure for your opening, your soil, and your power route is in front of you in writing.",
+          text: "A printed figure here would point you in the wrong direction, so none is printed. A short single leaf on a subdivision drive with power nearby, a paired leaf on a corner lot shaped around a sight triangle, a sliding leaf on a creek side lot with a steel requirement, a motor added to a sound manual gate, and a yard entrance cycling trucks all day have almost nothing in common beyond the word gate. Run the calculator with cedar, iron, pipe, pine, or pool mesh to get one price first. The number that matters comes later, once the free measurement has been done and the figure for your opening, your soil, and your power route is in front of you in writing.",
         },
       ],
     },

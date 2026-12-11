@@ -22,7 +22,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Get the yard sized up first. The calculator gives a rough range, and an Allen contractor can then turn it into a written, broken-out quote. He already builds under association rules like yours, and Fences Texas is the matchmaker, not the builder. Describe the job once. He measures, prices it, and you decide. If a letter started this, say so in the form: the compliance date shapes the schedule."
+            "text": "Get the yard sized up first. The calculator gives one price, and an Allen contractor can then turn it into a written, broken-out quote. He already builds under association rules like yours, and Fences Texas is the matchmaker, not the builder. Describe the job once. He measures, prices it, and you decide. If a letter started this, say so in the form: the compliance date shapes the schedule."
           },
           {
             "type": "cta",
@@ -79,7 +79,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put your length into the calculator and a usable range comes back in roughly thirty seconds. Use it to plan, not as a guarantee. The firm price waits for the site visit, when removal, gates, and permit work appear separately."
+            "text": "Put your length into the calculator and one price comes back in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote shows removal, gates, and permit work on their own lines."
           },
           {
             "type": "cta",
@@ -192,8 +192,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your Allen yard: the gates you actually need, whether an old fence has to come out and be hauled off, what your association requires for style and stain, and any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your Allen yard: whether an old fence has to come out and be hauled off, what your association requires for style and stain, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -238,7 +238,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Begin with the calculator.",
-                "text": "Pick a material, enter a rough footage, and see the range. No phone number needed for that ballpark."
+                "text": "Pick a material, enter a rough footage, and see your price. No phone number needed for your price."
               },
               {
                 "title": "The contractor calls you directly.",
@@ -278,7 +278,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed the calculator your footage and material and it returns a usable range in about half a minute. Treat that figure as planning only. The firm price comes once the contractor has stood in the yard, gates and permit each on their own line."
+            "text": "Feed the calculator your footage and material and it returns one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote puts gates and permit each on their own line."
           },
           {
             "type": "cta",
@@ -391,8 +391,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a starting point. Here is what it cannot see in Anna.**",
-        "Your ballpark comes from the footage and material you entered, nothing else. It cannot see whether your Anna lot is a corner lot that needs a tapered section for street visibility, whether your HOA wants its approval letter before work starts, or how many gates your yard actually needs. Those are the places where a ballpark and a firm price part ways.",
+        "**One price for what you draw. Here is what it does not include in Anna.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see whether your Anna lot is a corner lot that needs a tapered section for street visibility, whether your HOA wants its approval letter before work starts, or how many gates your yard actually needs. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will walk your line, measure it, and give you a free, written quote that spells out gates, footage, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -433,7 +433,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the estimate, then send your details.",
-                "text": "An approximate length is enough, plus new or replacement and the address. You see a ballpark first, then send your details in to request your free quote."
+                "text": "An approximate length is enough, plus new or replacement and the address. You see your price first, then send your details in to request your free quote."
               },
               {
                 "title": "The contractor calls to schedule.",
@@ -473,7 +473,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed length and material into the calculator for a broad range you can plan around, not a locked price. That only comes after an on-site measure, in writing, with removal, gates, and permit shown as separate entries."
+            "text": "Feed length and material into the calculator for one price. Your contractor verifies the measurements on site, at the same rate, and the written quote shows removal, gates, and permit as separate entries."
           },
           {
             "type": "cta",
@@ -573,7 +573,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
         "blocks": [
           {
             "type": "p",
-            "text": "A lifted section is rarely the last one a big root will move. Bedford crews fill spring and summer calendars in the order requests arrive, so start your estimate and decide once you see the range."
+            "text": "A lifted section is rarely the last one a big root will move. Bedford crews fill spring and summer calendars in the order requests arrive, so start your estimate and decide once you see your price."
           },
           {
             "type": "cta",
@@ -586,8 +586,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see the roots crossing your fence line in Bedford, whether the old fence has to come out and be hauled off, how many gates your yard actually needs, or any required permit. Those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see the roots crossing your fence line in Bedford, whether the old fence has to come out and be hauled off, or any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -628,7 +628,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the estimator, then send your details.",
-                "text": "Rough lengths for the yard and for any pasture line, plus your address. You get the ballpark first, no phone number needed to see it."
+                "text": "Rough lengths for the yard and for any pasture line, plus your address. You get your price first, no phone number needed to see it."
               },
               {
                 "title": "His call is the one to expect.",
@@ -668,7 +668,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed the calculator your lengths for a range in about thirty seconds. Split the entries if your place is split, backyard in one, pasture in the other. That range only plans; it does not promise. He sets the firm price on site, in a written quote listing removal, gates, and permit charges separately."
+            "text": "Feed the calculator your lengths for one price in about a minute. Split the entries if your place is split, backyard in one, pasture in the other. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and permit charges separately."
           },
           {
             "type": "cta",
@@ -781,8 +781,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your property: the wide gate a trailer needs, whether an old fence has to come out and be hauled off, how far the pasture line actually runs, and any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your property: the wide gate a trailer needs, whether an old fence has to come out and be hauled off, how far the pasture line actually runs, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line, backyard and pasture both, and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -823,7 +823,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Try the calculator, then send your details.",
-                "text": "Rough length, new or replacement, and the address are enough. No phone number is required to view the ballpark."
+                "text": "Rough length, new or replacement, and the address are enough. No phone number is required to view your price."
               },
               {
                 "title": "The contractor makes the call.",
@@ -863,7 +863,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed your length into the calculator for a usable range in roughly thirty seconds. A firm total waits until the contractor has measured the grade in person; his written quote lists removal, gates, and any permit separately."
+            "text": "Feed your length into the calculator for one price in about a minute. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes. The written quote lists removal, gates, and any permit separately."
           },
           {
             "type": "cta",
@@ -976,8 +976,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see your slope: whether the line steps or racks, how much extra work the low end needs, or where a gate can actually swing. It also cannot price the gates you really need, whether an old fence has to come out and be hauled off, or any required permit. Those are where a ballpark and a real price part ways on a Cedar Hill lot.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your slope: whether the line steps or racks, how much extra work the low end needs, or where a gate can actually swing. It also does not price whether an old fence has to come out and be hauled off, or any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will walk your fence line, slope and all, and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -1062,7 +1062,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed the calculator a length and material and it returns a ballpark in under a minute. Use it for planning only, not as the final number. The contractor confirms the number after measuring."
+            "text": "Feed the calculator a length and material and it returns your price in under a minute. Your contractor verifies the measurements on site, at the same rate. The written quote follows the measuring visit."
           },
           {
             "type": "cta",
@@ -1162,7 +1162,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Whether your Celina job is a backyard near the historic Downtown Square or a boundary line past the newest streets off Preston Road, the first step is the same: a real range, then a measured quote. Crews book first come, and the season fills as Celina keeps growing."
+            "text": "Whether your Celina job is a backyard near the historic Downtown Square or a boundary line past the newest streets off Preston Road, the first step is the same: one price, then a measured quote. Crews book first come, and the season fills as Celina keeps growing."
           },
           {
             "type": "cta",
@@ -1175,8 +1175,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes only from the footage and material you entered. It cannot see your Celina lot: whether part of the line is backyard and part is open boundary, how many gates you actually need, whether an old fence has to come out, or whether a run faces a street or a creek and changes material because of it. Those details are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Celina lot: whether part of the line is backyard and part is open boundary, how many gates you actually need, whether an old fence has to come out, or whether a run faces a street or a creek and changes material because of it. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -1217,7 +1217,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, finish with the form.",
-                "text": "A rough length is enough, plus the address and whether this is a first fence or a replacement. The range appears before anything is sent. The Get my free fence quote button sends the form on."
+                "text": "A rough length is enough, plus the address and whether this is a first fence or a replacement. Your price appears before anything is sent. The Get my free fence quote button sends the form on."
               },
               {
                 "title": "His call comes after the form.",
@@ -1257,7 +1257,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put a length into the calculator and a planning range comes back in roughly thirty seconds. Budget with it, do not treat it as a bid. The firm figure waits on an on site measurement, and the written quote lists removal, gates, and any permit separately."
+            "text": "Put a length into the calculator and one price comes back in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and any permit separately."
           },
           {
             "type": "cta",
@@ -1366,8 +1366,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see the slope toward the back of a Cleburne lot, whether the old fence is still standing and needs to come out, or whether your height and placement trigger any required permit. Those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see the slope toward the back of a Cleburne lot, whether the old fence is still standing and needs to come out, or whether your height and placement trigger any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for that address?** A local contractor will measure the fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -1412,7 +1412,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then complete the form.",
-                "text": "Approximate length, new build or replacement, property address. The rough range appears before any phone number is needed, and you send it onward when you are ready."
+                "text": "Approximate length, new build or replacement, property address. Your price appears before any phone number is needed, and you send it onward when you are ready."
               },
               {
                 "title": "His call arranges the measurement.",
@@ -1452,7 +1452,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "For material, pine runs near half of what cedar costs per foot. Iron lands in the middle; pool mesh is a specialty product priced on its own. Feed your length into the calculator for a range. Treat it as a planning number. A firm total arrives after the measurement, in writing."
+            "text": "For material, pine runs near half of what cedar costs per foot. Iron lands in the middle; pool mesh is a specialty product priced on its own. Feed your length into the calculator for one price. Your contractor verifies the measurements on site, at the same rate. The itemized written quote follows the measurement."
           },
           {
             "type": "cta",
@@ -1565,8 +1565,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see your yard: the gates your lot actually needs, whether an old fence has to be removed and hauled away, the trees crowding the line, or any required permit. Those are the places where a ballpark and a real price part ways in Colleyville.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your yard: whether an old fence has to be removed and hauled away, the trees crowding the line, or any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -1611,7 +1611,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send the details.",
-                "text": "A rough length, new or replacement, and your address are enough. The ballpark appears right away, no phone required."
+                "text": "A rough length, new or replacement, and your address are enough. Your price appears right away, no phone required."
               },
               {
                 "title": "He calls to set the time.",
@@ -1651,7 +1651,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed in a length and material and the calculator returns a usable range for your yard in roughly thirty seconds. Use it to plan, not as a commitment. The final number is set after an on site look, with removal, gates, and permit listed separately in writing."
+            "text": "Feed in a length and material and the calculator returns one price for your yard in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and permit separately in writing."
           },
           {
             "type": "cta",
@@ -1764,8 +1764,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your Coppell yard: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your Coppell yard: whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -1810,7 +1810,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send the form.",
-                "text": "A rough length is enough, plus the address and whether it is new or a replacement. The range comes first, before any phone number is needed."
+                "text": "A rough length is enough, plus the address and whether it is new or a replacement. Your price comes first, before any phone number is needed."
               },
               {
                 "title": "The contractor calls to set the time.",
@@ -1850,7 +1850,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put length and material into the calculator for a range in about thirty seconds, then treat it as a planning number only. The firm total comes after the contractor measures in the yard, with removal, gates, and any permit on separate lines."
+            "text": "Put length and material into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote comes after the contractor measures in the yard, with removal, gates, and any permit on separate lines."
           },
           {
             "type": "cta",
@@ -1963,8 +1963,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes from the footage and material you entered, and nothing else. It cannot price your yard itself: the gates your line actually needs, whether the old fence has to come out and be hauled off, slopes that need stepping, and any required permit. Those are the places where a ballpark and a real price part ways in DeSoto.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It does not price your yard itself: whether the old fence has to come out and be hauled off, slopes that need stepping, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -2009,7 +2009,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Run the numbers first, then send the form through.",
-                "text": "A rough length is enough. Note whether this is a fresh build or a swap, include the address, and you see a ballpark before any phone number is asked for. You send it along when you are ready."
+                "text": "A rough length is enough. Note whether this is a fresh build or a swap, include the address, and you see your price before any phone number is asked for. You send it along when you are ready."
               },
               {
                 "title": "His call picks the measuring time.",
@@ -2049,7 +2049,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed the calculator your footage and it returns a range in roughly thirty seconds. Use it to plan with, not as a guarantee. The firm number comes on site, after he measures, in writing, each cost (removal, gates, permit) spelled out on its own line."
+            "text": "Feed the calculator your footage and it returns one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote comes on site, after he measures, with each cost (removal, gates, permit) spelled out on its own line."
           },
           {
             "type": "cta",
@@ -2162,8 +2162,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes only from the footage and material you entered. It cannot see your Duncanville yard itself: the shaded corner where the ground never dries, the gates you actually need, whether an old fence has to come out and be hauled off, or any required permit. Those are the places where a ballpark and a firm price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Duncanville yard itself: the shaded corner where the ground never dries, whether an old fence has to come out and be hauled off, or any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will walk your fence line, measure it, and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -2208,7 +2208,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then submit the form.",
-                "text": "Approximate lengths work, just mark any line a neighbor shares. You see a range first, no phone entry required, and you send it on when you are ready."
+                "text": "Approximate lengths work, just mark any line a neighbor shares. You see your price first, no phone entry required, and you send it on when you are ready."
               },
               {
                 "title": "His call sorts the basics.",
@@ -2248,7 +2248,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "A neighbor's bill tells you little: his run length, gate count, and cost split differ from yours. Put your own measurements in the calculator for a range in roughly thirty seconds. Use it to plan, not as a locked price. On site the contractor verifies everything, and his written quote lists removal, gates, and permit separately."
+            "text": "A neighbor's bill tells you little: his run length, gate count, and cost split differ from yours. Put your own measurements in the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. On site the contractor verifies everything, and his written quote lists removal, gates, and permit separately."
           },
           {
             "type": "cta",
@@ -2361,8 +2361,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot tell whether your back line is shared with one neighbor or touches two, whether your neighbor is splitting the cost or you are carrying the whole side, or whether a tired old fence has to come out first. It also cannot price your gates or any required permit. Those are the places where a ballpark and a real price part ways in Euless.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot tell whether your back line is shared with one neighbor or touches two, whether your neighbor is splitting the cost or you are carrying the whole side, or whether a tired old fence has to come out first. It also does not price any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit, with shared sides noted clearly enough to show a neighbor.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -2407,7 +2407,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator and send the form.",
-                "text": "A rough length is plenty, plus whether the fence is new or a swap. You see the ballpark before any phone number is asked for."
+                "text": "A rough length is plenty, plus whether the fence is new or a swap. You see your price before any phone number is asked for."
               },
               {
                 "title": "The contractor calls to check the basics.",
@@ -2447,7 +2447,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed length and material into the calculator for a range you can plan around, nothing firmer. A real total waits for an on site measure, listed in writing with removal, gates, and any required permit as separate entries."
+            "text": "Feed length and material into the calculator for one price. Your contractor verifies the measurements on site, at the same rate, and the written quote lists removal, gates, and any required permit as separate entries."
           },
           {
             "type": "cta",
@@ -2560,8 +2560,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your yard: whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -2602,7 +2602,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the estimate, then the form.",
-                "text": "Rough length, new or replacement, plus your address. You get the ballpark right away, no phone required, before you send the form on."
+                "text": "Rough length, new or replacement, plus your address. You get your price right away, no phone required, before you send the form on."
               },
               {
                 "title": "He calls to set the measurement time.",
@@ -2642,7 +2642,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Enter a rough length in the calculator for a range in roughly thirty seconds. Treat it as a planning figure. The firm price comes after he measures on site and writes removal, gates, and permit as separate lines."
+            "text": "Enter a rough length in the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. After he measures on site, the written quote writes removal, gates, and permit as separate lines."
           },
           {
             "type": "cta",
@@ -2755,8 +2755,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your Flower Mound yard itself: how many gates a long lot really needs, whether a worn-out fence has to come out and be hauled off, and any required permit. Those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your Flower Mound yard itself: whether a worn-out fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -2797,7 +2797,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then submit the form.",
-                "text": "Rough length, your address, and whether the yard never had a fence or needs one replaced. No phone number for the ballpark; you send it on when you are ready."
+                "text": "Rough length, your address, and whether the yard never had a fence or needs one replaced. No phone number for your price; you send it on when you are ready."
               },
               {
                 "title": "His call books the measurement.",
@@ -2837,7 +2837,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put a rough length in the calculator and a usable range comes back in about thirty seconds. Plan around it, do not treat it as final. The firm price waits for the on-site measurement, with gates listed separately and a permit line added if required."
+            "text": "Put a rough length in the calculator and one price comes back in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote lists gates separately and adds a permit line if required."
           },
           {
             "type": "cta",
@@ -2906,7 +2906,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
               },
               {
                 "q": "Our house just closed and there is no fence at all. Where do we start?",
-                "a": "With the survey and the spec sheet from your closing packet. The survey fixes the lines, the spec sheet fixes the style the HOA will accept, and the calculator gives you one price to plan around."
+                "a": "With the survey and the spec sheet from your closing packet. The survey fixes the lines, the spec sheet fixes the style the HOA will accept, and the calculator gives you one price for your exact footage."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -2950,8 +2950,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether an old fence has to come out and be hauled off, what your HOA spec sheet requires, and any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your yard: whether an old fence has to come out and be hauled off, what your HOA spec sheet requires, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -2975,7 +2975,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "So get a ballpark first, then a free written quote that separates repair from replacement. Fences Texas puts you in touch with one Haltom City contractor. Describe the fence once; he measures, prices it in writing, and you decide."
+            "text": "So see your price first, then a free written quote that separates repair from replacement. Fences Texas puts you in touch with one Haltom City contractor. Describe the fence once; he measures, prices it in writing, and you decide."
           },
           {
             "type": "cta",
@@ -2992,7 +2992,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start online, finish by sending the form.",
-                "text": "Give a rough length, say new or replacement, and add where you live. The rough range comes before anyone asks for a phone number."
+                "text": "Give a rough length, say new or replacement, and add where you live. Your price comes before anyone asks for a phone number."
               },
               {
                 "title": "His call picks the measuring time.",
@@ -3032,7 +3032,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "A neighbor's invoice tells you little, since his length and gates differ from yours. Put your own measurements into the calculator; about thirty seconds later you have a range grounded in your lot. Treat it as planning only. The firm price gets set at the site visit, with removal, gates, and permit charges listed separately."
+            "text": "A neighbor's invoice tells you little, since his length and gates differ from yours. Put your own measurements into the calculator; about a minute later you have one price grounded in your lot. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and permit charges separately."
           },
           {
             "type": "cta",
@@ -3145,8 +3145,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot tell whether one side of your Haltom City fence is worth saving, whether the old posts will fight coming out, or whether your lot needs a gate you have not counted. Those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot tell whether one side of your Haltom City fence is worth saving, whether the old posts will fight coming out, or whether your lot needs a gate you have not counted. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -3190,7 +3190,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "type": "steps",
             "items": [
               {
-                "title": "Get the ballpark first.",
+                "title": "See your price first.",
                 "text": "Enter rough footage, pick new fence or replacement, add your address. No phone number is needed to see the estimate, and you can send your details on for a quote when you are ready."
               },
               {
@@ -3352,8 +3352,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range covers the fence you described. It cannot see your yard.**",
-        "The ballpark is built only from the footage and material you entered. It cannot price the gates your yard actually needs, the old fence that has to come out and be hauled away, or any required permit for your address. Those are the places where a ballpark and a firm price separate.",
+        "**One price covers the fence you draw. It does not include your yard work.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It does not price the old fence that has to come out and be hauled away, or any required permit for your address. Those land on the written quote, on their own lines.",
         "**Want the firm version?** A local contractor will walk your Hurst fence line, measure it, and give you a free written quote that lists gates, removal, and any required permit on their own lines.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -3377,7 +3377,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "That is why the estimate comes first: a range built from your real footage and material, then a local contractor measures in person and writes the quote. Fences Texas is a match, not a fence crew. Describe your yard once, and a Keller contractor measures it and writes the price for you to accept or turn down."
+            "text": "That is why the estimate comes first: one price built from your real footage and material, then a local contractor measures in person and writes the quote. Fences Texas is a match, not a fence crew. Describe your yard once, and a Keller contractor measures it and writes the price for you to accept or turn down."
           },
           {
             "type": "cta",
@@ -3394,7 +3394,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Run the calculator, then send the form.",
-                "text": "Rough length, new or replacement, your address. The ballpark comes before any phone number is asked for."
+                "text": "Rough length, new or replacement, your address. Your price comes before any phone number is asked for."
               },
               {
                 "title": "His call sets the visit.",
@@ -3434,7 +3434,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Large properties tend to need more gates, and replacements add old-fence removal. Put your length into the calculator for a useful range in roughly thirty seconds, a planning number, not a final price. That gets set on site, in a written quote listing removal, gates, and the permit separately."
+            "text": "Large properties tend to need more gates, and replacements add old-fence removal. Put your length into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate, and the written quote lists removal, gates, and the permit separately."
           },
           {
             "type": "cta",
@@ -3547,8 +3547,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your Keller yard itself: how many gates a long lot actually needs, whether a worn-out fence has to come out and be hauled off first, and any required permit for the work. On a large lot, those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your Keller yard itself: whether a worn-out fence has to come out and be hauled off first, and any required permit for the work. On a large lot, those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will walk and measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -3593,7 +3593,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then complete the form.",
-                "text": "An approximate length, new build or swap, and your Lancaster address. You see an early range before any phone number is asked for."
+                "text": "An approximate length, new build or swap, and your Lancaster address. You see your price early before any phone number is asked for."
               },
               {
                 "title": "The contractor checks the project details with you.",
@@ -3637,7 +3637,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Type a length into the calculator and, in thirty seconds, you get a range for your yard. Use it for planning only. A firm total waits until the contractor has measured, and his written quote lists tear-out, gate work, and permit items separately."
+            "text": "Type a length into the calculator and, in about a minute, you get one price for your yard. Your contractor verifies the measurements on site, at the same rate. His written quote lists tear-out, gate work, and permit items separately."
           },
           {
             "type": "cta",
@@ -3754,8 +3754,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a starting point. Here is what it cannot see from your kitchen.**",
-        "The ballpark is built from the footage and material you entered, and nothing else. It cannot see your Lancaster yard itself: how many gates you really need, whether a worn fence has to come out and be hauled away, or whether your lot needs any required permit work. Those are the places where a ballpark and a firm price part company.",
+        "**One price for what you draw. Here is what it does not include from your kitchen.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Lancaster yard itself: how many gates you really need, whether a worn fence has to come out and be hauled away, or whether your lot needs any required permit work. Those land on the written quote, on their own lines.",
         "**Want the firm version?** A local contractor will walk and measure your fence line, then give you a free written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -3840,7 +3840,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put an approximate length into the calculator for a usable range in roughly thirty seconds. Use it to plan, not to budget to the dollar. A site visit turns it into a firm written figure, with removal, gate work and permit costs shown separately."
+            "text": "Put an approximate length into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote shows removal, gate work and permit costs separately."
           },
           {
             "type": "cta",
@@ -3949,8 +3949,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see your Little Elm yard itself: whether your street-facing run needs the capped board-on-board finish, how many gates your lot calls for, whether an old fence has to come out, or whether your HOA wants its approval filed before the town permit moves. Those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Little Elm yard itself: whether your street-facing run needs the capped board-on-board finish, how many gates your lot calls for, whether an old fence has to come out, or whether your HOA wants its approval filed before the town permit moves. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -3995,7 +3995,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send the form.",
-                "text": "Give rough footage, say new or replacement, and add your address. You see the ballpark before any phone number is asked for."
+                "text": "Give rough footage, say new or replacement, and add your address. You see your price before any phone number is asked for."
               },
               {
                 "title": "His call comes next.",
@@ -4043,7 +4043,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Run the calculator for a ballpark in roughly thirty seconds. Treat it as planning only. The firm figure comes after an on-site look, in writing, with removal, gates, and permit each on its own line."
+            "text": "Run the calculator for your price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote comes after an on-site look, in writing, with removal, gates, and permit each on its own line."
           },
           {
             "type": "cta",
@@ -4160,8 +4160,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes only from the footage and material you entered. It cannot see your Mansfield yard itself: the gates you actually need, whether an old fence has to come out and be hauled away, the slope or open exposure on a south-end lot, and any required permit. Those are the places where a ballpark and a firm price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Mansfield yard itself: whether an old fence has to come out and be hauled away, the slope or open exposure on a south-end lot, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will walk and measure your fence line in Mansfield and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -4206,7 +4206,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then submit the form.",
-                "text": "Approximate length, new or replacement, and address are enough. The ballpark appears before anyone asks for a phone number."
+                "text": "Approximate length, new or replacement, and address are enough. Your price appears before anyone asks for a phone number."
               },
               {
                 "title": "He calls to set the visit.",
@@ -4246,7 +4246,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Spend thirty seconds in the calculator for a range. Use it for planning only. A firm figure waits until he measures in person, when his written quote breaks removal, gates, and any needed permit into separate lines."
+            "text": "Spend about a minute in the calculator for one price. Your contractor verifies the measurements on site, at the same rate. His written quote breaks removal, gates, and any needed permit into separate lines."
           },
           {
             "type": "cta",
@@ -4359,8 +4359,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see your yard itself: how many gates you need and how wide, whether a storm-down fence has to be torn out and hauled off, or whether your job needs a permit. Those are the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your yard itself: how many gates you need and how wide, whether a storm-down fence has to be torn out and hauled off, or whether your job needs a permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -4405,7 +4405,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send the form.",
-                "text": "An address, a rough length, and new line or replacement is enough. You see a range before anyone asks for a phone number."
+                "text": "An address, a rough length, and new line or replacement is enough. You see one price before anyone asks for a phone number."
               },
               {
                 "title": "His call sets the measuring visit.",
@@ -4449,7 +4449,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "One local wrinkle matters. Inside Midlothian city limits, pine pickets are not allowed, so the wood fence that gets built is cedar or another approved rot resistant wood, on steel posts. The calculator returns a plannable range in about thirty seconds. Call it an early estimate, never a locked price."
+            "text": "One local wrinkle matters. Inside Midlothian city limits, pine pickets are not allowed, so the wood fence that gets built is cedar or another approved rot resistant wood, on steel posts. The calculator returns one price in about a minute. Your contractor verifies the measurements on site, at the same rate."
           },
           {
             "type": "cta",
@@ -4562,8 +4562,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your yard: whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line in Midlothian and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -4644,7 +4644,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed the calculator your length and material choice and it returns a planning range, not a commitment. Only a site visit locks the price, and the written version lists removal, gates, and permit costs apart from the fence itself."
+            "text": "Feed the calculator your length and material choice and it returns one price. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes. The written quote lists removal, gates, and permit costs apart from the fence itself."
           },
           {
             "type": "cta",
@@ -4706,7 +4706,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
         "blocks": [
           {
             "type": "p",
-            "text": "**What does a fence cost in Murphy?** Length and material set the total, and length in Murphy is rarely small. Send your yard through the calculator to get a usable range. Roughly, cedar costs about twice pine per foot, iron sits between the two, and gates are priced separately. The firm figure comes at the site visit."
+            "text": "**What does a fence cost in Murphy?** Length and material set the total, and length in Murphy is rarely small. Send your yard through the calculator to get one price. Roughly, cedar costs about twice pine per foot, iron sits between the two, and gates are priced separately. Your contractor verifies the measurements on site, at the same rate."
           },
           {
             "type": "p",
@@ -4735,7 +4735,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Murphy jobs are scheduled in request order, and spring and summer slots go quickly. Begin with the estimate and decide from the range."
+            "text": "Murphy jobs are scheduled in request order, and spring and summer slots go quickly. Begin with the estimate and decide from your price."
           },
           {
             "type": "cta",
@@ -4748,8 +4748,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes from the footage and material you entered, and nothing else. It cannot see your Murphy yard: how many gates those three sides actually need, whether the old fence has to come out and be hauled off, or any required permit for your address. On a lot this size, those are exactly the places where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Murphy yard: how many gates those three sides actually need, whether the old fence has to come out and be hauled off, or any required permit for your address. On a lot this size, those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your full fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -4794,7 +4794,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send the form.",
-                "text": "Rough length, new or replacement, your address. You see the ballpark up front, no phone number asked for."
+                "text": "Rough length, new or replacement, your address. You see your price up front, no phone number asked for."
               },
               {
                 "title": "One call sets the visit.",
@@ -4834,7 +4834,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put your length into the calculator for a range in roughly thirty seconds. Treat that as planning, not a promise. The firm figure comes after an on-site look, in writing, with removal, gates, and the permit broken out."
+            "text": "Put your length into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote comes after an on-site look, in writing, with removal, gates, and the permit broken out."
           },
           {
             "type": "cta",
@@ -4951,8 +4951,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether the old fence has to come out and be hauled off, and any required permit. On a North Richland Hills replacement those three are usually where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your yard: whether the old fence has to come out and be hauled off, and any required permit. On a North Richland Hills replacement, those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -4992,8 +4992,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "type": "steps",
             "items": [
               {
-                "title": "Begin with a ballpark, then share the specifics.",
-                "text": "Rough footage, a first fence or a swap, and your address. You see the ballpark before you share your phone number."
+                "title": "Begin with your price, then share the specifics.",
+                "text": "Rough footage, a first fence or a swap, and your address. You see your price before you share your phone number."
               },
               {
                 "title": "Next, you will hear from him.",
@@ -5033,7 +5033,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Plug your measurements into the calculator for a range in roughly thirty seconds. Use it to plan, not as a final bid. The visit locks the number down, with removal, gates, and permit as separate lines."
+            "text": "Plug your measurements into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote puts removal, gates, and permit on separate lines."
           },
           {
             "type": "cta",
@@ -5098,7 +5098,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "q": "What does a fence cost in Prosper?",
-                "a": "It depends mainly on your footage and your material. Draw your fence in the calculator for one price in about a minute. Roughly, pine costs about half what cedar does per foot, iron sits between them, and gates are their own line. Your contractor verifies the measurements on site before the firm price is set."
+                "a": "It depends mainly on your footage and your material. Draw your fence in the calculator for one price in about a minute. Roughly, pine costs about half what cedar does per foot, iron sits between them, and gates are their own line. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes."
               },
               {
                 "q": "How long does the whole thing take?",
@@ -5146,8 +5146,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your Prosper yard as it actually sits: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your Prosper yard as it actually sits: whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -5191,7 +5191,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "type": "steps",
             "items": [
               {
-                "title": "You get the ballpark first.",
+                "title": "You get your price first.",
                 "text": "Give an approximate length, choose a material, and say if an existing fence needs removing. No phone number needed."
               },
               {
@@ -5232,7 +5232,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed length and material into the calculator for a planning range. Treat it as a starting point, nothing firmer. Slope, gate needs, and an aging fence to be pulled are invisible to it."
+            "text": "Feed length and material into the calculator for one price. Your contractor verifies the measurements on site, at the same rate. Slope, gate needs, and an aging fence to be pulled are invisible to it."
           },
           {
             "type": "cta",
@@ -5353,8 +5353,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range covers footage and material. Your Rockwall yard has more in it than that.**",
-        "The ballpark is built from the numbers you entered. It cannot price the gate your mower needs, the old fence that has to be torn out and hauled away, or any required permit for your address. On Rockwall lots it cannot tell whether your street sits in a district with its own fence standards, and that can change what gets built.",
+        "**One price covers footage and material. Your Rockwall yard has more in it than that.**",
+        "Your estimate prices what you draw, each line at the rate shown. It does not price the old fence that has to be torn out and hauled away, or any required permit for your address. On Rockwall lots it cannot tell whether your street sits in a district with its own fence standards, and that can change what gets built.",
         "**Want the firm version?** A local contractor will measure your line and give you a free, written quote with gates, removal, and any required permit spelled out.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -5399,7 +5399,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, finish with the form.",
-                "text": "A rough length is enough. Say whether this is new or a replacement, add the address, and see the ballpark first. You can start there when you are ready."
+                "text": "A rough length is enough. Say whether this is new or a replacement, add the address, and see your price first. You can start there when you are ready."
               },
               {
                 "title": "He calls to set the time.",
@@ -5439,7 +5439,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "The calculator turns your length into a working range in roughly thirty seconds. Use it to plan, not as a guarantee. A site visit settles the real figure, and the written quote shows removal, gates, and any permit each on its own line."
+            "text": "The calculator turns your length into one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote shows removal, gates, and any permit each on its own line."
           },
           {
             "type": "cta",
@@ -5552,8 +5552,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see your yard: the slope down toward the water, the gate you need, whether an old fence has to come out and be hauled off, and any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your yard: the slope down toward the water, the gate you need, whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -5598,7 +5598,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send the form.",
-                "text": "A rough length, fresh work or a swap, and your address. You see the early range before any call."
+                "text": "A rough length, fresh work or a swap, and your address. You see your price early before any call."
               },
               {
                 "title": "His call sets the measuring time.",
@@ -5638,7 +5638,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed your length into the calculator; a useful range appears in roughly thirty seconds. Use it to plan, not as a guarantee. Final pricing is set at the house after he measures, with removal, gates, and permit charges each listed separately in writing."
+            "text": "Feed your length into the calculator; one price appears in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and permit charges each on its own line."
           },
           {
             "type": "cta",
@@ -5747,8 +5747,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your Sachse yard: a corner side fence that runs longer than you paced off, the second gate you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your Sachse yard: a corner side fence that runs longer than you paced off, whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -5772,7 +5772,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Whether Estes Park needs a replacement or a yard off White's Chapel is getting its first fence, start with a rough range, then an itemized quote from a Southlake contractor. Fences Texas is a matching service, not a fence crew: we pair you with a local contractor, he measures and prices the job, and the decision stays yours."
+            "text": "Whether Estes Park needs a replacement or a yard off White's Chapel is getting its first fence, start with one price, then an itemized quote from a Southlake contractor. Fences Texas is a matching service, not a fence crew: we pair you with a local contractor, he measures and prices the job, and the decision stays yours."
           },
           {
             "type": "cta",
@@ -5789,7 +5789,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then send details.",
-                "text": "Rough length, address, and new or replacement is enough. The range comes first, no phone number required."
+                "text": "Rough length, address, and new or replacement is enough. Your price comes first, no phone number required."
               },
               {
                 "title": "He rings to set the visit.",
@@ -5829,7 +5829,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Put your length into the calculator for a planning range in roughly thirty seconds. The firm figure comes after he measures in the yard, with removal, gates, and permit charges separated in the written quote."
+            "text": "Put your length into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate, and the written quote separates removal, gates, and permit charges."
           },
           {
             "type": "cta",
@@ -5946,8 +5946,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see your Southlake yard itself: the mature trees the crew has to work around, the gates your lot actually needs, whether an old fence has to come out and be hauled off, or any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your Southlake yard itself: the mature trees the crew has to work around, whether an old fence has to come out and be hauled off, or any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -5992,7 +5992,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Begin with a rough price, then add the particulars.",
-                "text": "Footage, replacement or new, your address. The ballpark appears before any phone number does."
+                "text": "Footage, replacement or new, your address. Your price appears before any phone number does."
               },
               {
                 "title": "Your contractor rings to pick a time.",
@@ -6036,7 +6036,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed your measurements to the calculator for a usable range in roughly thirty seconds. Treat it as planning only. A site measurement settles the price, and the written quote lists removal, gates, and any permit separately."
+            "text": "Feed your measurements to the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and any permit separately."
           },
           {
             "type": "cta",
@@ -6149,8 +6149,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes from the footage and material you entered, nothing else. It cannot price your yard: the gates you actually need, whether that old chain link or worn wood fence has to come out and be hauled off, and any required permit. Those are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It does not price your yard: whether that old chain link or worn wood fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line in Terrell and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -6170,7 +6170,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
         "blocks": [
           {
             "type": "p",
-            "text": "The house behind you is having people over again, and your backyard is part of the show. The old fence has shrunk and warped until the gaps between boards frame your patio for the lake crowd next door, like a picket fence working in reverse. Start with a rough replacement range, then request a detailed quote, at no charge, from a contractor here in The Colony."
+            "text": "The house behind you is having people over again, and your backyard is part of the show. The old fence has shrunk and warped until the gaps between boards frame your patio for the lake crowd next door, like a picket fence working in reverse. Start with one price for the replacement, then request a detailed quote, at no charge, from a contractor here in The Colony."
           },
           {
             "type": "p",
@@ -6231,7 +6231,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Plug your measurements into the estimator above for a working range in roughly thirty seconds. Treat it as a planning figure. The firm price comes after an on-site measurement, in writing, with removal, gates, and any permit charge on separate lines."
+            "text": "Plug your measurements into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote comes after an on-site measurement, in writing, with removal, gates, and any permit charge on separate lines."
           },
           {
             "type": "cta",
@@ -6344,8 +6344,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark comes from the footage and material you entered, nothing else. It cannot price your actual yard: the gates you need, whether a tired old fence has to come out and be hauled away, and any required permit. Those are the places where a ballpark and a firm price part ways in The Colony.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It does not price your actual yard: whether a tired old fence has to come out and be hauled away, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -6390,7 +6390,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Begin with the calculator, then complete the form.",
-                "text": "A rough length will do, plus whether this is fresh work or a redo. You see an early range before sharing any phone details."
+                "text": "A rough length will do, plus whether this is fresh work or a redo. You see your price early before sharing any phone details."
               },
               {
                 "title": "The contractor reaches out next.",
@@ -6434,7 +6434,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Plug your length into the calculator for a useful range fast. Treat it as planning only. Final pricing comes after an on site look, with removal, gates, and permit work shown separately in writing."
+            "text": "Plug your length into the calculator for one price fast. Your contractor verifies the measurements on site, at the same rate. The written quote shows removal, gates, and permit work separately."
           },
           {
             "type": "cta",
@@ -6551,8 +6551,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. It cannot see a Watauga backyard up close: which of your shared lines is yours to replace, whether the old fence comes out and gets hauled off, how many gates the yard really needs, or any required permit. On a short run those details are a bigger share of the final price, not a smaller one.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see a Watauga backyard up close: which of your shared lines is yours to replace, whether the old fence comes out and gets hauled off, how many gates the yard really needs, or any required permit. On a short run those details are a bigger share of the final price, not a smaller one.",
         "**Want a firm price for your yard?** A local contractor will walk your fence line, measure it, and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -6597,7 +6597,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Run the estimate and send the form.",
-                "text": "A rough measurement is enough. Note whether the fence is new or replacing an old one. No phone number is needed to see the ballpark first."
+                "text": "A rough measurement is enough. Note whether the fence is new or replacing an old one. No phone number is needed to see your price first."
               },
               {
                 "title": "The contractor calls to arrange his visit.",
@@ -6641,7 +6641,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Feed the calculator your footage and material; it returns a range in about thirty seconds. Plan around it, but do not treat it as final. A firm total exists only after an in-person measurement, itemizing removal, gates, and any required permit."
+            "text": "Feed the calculator your footage and material; it returns one price in about a minute. Your contractor verifies measurements on site before work starts; if the measured footage differs, the total adjusts at that same rate, nothing else changes. The written quote itemizes removal, gates, and any required permit."
           },
           {
             "type": "cta",
@@ -6758,8 +6758,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a starting point. Here is what it leaves out.**",
-        "Your ballpark comes from the footage and material you entered, and nothing else. It cannot see your yard: how many gates you actually need, whether an old fence has to come out and be hauled away, or any required permit for the job. Those are the places where a ballpark and a firm price separate.",
+        "**One price for what you draw. Here is what it leaves out.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. It cannot see your yard: how many gates you actually need, whether an old fence has to come out and be hauled away, or any required permit for the job. Those land on the written quote, on their own lines.",
         "**Want the firm version?** A local contractor will walk your fence line in Waxahachie, measure it, and give you a free written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
@@ -6804,7 +6804,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
             "items": [
               {
                 "title": "Start with the calculator, then fill out the form.",
-                "text": "A rough foot count, new or replacement, and the address are enough. You see the ballpark before anyone asks for a phone number."
+                "text": "A rough foot count, new or replacement, and the address are enough. You see your price before anyone asks for a phone number."
               },
               {
                 "title": "The contractor rings to set the time.",
@@ -6844,7 +6844,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
           },
           {
             "type": "p",
-            "text": "Punch your footage into the calculator for a usable range in roughly thirty seconds. Use it for planning, not as a bid. The firm figure comes after an on-site measure, in a quote listing removal, gates, and the permit separately."
+            "text": "Punch your footage into the calculator for one price in about a minute. Your contractor verifies the measurements on site, at the same rate. The written quote lists removal, gates, and the permit separately."
           },
           {
             "type": "cta",
@@ -6944,7 +6944,7 @@ export const wave2Pages: Record<string, Wave1Page> = {
         "blocks": [
           {
             "type": "p",
-            "text": "Crews book Wylie work first come, and spring storm season fills the schedule fast. Get your range first, then choose your next step."
+            "text": "Crews book Wylie work first come, and spring storm season fills the schedule fast. Get your price first, then choose your next step."
           },
           {
             "type": "cta",
@@ -6957,8 +6957,8 @@ export const wave2Pages: Record<string, Wave1Page> = {
     "screenBlock": {
       "heading": "ESTIMATE RESULTS SCREEN COPY",
       "paras": [
-        "**That range is a planning number. Here is what it cannot see.**",
-        "Your ballpark is built from the footage and material you entered, nothing else. What it cannot price is your yard: the gates you actually need, whether an old fence has to come out and be hauled off, and any required permit. Those three are where a ballpark and a real price part ways.",
+        "**One price for what you draw. Here is what it does not include.**",
+        "Your estimate prices what you draw: your fence lines, your material, and the gates you place, each at the rate shown. What it does not price is your yard: whether an old fence has to come out and be hauled off, and any required permit. Those land on the written quote, on their own lines.",
         "**Want a firm price for your yard?** A local contractor will measure your fence line and give you a free, written quote that spells out gates, removal, and any required permit.",
         "**[Get my free fence quote]**",
         "*Your contractor will call within one business day to schedule your free measurement. No obligation.*"
