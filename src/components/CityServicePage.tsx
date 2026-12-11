@@ -14,6 +14,7 @@ import SocialProof from '@/components/SocialProof';
 import StaticServiceContent from '@/components/StaticServiceContent';
 import { Link } from 'react-router-dom';
 import { cityNeighbors, formatSlug } from '@/data/cityNeighbors';
+import { HUB_SERVICE_LABELS } from '@/lib/linkTargets';
 import { getWave1Page } from '@/data/wave1Content';
 import { Wave1ServiceLayout } from '@/components/Wave1Content';
 
@@ -231,22 +232,27 @@ const CityServicePage: React.FC<CityServicePageProps> = ({ city, service }) => {
             </div>
           </section>
 
-          {/* Sports courts pages cross-link to the same service in
-              neighboring cities, mirroring the courts neighbor block on
-              the rebuilt wave courts pages (CityLinkBlocks). */}
-          {serviceType === ServiceType.AthleticCourts && (cityNeighbors[city.toLowerCase()] ?? []).length > 0 && (
+          {/* Every city service page cross-links to the same service in
+              neighboring cities, mirroring the neighbor blocks on the
+              rebuilt wave pages (CityLinkBlocks). This block started as a
+              sports courts only fix (Dec 11, 2026, for the orphaned
+              Grapevine courts page) and was generalized to all five
+              services the same day, after the full link graph audit showed
+              the generic city service pages had a median of one inbound
+              content link: the link from their own city hub. */}
+          {(cityNeighbors[city.toLowerCase()] ?? []).length > 0 && HUB_SERVICE_LABELS[service] && (
             <section className="py-12 bg-white border-t border-secondary">
               <div className="container mx-auto px-4">
                 <div className="max-w-4xl mx-auto">
-                  <h2 className="text-2xl font-bold mb-4">Sports courts near {formattedCity}</h2>
+                  <h2 className="text-2xl font-bold mb-4">{HUB_SERVICE_LABELS[service]} near {formattedCity}</h2>
                   <ul className="space-y-2">
                     {(cityNeighbors[city.toLowerCase()] ?? []).map((slug) => (
                       <li key={slug}>
                         <Link
-                          to={`/${slug}/sports-courts`}
+                          to={`/${slug}/${service}`}
                           className="text-texas-terracotta hover:text-texas-earth transition-colors"
                         >
-                          Sports courts in {formatSlug(slug)}
+                          {HUB_SERVICE_LABELS[service]} in {formatSlug(slug)}
                         </Link>
                       </li>
                     ))}

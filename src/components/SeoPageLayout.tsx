@@ -17,6 +17,14 @@ import {
 } from '@/lib/schema';
 import { Button } from '@/components/ui/button';
 import type { SeoPage, SeoSection, SeoBlock } from '@/data/seoBatch1Content';
+import { cityNeighbors, formatSlug } from '@/data/cityNeighbors';
+import {
+  GUIDE_INDEX,
+  REPAIR_EXTRA_LINKS,
+  REPAIR_FALLBACK_NEIGHBORS,
+  repairCitySet,
+  sanitizeHref,
+} from '@/lib/linkTargets';
 
 /**
  * Renderer for SEO queue batch 1 pages (near-me hub, commercial hub,
@@ -88,10 +96,20 @@ function Block({ block }: { block: SeoBlock }) {
           ))}
         </div>
       );
-    case 'links':
+    case 'links': {
+      // Structural link cards go through the same target guard as
+      // linkGroups: entries pointing at pages that do not exist are
+      // dropped instead of rendering a dead link.
+      const items = block.items
+        .map((item) => {
+          const href = sanitizeHref(item.href);
+          return href ? { ...item, href } : null;
+        })
+        .filter((item): item is NonNullable<typeof item> => item !== null);
+      if (items.length === 0) return null;
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
-          {block.items.map((item, i) => (
+          {items.map((item, i) => (
             <Link
               key={i}
               to={item.href}
@@ -103,6 +121,7 @@ function Block({ block }: { block: SeoBlock }) {
           ))}
         </div>
       );
+    }
     default:
       return null;
   }
@@ -184,12 +203,28 @@ function Hero({ page }: { page: SeoPage }) {
 
 function LinkGroups({ page }: { page: SeoPage }) {
   if (!page.linkGroups) return null;
+  // Hand authored link lists drift as batches land: they have pointed at
+  // cities the site does not serve and at repair and permit pages that
+  // were never built. The guard in src/lib/linkTargets.ts drops entries
+  // whose target provably does not exist, and drops a group left empty.
+  const groups = page.linkGroups.groups
+    .map((group) => ({
+      ...group,
+      links: group.links
+        .map((link) => {
+          const href = sanitizeHref(link.href);
+          return href ? { ...link, href } : null;
+        })
+        .filter((link): link is NonNullable<typeof link> => link !== null),
+    }))
+    .filter((group) => group.links.length > 0);
+  if (groups.length === 0) return null;
   return (
     <section className="py-12 md:py-16 bg-white">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold mb-6">{renderInline(page.linkGroups.heading)}</h2>
-          {page.linkGroups.groups.map((group, gi) => (
+          {groups.map((group, gi) => (
             <div key={gi} className="mb-8">
               <h3 className="text-lg font-semibold mb-3">{renderInline(group.label)}</h3>
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -203,6 +238,77 @@ function LinkGroups({ page }: { page: SeoPage }) {
               </ul>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Automatic neighbor block for the dedicated fence repair city pages.
+ * The hand authored repair link lists named the nearest towns whether or
+ * not a repair page existed there, and newer repair pages never got added
+ * to anyone's list, which left six repair pages with zero inbound links
+ * in the Dec 11, 2026 audit. This block is computed from the geographic
+ * neighbor data filtered to the cities that actually have a repair page,
+ * so every repair page links to real neighbors and is linked back.
+ */
+function RepairNeighbors({ page }: { page: SeoPage }) {
+  const [city] = page.slug.split('/');
+  if (!page.slug.endsWith('/fence-repair') || !repairCitySet.has(city)) return null;
+  const filtered = (cityNeighbors[city] ?? []).filter((slug) => repairCitySet.has(slug));
+  const base = filtered.length > 0 ? filtered : (REPAIR_FALLBACK_NEIGHBORS[city] ?? []);
+  const slugs = [...new Set([...base, ...(REPAIR_EXTRA_LINKS[city] ?? [])])].filter(
+    (slug) => slug !== city && repairCitySet.has(slug),
+  );
+  if (slugs.length === 0) return null;
+  return (
+    <section className="py-12 bg-white border-t border-secondary">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold mb-4">Fence repair near {page.leadCity}</h2>
+          <ul className="space-y-2">
+            {slugs.map((slug) => (
+              <li key={slug}>
+                <Link
+                  to={`/${slug}/fence-repair`}
+                  className="text-texas-terracotta hover:text-texas-earth transition-colors"
+                >
+                  Fence repair in {formatSlug(slug)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Guide index for guide pages. Guides cross-linked through hand picked
+ * subsets in their link lists, and /guides/fence-removal-cost appeared in
+ * no other guide's list, leaving it with zero inbound links in the
+ * Dec 11, 2026 audit. Every guide now carries the full guide index, so a
+ * new guide is linked from the whole family the day it ships.
+ */
+function GuideIndex({ page }: { page: SeoPage }) {
+  if (!page.slug.startsWith('guides/')) return null;
+  const others = GUIDE_INDEX.filter((guide) => guide.slug !== page.slug);
+  return (
+    <section className="py-12 md:py-16 bg-white border-t border-secondary">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold mb-6">More fence guides</h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {others.map((guide) => (
+              <li key={guide.slug}>
+                <Link to={`/${guide.slug}`} className="text-texas-terracotta hover:underline">
+                  {guide.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -249,6 +355,8 @@ export function SeoPageLayout({ page }: { page: SeoPage }) {
             <BodySection key={i} section={section} tinted={i % 2 === 1} />
           ))}
           <LinkGroups page={page} />
+          <RepairNeighbors page={page} />
+          <GuideIndex page={page} />
           {page.showPartnerProof && <PartnerProof />}
           <section className="py-16 md:py-20 bg-texas-terracotta/10">
             <div className="container mx-auto px-4">
