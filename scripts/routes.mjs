@@ -35,7 +35,7 @@ export const HUB_SERVICES = [
 // published: home, near-me, 5 hubs, 100 cities, 500 city x service),
 // plus the guides added by the SEO queue (batch 1, Nov 30, 2026;
 // batch 2, Dec 1, 2026).
-const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '/guides/wood-fence-cost', '/guides/chain-link-fence-cost', '/guides/aluminum-fence-cost', '/guides/metal-fence-cost', '/guides/privacy-fence-cost', '/guides/cedar-fence-cost', '/guides/iron-fence-cost', '/guides/fence-installation-cost', '/guides/how-to-stain-a-fence', '/guides/repair-or-replace-fence', '/guides/how-often-stain-cedar-fence-texas', '/guides/cedar-vs-pine-fence', '/guides/texas-pool-fence-code', '/guides/gate-installation-cost', '/guides/fence-removal-cost', '/guides/fence-permits-dfw'];
+const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '/guides/wood-fence-cost', '/guides/chain-link-fence-cost', '/guides/aluminum-fence-cost', '/guides/metal-fence-cost', '/guides/privacy-fence-cost', '/guides/cedar-fence-cost', '/guides/iron-fence-cost', '/guides/fence-installation-cost', '/guides/how-to-stain-a-fence', '/guides/repair-or-replace-fence', '/guides/how-often-stain-cedar-fence-texas', '/guides/cedar-vs-pine-fence', '/guides/texas-pool-fence-code', '/guides/gate-installation-cost', '/guides/fence-removal-cost', '/guides/fence-permits-dfw', '/guides/ranch-farm-fencing'];
 
 // City x service pages that are not part of the 5 hub services cross
 // product: the repair city pages from the SEO queue (batch 2, Dec 1,
