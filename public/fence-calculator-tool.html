@@ -14,6 +14,10 @@
 #hud button.secondary{background:#444;color:#fff}
 #readout{margin-top:8px;font-size:14px;color:#ffd75e;min-height:20px}
 #veil{position:absolute;inset:0;z-index:20;background:#0b1c2c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-direction:column;gap:10px}
+#flatLoad{position:absolute;inset:0;z-index:15;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(11,28,44,.45);color:#fff;font-size:15px;text-align:center;padding:24px;box-sizing:border-box;pointer-events:none}
+#flatLoad .flSpin{width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:flSpinK .9s linear infinite}
+@keyframes flSpinK{to{transform:rotate(360deg)}}
+#flatLoad .flMsg{max-width:340px;line-height:1.5}
 .cesium-widget-errorPanel{display:none!important}
 .drawing #c{cursor:crosshair}
 #fdAc .acItem{padding:12px 14px;cursor:pointer;border-top:1px solid #eef2f5;font-size:14.5px;line-height:1.4;color:#1c2733;-webkit-tap-highlight-color:transparent}
@@ -95,6 +99,7 @@
 </style></head>
 <body><div id="c"></div>
 <div id="veil"><div>Loading your yard in 3D...</div><div style="font-size:13px;opacity:.75">Streaming Google's photorealistic model of your property</div></div>
+<div id="flatLoad"><div class="flSpin"></div><div class="flMsg">Loading your satellite view...</div></div>
 
 <div id="frontDoor" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(10,14,18,0.30)">
  <div style="background:#fff;border-radius:16px;padding:28px 26px;max-width:420px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,0.35);color:#1c2733;font-family:inherit">
@@ -213,6 +218,7 @@
 <div id="hudBtns"><button id="drawBtn">Draw my fence line</button><button id="undoBtn" class="secondary">Undo last point</button><button id="clearBtn" class="secondary">Clear</button></div>
 <style>@keyframes fbPulseK{0%{box-shadow:0 0 0 0 rgba(255,215,94,.55)}70%{box-shadow:0 0 0 10px rgba(255,215,94,0)}100%{box-shadow:0 0 0 0 rgba(255,215,94,0)}}.fbPulse{animation:fbPulseK 1.5s ease-out 3}</style><div id="imageryRow"><button id="imageryBtn" class="secondary" style="font-size:11px;padding:5px 9px;opacity:.85">Flat satellite</button><span id="fb3dReady" style="display:none;font-size:11px;color:#ffd75e;margin-left:6px">3D view ready</span></div>
 <div id="fb3dNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">3D is not available at this address yet. You are drawing on the latest satellite view.</div>
+<div id="fbFlatNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">The sharpest satellite view is not loading right now. You are drawing on the backup satellite view.</div>
 <div id="drawNote" style="display:none;font-size:12px;color:#ffd75e;margin-top:4px">Drawing is top down so measurements stay exact.</div>
 <div id="readout"></div><div id="segments" style="margin-top:4px;font-size:13px;line-height:1.45;color:#fff"></div><div id="designPanel" style="display:none;margin-top:10px;background:#f4f6f7;border-radius:10px;padding:8px;color:#222;max-width:316px">
 <div style="font-weight:700;font-size:14px;margin:2px 2px 6px">Design your fence</div>
@@ -726,6 +732,7 @@ function start(base){
          window.__mHintOverride=null;
          try{ document.body.classList.add("fb-arrived"); }catch(e){}
          var fnote=document.getElementById("fb3dNote"); if(fnote){ fnote.style.display="none"; }
+         flatHideNote();
          if(window.__hideFb3dHint){ window.__hideFb3dHint(); }
          if(window.__stopBg3dVerify){ window.__stopBg3dVerify(); }
          window.__arriveFlatH=70;
@@ -1181,23 +1188,175 @@ function g2dGetSession(){
     .catch(function(e){ g2dPromise=null; throw e; });
   return g2dPromise;
 }
+// Flat-arrival imagery rescue (Dec 11, 2026, evening): the Google 2D
+// daily tile quota ran out mid-evening. Session creation still
+// succeeded, so the swap in ensureFlatLayer removed the Esri backup
+// exactly as designed, and then Google refused every tile (HTTP 429):
+// the flat stage sat on the bare globe color with no loading state,
+// no error, and no way back. The rescue keeps the Google layer
+// primary whenever it actually paints, and adds the three things
+// that were missing: a loading state over the map until tiles paint
+// (graded on the rendered pixels with the tight tolerance, the same
+// ground truth the snapshot gate uses), tile-level error detection
+// that reinstates the Esri layer as the drawing surface with a note,
+// and a human message when both providers fail. Once rescued, the
+// session stays on Esri; returning to Google mid-session is
+// deliberately out of scope, and a fresh page load retries Google.
+var flatState={ gen:0, phase:"idle", googleErr:0, esriErr:0, voidStreak:0,
+                armAt:0, googleAt:0, rescueAt:0, rescued:false, timers:[] };
+window.__flatState=flatState;
+function flatLog(entry){ try{ window.__fbLog=window.__fbLog||[]; window.__fbLog.push(entry); }catch(e){} try{ console.log("[fb]",JSON.stringify(entry)); }catch(e){} }
+function flatProbe(done){
+  // One-shot pixel readback hooked into postRender so the canvas
+  // still holds the frame. Tight box (plus or minus 10 per channel
+  // around the exact globe base color 119,129,95): real imagery
+  // reads near zero, a bare globe near one.
+  var finished=false;
+  function finish(v){ if(finished){ return; } finished=true; try{ viewer.scene.postRender.removeEventListener(listener); }catch(e){} done(v); }
+  function listener(){
+    try{
+      var W=viewer.scene.drawingBufferWidth||0, H=viewer.scene.drawingBufferHeight||0;
+      if(!W||!H){ finish(null); return; }
+      var fr=[0.18,0.32,0.46,0.60,0.74,0.86], olive=0, n=0;
+      for(var i=0;i<fr.length;i++){
+        for(var j=0;j<fr.length;j++){
+          var x=Math.min(W-1,Math.max(0,Math.round(fr[i]*(W-1))));
+          var y=Math.min(H-1,Math.max(0,Math.round((1-fr[j])*(H-1))));
+          var px=viewer.scene.context.readPixels({x:x,y:y,width:1,height:1});
+          if(!px||px.length<3){ continue; }
+          n++;
+          if(Math.abs(px[0]-119)<=10 && Math.abs(px[1]-129)<=10 && Math.abs(px[2]-95)<=10 && px[1]>=px[2] && px[1]>=px[0]-10){ olive++; }
+        }
+      }
+      if(!n){ finish(null); return; }
+      finish({oliveFrac:olive/n, n:n});
+    }catch(e){ finish(null); }
+  }
+  try{ viewer.scene.postRender.addEventListener(listener); viewer.scene.requestRender(); }
+  catch(e){ finish(null); }
+  setTimeout(function(){ finish(null); },1500);
+}
+function flatShowLoad(){
+  var el=document.getElementById("flatLoad"); if(!el){ return; }
+  var sp=el.querySelector(".flSpin"); if(sp){ sp.style.display=""; }
+  var m=el.querySelector(".flMsg"); if(m){ m.textContent="Loading your satellite view..."; }
+  el.style.display="flex";
+}
+function flatShowError(){
+  var el=document.getElementById("flatLoad"); if(!el){ return; }
+  var sp=el.querySelector(".flSpin"); if(sp){ sp.style.display="none"; }
+  var m=el.querySelector(".flMsg"); if(m){ m.textContent="Something is wrong with the satellite imagery right now. Check your connection and try again in a moment."; }
+  el.style.display="flex";
+}
+function flatHideLoad(){ var el=document.getElementById("flatLoad"); if(el){ el.style.display="none"; } }
+function flatShowNote(){
+  var n=document.getElementById("fbFlatNote"); if(n){ n.style.display="block"; }
+  window.__mHintOverride="The sharpest satellite view is not loading right now. You are drawing on the backup satellite view.";
+  if(window.syncMobileChrome){ try{ window.syncMobileChrome(); }catch(e){} }
+}
+function flatHideNote(){ var n=document.getElementById("fbFlatNote"); if(n){ n.style.display="none"; } }
+function flatWatchStop(){
+  for(var i=0;i<flatState.timers.length;i++){ clearTimeout(flatState.timers[i]); }
+  flatState.timers=[];
+}
+function flatSurface(){ return (flatState.rescued||!g2dLayer)?"esri":"google"; }
+function flatPainted(probe){
+  flatState.phase="painted"; flatWatchStop(); flatHideLoad();
+  flatLog({ev:"flat-painted",surface:flatSurface(),oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,elapsed:Date.now()-flatState.armAt});
+}
+function flatFail(reason){
+  if(flatState.phase==="failed"){ return; }
+  flatState.phase="failed"; flatWatchStop(); flatShowError();
+  flatLog({ev:"flat-failed",reason:reason,googleErr:flatState.googleErr,esriErr:flatState.esriErr});
+}
+function flatRescue(reason){
+  if(flatState.rescued){ return; }
+  flatState.rescued=true; flatState.rescueAt=Date.now(); flatState.esriErr=0;
+  if(g2dLayer){ try{ viewer.imageryLayers.remove(g2dLayer,true); }catch(e){} if(esriLayer===g2dLayer){ esriLayer=null; } g2dLayer=null; }
+  if(!esriLayer){ esriLayer=makeEsriBackupLayer(); }
+  esriLayer.show=(imageryMode==="esri");
+  flatShowNote();
+  flatLog({ev:"flat-rescue",reason:reason,googleErr:flatState.googleErr});
+  // The check that fired the rescue returns without scheduling the
+  // next one, so the rescue itself keeps the chain alive: the Esri
+  // surface now gets graded by the same loop that convicted Google.
+  var gen=flatState.gen;
+  flatState.timers.push(setTimeout(function(){ flatCheck(gen); },2500));
+}
+function flatCheck(gen){
+  if(gen!==flatState.gen||flatState.phase!=="loading"||imageryMode!=="esri"){ return; }
+  flatProbe(function(probe){
+    if(gen!==flatState.gen||flatState.phase!=="loading"||imageryMode!=="esri"){ return; }
+    var now=Date.now(), elapsed=now-flatState.armAt;
+    if(probe && typeof probe.oliveFrac==="number" && probe.oliveFrac<=0.10){ flatPainted(probe); return; }
+    var voidRead=!!(probe && typeof probe.oliveFrac==="number" && probe.oliveFrac>=0.55);
+    if(probe && typeof probe.oliveFrac==="number"){ flatState.voidStreak=voidRead?(flatState.voidStreak+1):0; }
+    if(elapsed>=900){ flatShowLoad(); }
+    if(flatSurface()==="google"){
+      // Cesium requests only a handful of tiles for the framed view
+      // and counts each refused tile once, so the error count
+      // plateaus low even when every tile is being refused: a void
+      // canvas plus a few provider errors is already a conviction,
+      // and a merely slow layer (zero errors) never trips these.
+      if(elapsed>=3500 && voidRead && flatState.googleErr>=4){ flatRescue("google-tile-errors"); return; }
+      if(elapsed>=5900 && voidRead && flatState.voidStreak>=2 && flatState.googleErr>=1){ flatRescue("google-tile-errors"); return; }
+      if(elapsed>=3500 && flatState.googleErr>=15){ flatRescue("google-tile-errors"); return; }
+      // The deadline runs on the Google layer's own clock (it is
+      // born when the session resolves, after the watch arms) and
+      // only convicts a still-void canvas: a slow layer that is
+      // visibly painting (partial reads) gets until the hard cap.
+      var gElapsed=now-(flatState.googleAt||flatState.armAt);
+      if(gElapsed>=20000 && voidRead){ flatRescue("google-deadline"); return; }
+      if(gElapsed>=45000){ flatRescue("google-deadline"); return; }
+    } else {
+      var sElapsed=flatState.rescued?(now-flatState.rescueAt):elapsed;
+      if(sElapsed>=4000 && ((flatState.esriErr>=6 && voidRead)||flatState.esriErr>=15)){ flatFail("esri-tile-errors"); return; }
+      if(sElapsed>=20000 && (voidRead||flatState.esriErr>=1)){ flatFail("esri-deadline"); return; }
+    }
+    flatLog({ev:"flat-check",elapsed:elapsed,surface:flatSurface(),oliveFrac:(probe&&typeof probe.oliveFrac==="number")?Math.round(probe.oliveFrac*100)/100:null,googleErr:flatState.googleErr,esriErr:flatState.esriErr});
+    // Keep the chain alive until a verdict: one check schedules the
+    // next, so no failure pattern can stall the watch between fixed
+    // timers.
+    flatState.timers.push(setTimeout(function(){ flatCheck(gen); },2500));
+  });
+}
+function flatWatchArm(){
+  flatState.gen++; flatWatchStop();
+  flatState.phase="loading"; flatState.googleErr=0; flatState.esriErr=0; flatState.voidStreak=0; flatState.armAt=Date.now();
+  flatHideLoad();
+  if(flatState.rescued){ flatShowNote(); }
+  var gen=flatState.gen;
+  flatState.timers.push(setTimeout(function(){ flatCheck(gen); },900));
+  flatLog({ev:"flat-watch-arm",surface:flatSurface(),rescued:flatState.rescued});
+}
+window.__flatWatchArm=flatWatchArm;
 function makeEsriBackupLayer(){
-  return viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+  var prov=new Cesium.UrlTemplateImageryProvider({
     url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     maximumLevel:19, credit:"Esri World Imagery"
-  }));
+  });
+  try{ prov.errorEvent.addEventListener(function(){ flatState.esriErr++; }); }catch(e){}
+  return viewer.imageryLayers.addImageryProvider(prov);
 }
 function ensureFlatLayer(){
   if(esriLayer){ esriLayer.show=true; return; }
   esriLayer=makeEsriBackupLayer();
   g2dGetSession().then(function(sess){
     if(g2dLayer){ return; }
-    g2dLayer=viewer.imageryLayers.addImageryProvider(new Cesium.UrlTemplateImageryProvider({
+    if(flatState.rescued){ return; }
+    var prov=new Cesium.UrlTemplateImageryProvider({
       url:"https://tile.googleapis.com/v1/2dtiles/{z}/{x}/{y}?session="+sess+"&key="+AC_KEY,
       maximumLevel:20, credit:"Google Maps"
-    }));
+    });
+    try{ prov.errorEvent.addEventListener(function(){ flatState.googleErr++; }); }catch(e){}
+    flatState.googleAt=Date.now();
+    g2dLayer=viewer.imageryLayers.addImageryProvider(prov);
     g2dLayer.show=(imageryMode==="esri");
     if(esriLayer && esriLayer!==g2dLayer){ try{ viewer.imageryLayers.remove(esriLayer,true); }catch(e){} esriLayer=g2dLayer; }
+    // The flat surface just changed under the watch (Esri first paint
+    // may already have cleared it): re-arm so the Google layer itself
+    // is graded on the rendered pixels before anyone trusts it.
+    if(imageryMode==="esri"){ flatWatchArm(); }
   }).catch(function(){ /* Esri backup already in place */ });
 }
 // "3D view ready" hint (Dec 8, 2026): raised once per flight when background
@@ -1233,6 +1392,7 @@ function setImageryMode(m){
    imageryMode="esri"; window.__imageryMode="esri";
    if(tileset){tileset.show=false;}
    ensureFlatLayer();
+   flatWatchArm();
    if(btn){btn.style.background="#2b6cb0";btn.style.color="#fff";btn.textContent=window.__fbVisited3d?"Back to 3D view":"3D view";}
    // Flat stage: pan and zoom only, no tilt or rotate, camera straight down over the house.
    ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=false;
@@ -1266,6 +1426,7 @@ function setImageryMode(m){
    if(window.__fb3dReady){ try{ window.__fbLog.push({ev:"upgrade",seq:window.__flightSeq||0,watch:"ui",ready:true}); }catch(e){} }
    if(tileset){tileset.show=true;}
    if(esriLayer){esriLayer.show=false;}
+   flatWatchStop(); flatHideLoad();
    if(btn){btn.style.background="";btn.style.color="";btn.textContent="Flat satellite";}
    var fn2=document.getElementById("fb3dNote"); if(fn2){ fn2.style.display="none"; }
    ctl.enableRotate=false; ctl.enableTilt=false; ctl.enableLook=true;
