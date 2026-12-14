@@ -221,6 +221,16 @@ export const hutchinsCommercial: SeoPage = {
           type: 'p',
           text: "Repair work stands on equal footing with new construction here. A delivery truck can knock a gate out of true in one afternoon. Clay movement can tilt a screen section across a few seasons. Utility work can leave a yard line cut open. Any one of those can be the whole engagement, scoped and priced in writing on its own terms.",
         },
+        {
+          type: 'links',
+          items: [
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "the opening figure for its five materials, drawn on your own site.",
+            },
+          ],
+        },
       ],
     },
     {
@@ -270,6 +280,16 @@ export const hutchinsCommercial: SeoPage = {
               label: "Access control",
               href: "/access-control",
               text: "entry hardware including keypads, card readers, and remotes.",
+            },
+            {
+              label: "Residential fencing",
+              href: "/residential-fencing",
+              text: "new fences for houses across the metro area.",
+            },
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "draw the fence on the actual site and see the estimate for the materials it prices.",
             },
             {
               label: "Hutchins city page",
@@ -391,6 +411,7 @@ export const hutchinsCommercial: SeoPage = {
           { label: "Cedar Hill", href: "/cedar-hill/commercial-fencing" },
           { label: "Duncanville", href: "/duncanville/commercial-fencing" },
           { label: "Seagoville", href: "/seagoville/commercial-fencing" },
+          { label: "Glenn Heights", href: "/glenn-heights/commercial-fencing" },
         ],
       },
     ],
@@ -617,6 +638,16 @@ export const benbrookCommercial: SeoPage = {
           type: 'p',
           text: "Repair work sits alongside new construction. A screen section shoved out of line by a delivery vehicle, or a gate that stopped latching at closing time, can each be the entire job, quoted on separate written terms during the visit.",
         },
+        {
+          type: 'links',
+          items: [
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "a starting figure for the five materials, sketched on the property itself.",
+            },
+          ],
+        },
       ],
     },
     {
@@ -666,6 +697,16 @@ export const benbrookCommercial: SeoPage = {
               label: "Access control",
               href: "/access-control",
               text: "entry hardware covering keypads, readers, and related systems.",
+            },
+            {
+              label: "Residential fencing",
+              href: "/residential-fencing",
+              text: "new fences for houses throughout the metro area.",
+            },
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "draw the fence first and see the estimate for the five materials it prices.",
             },
             {
               label: "Benbrook city page",
@@ -784,6 +825,8 @@ export const benbrookCommercial: SeoPage = {
           { label: "River Oaks", href: "/river-oaks/commercial-fencing" },
           { label: "White Settlement", href: "/white-settlement/commercial-fencing" },
           { label: "Fort Worth", href: "/fort-worth/commercial-fencing" },
+          { label: "Aledo", href: "/aledo/commercial-fencing" },
+          { label: "Granbury", href: "/granbury/commercial-fencing" },
         ],
       },
     ],
@@ -989,6 +1032,16 @@ export const grandPrairieCommercial: SeoPage = {
           type: 'p',
           text: "Masonry Type 1 walls, chain link yard perimeters, cement fiberboard Type 3 screens, and gate operators are all measured during the visit and folded into the same written quote. Repair work belongs in the same conversation: a gate knocked out of line, a cracked masonry screen, or a leaning wood screen can be a job all by itself, quoted on separate written terms, with the Section 8.10.5 casualty rule checked for a nonconforming line.",
         },
+        {
+          type: 'links',
+          items: [
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "the starting figure for its five materials, drawn on the site.",
+            },
+          ],
+        },
       ],
     },
     {
@@ -1034,6 +1087,16 @@ export const grandPrairieCommercial: SeoPage = {
               label: "Access control",
               href: "/access-control",
               text: "readers, keypads, and entry hardware.",
+            },
+            {
+              label: "Residential fencing",
+              href: "/residential-fencing",
+              text: "new fences for houses across the metro.",
+            },
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "draw the line on the site and see the estimate before the visit.",
             },
             {
               label: "Grand Prairie city page",

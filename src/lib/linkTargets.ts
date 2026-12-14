@@ -108,6 +108,7 @@ export const GUIDE_INDEX: { slug: string; label: string }[] = [
   { slug: 'guides/gate-installation-cost', label: 'Gate installation cost' },
   { slug: 'guides/fence-removal-cost', label: 'Fence removal cost' },
   { slug: 'guides/fence-permits-dfw', label: 'Fence permits in DFW' },
+  { slug: 'guides/ranch-farm-fencing', label: 'Ranch and farm fencing' },
 ];
 
 /**
