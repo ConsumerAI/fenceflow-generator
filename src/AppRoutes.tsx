@@ -84,6 +84,9 @@ import RanchFarmFencingGuidePage from './pages/ranch-farm-fencing-guide';
 import SouthlakeAutomaticGatesPage from './pages/southlake-automatic-gates';
 import FortWorthCommercialFencingPage from './pages/fort-worth-commercial-fencing';
 import HutchinsCommercialFencingPage from './pages/hutchins-commercial-fencing';
+import SaginawCommercialFencingPage from './pages/saginaw-commercial-fencing';
+import CarrolltonCommercialFencingPage from './pages/carrollton-commercial-fencing';
+import SaginawAccessControlPage from './pages/saginaw-access-control';
 import BenbrookCommercialFencingPage from './pages/benbrook-commercial-fencing';
 import GrandPrairieCommercialFencingPage from './pages/grand-prairie-commercial-fencing';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
@@ -296,6 +299,9 @@ function AppRoutes() {
         <Route path={logRoute("/southlake/automatic-gates", "SouthlakeAutomaticGatesPage")} element={<SouthlakeAutomaticGatesPage />} />
         <Route path={logRoute("/fort-worth/commercial-fencing", "FortWorthCommercialFencingPage")} element={<FortWorthCommercialFencingPage />} />
         <Route path={logRoute("/hutchins/commercial-fencing", "HutchinsCommercialFencingPage")} element={<HutchinsCommercialFencingPage />} />
+        <Route path={logRoute("/saginaw/commercial-fencing", "SaginawCommercialFencingPage")} element={<SaginawCommercialFencingPage />} />
+        <Route path={logRoute("/carrollton/commercial-fencing", "CarrolltonCommercialFencingPage")} element={<CarrolltonCommercialFencingPage />} />
+        <Route path={logRoute("/saginaw/access-control", "SaginawAccessControlPage")} element={<SaginawAccessControlPage />} />
         <Route path={logRoute("/benbrook/commercial-fencing", "BenbrookCommercialFencingPage")} element={<BenbrookCommercialFencingPage />} />
         <Route path={logRoute("/grand-prairie/commercial-fencing", "GrandPrairieCommercialFencingPage")} element={<GrandPrairieCommercialFencingPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
