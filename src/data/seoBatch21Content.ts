@@ -678,6 +678,16 @@ export const southlakeGates: SeoPage = {
               href: "/southlake/commercial-fencing",
               text: "corridor frontages, offices, and entrances that cycle all day.",
             },
+            {
+              label: "Residential fencing",
+              href: "/residential-fencing",
+              text: "new fences for houses across Dallas Fort Worth.",
+            },
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "run your own numbers through it for a rough planning range.",
+            },
           ],
         },
       ],
@@ -723,6 +733,16 @@ export const southlakeGates: SeoPage = {
         {
           type: 'p',
           text: "Set two Southlake entrances side by side. One is a single iron leaf a short cable run from the panel on a flat interior lot. The other is a paired solid leaf between engineered masonry columns on a corridor frontage, fed by solar because the drive is finished and the panel is far away. One label covers builds that share almost nothing, so a printed figure would mislead every one of them. Run your own numbers through the calculator, choosing from the five materials it handles, to form a rough planning range. The measurement visit then turns that range into a written figure for your opening.",
+        },
+        {
+          type: 'links',
+          items: [
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "your own numbers for the five materials it handles, as a rough planning range.",
+            },
+          ],
         },
       ],
     },
@@ -967,6 +987,16 @@ export const fortWorthCommercial: SeoPage = {
           type: 'p',
           text: "Repairs sit alongside new work. A gate knocked out of alignment by a delivery truck, a screen section leaning after seasons of soil movement, or a stretch of yard fence cut for utility work can each be the whole job, quoted on its own written terms during the visit.",
         },
+        {
+          type: 'links',
+          items: [
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "a starting figure for the five it covers, drawn on the property.",
+            },
+          ],
+        },
       ],
     },
     {
@@ -1016,6 +1046,16 @@ export const fortWorthCommercial: SeoPage = {
               label: "Access control",
               href: "/access-control",
               text: "keypads, readers, and entry hardware.",
+            },
+            {
+              label: "Residential fencing",
+              href: "/residential-fencing",
+              text: "new fences for houses, booked the same way as the commercial work.",
+            },
+            {
+              label: "Fence calculator",
+              href: "/fence-calculator",
+              text: "draw the fence and see a starting estimate for the materials it prices.",
             },
             {
               label: "Fort Worth city page",
@@ -1130,6 +1170,7 @@ export const fortWorthCommercial: SeoPage = {
           { label: "White Settlement", href: "/white-settlement/commercial-fencing" },
           { label: "River Oaks", href: "/river-oaks/commercial-fencing" },
           { label: "Lake Worth", href: "/lake-worth/commercial-fencing" },
+          { label: "Haltom City", href: "/haltom-city/commercial-fencing" },
           { label: "Saginaw", href: "/saginaw/commercial-fencing" },
           { label: "Keller", href: "/keller/commercial-fencing" },
           { label: "North Richland Hills", href: "/north-richland-hills/commercial-fencing" },
