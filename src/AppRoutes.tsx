@@ -87,6 +87,9 @@ import HutchinsCommercialFencingPage from './pages/hutchins-commercial-fencing';
 import SaginawCommercialFencingPage from './pages/saginaw-commercial-fencing';
 import CarrolltonCommercialFencingPage from './pages/carrollton-commercial-fencing';
 import SaginawAccessControlPage from './pages/saginaw-access-control';
+import SeagovilleFenceRepairPage from './pages/seagoville-fence-repair';
+import ForestHillAutomaticGatesPage from './pages/forest-hill-automatic-gates';
+import KellerAutomaticGatesPage from './pages/keller-automatic-gates';
 import BenbrookCommercialFencingPage from './pages/benbrook-commercial-fencing';
 import GrandPrairieCommercialFencingPage from './pages/grand-prairie-commercial-fencing';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
@@ -302,6 +305,9 @@ function AppRoutes() {
         <Route path={logRoute("/saginaw/commercial-fencing", "SaginawCommercialFencingPage")} element={<SaginawCommercialFencingPage />} />
         <Route path={logRoute("/carrollton/commercial-fencing", "CarrolltonCommercialFencingPage")} element={<CarrolltonCommercialFencingPage />} />
         <Route path={logRoute("/saginaw/access-control", "SaginawAccessControlPage")} element={<SaginawAccessControlPage />} />
+        <Route path={logRoute("/seagoville/fence-repair", "SeagovilleFenceRepairPage")} element={<SeagovilleFenceRepairPage />} />
+        <Route path={logRoute("/forest-hill/automatic-gates", "ForestHillAutomaticGatesPage")} element={<ForestHillAutomaticGatesPage />} />
+        <Route path={logRoute("/keller/automatic-gates", "KellerAutomaticGatesPage")} element={<KellerAutomaticGatesPage />} />
         <Route path={logRoute("/benbrook/commercial-fencing", "BenbrookCommercialFencingPage")} element={<BenbrookCommercialFencingPage />} />
         <Route path={logRoute("/grand-prairie/commercial-fencing", "GrandPrairieCommercialFencingPage")} element={<GrandPrairieCommercialFencingPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
