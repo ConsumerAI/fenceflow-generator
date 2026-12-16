@@ -3,6 +3,9 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CalculatorFunnel from '@/components/CalculatorFunnel';
+import CalculatorTool from '@/components/CalculatorTool';
+import FenceFrontDoor from '@/components/FenceFrontDoor';
+import PicketGuide from '@/components/PicketGuide';
 import CityGrid from '@/components/CityGrid';
 import ServiceCard from '@/components/ServiceCard';
 import ImageCarousel from '@/components/ImageCarousel';
@@ -122,11 +125,14 @@ const Index = () => {
         <Navbar />
 
         <main>
-          {/* Hero Section */}
+          {/* Hero: the calculator is the hero (Dec 16, 2026 layout
+              pass). A centered Texas intro, then the tool itself at
+              full width with Picket greeting over its corner. The
+              callback form no longer lives in the hero; it is the
+              quiet no-draw escape further down the page. */}
           <section className="py-20 bg-secondary/10">
             <div className="container mx-auto px-4 md:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div className="space-y-6 animate-page-transition">
+              <div className="max-w-3xl mx-auto text-center space-y-6 animate-page-transition">
                   <div className="inline-block px-4 py-1 bg-texas-terracotta/10 rounded-full text-texas-terracotta text-sm font-medium">
                     Free online fence estimates for Dallas Fort Worth
                   </div>
@@ -137,17 +143,9 @@ const Index = () => {
                   <p className="text-muted-foreground mt-4 max-w-3xl text-lg">
                     Fence leaning, gate dragging, or a bare yard and a dog on a leash? Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build. If the number works, send the form, and one local contractor calls to schedule your measurement and write the itemized quote. No phone number needed for the estimate, and no list of companies calling you after.
                   </p>
-                  <div className="mt-8 flex flex-col sm:flex-row items-center gap-4">
-                    <a href="/fence-calculator" className="inline-flex items-center justify-center w-full sm:w-[240px] h-[48px] rounded-md text-base font-medium bg-texas-terracotta text-white hover:bg-texas-earth transition-colors">
-                      Design Your Fence
-                    </a>
-                    <a href="#quote" onClick={scrollToQuote} className="inline-flex items-center justify-center w-full sm:w-auto h-[48px] px-6 rounded-md text-base font-medium border border-texas-terracotta text-texas-terracotta hover:bg-texas-terracotta/10 transition-colors">
-                      Rather just talk to someone?
-                    </a>
-                  </div>
                   <p className="text-sm text-muted-foreground">No sign up. No email. No phone number. See your estimate.</p>
 
-                  <div className="flex flex-col sm:flex-row flex-wrap gap-4 mt-6">
+                  <div className="flex flex-wrap justify-center gap-4 mt-6">
                     <div className="flex items-center gap-2 px-4 py-2 bg-texas-terracotta/10 rounded-full">
                       <svg className="w-5 h-5 text-texas-terracotta" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -168,41 +166,26 @@ const Index = () => {
                     </div>
                   </div>
 
-                  <figure>
-                    <img
-                      src="/images/residential-board-on-board.webp"
-                      alt="Board-on-board cedar privacy fence with trim and cap rail on a stone base in a suburban backyard"
-                      className="w-full rounded-lg shadow-md object-cover"
-                      loading="lazy"
-                    />
-                    <figcaption className="text-sm text-muted-foreground mt-2">
-                      Board-on-board cedar privacy fence with trim and cap, built on a stone base.
-                    </figcaption>
-                  </figure>
-                </div>
-
-                <div className="lg:ml-auto w-full max-w-lg animate-fade-in">
-                  <CalculatorFunnel />
-                </div>
               </div>
-            </div>
-          </section>
 
-          {/* Fence calculator: draw the fence on your actual yard */}
-          <section className="py-16 bg-texas-terracotta/5">
-            <div className="container mx-auto px-4 md:px-8">
-              <div className="max-w-3xl mx-auto text-center">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">Draw your fence. See your estimate.</h2>
-                <p className="text-muted-foreground text-lg mb-4">
-                  Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, place your gates, and see your estimate update as you build.
-                </p>
-                <p className="text-muted-foreground mb-8">
-                  Your drawing becomes your estimate: footage, materials, and gates, priced line by line. No sign up, no email, and no phone number to see it.
-                </p>
-                <a href="/fence-calculator" className="inline-flex items-center justify-center gap-2 rounded-md bg-texas-terracotta px-8 py-4 text-lg font-medium text-white hover:bg-texas-earth transition-colors">
-                  Design Your Fence
+              {/* The tool, full width, with cowboy Picket greeting
+                  over its top-left corner. Desktop only: on a phone
+                  the frame takes the whole viewport in focus mode. */}
+              <div className="relative max-w-6xl mx-auto px-0 sm:px-4 mt-14">
+                <PicketGuide
+                  pose="greet"
+                  eager
+                  decorative
+                  className="hidden md:block absolute -top-16 left-4 h-28 w-auto z-10 pointer-events-none"
+                />
+                <CalculatorTool />
+              </div>
+
+              <p className="text-center mt-6">
+                <a href="#quote" onClick={scrollToQuote} className="text-texas-terracotta font-medium underline underline-offset-4 hover:text-texas-earth transition-colors">
+                  Rather just talk to someone?
                 </a>
-              </div>
+              </p>
             </div>
           </section>
 
@@ -324,6 +307,25 @@ const Index = () => {
             </div>
           </section>
 
+          {/* No-draw escape: the callback form in its own quiet
+              section, below the tool and the explanatory content,
+              mirroring the national site's order. The form renders
+              without its calculator entry pitch (entryPitch false):
+              the tool is at the top of this page. */}
+          <section className="py-16 bg-texas-terracotta/5">
+            <div className="container mx-auto px-4">
+              <div className="text-center mb-10">
+                <h2 className="text-3xl md:text-4xl font-bold mb-4">Rather just talk to someone?</h2>
+                <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+                  Skip the drawing. Send your details and your contractor calls you.
+                </p>
+              </div>
+              <div className="max-w-lg mx-auto">
+                <CalculatorFunnel entryPitch={false} />
+              </div>
+            </div>
+          </section>
+
           {/* Recent Projects Section */}
           <section className="py-16 md:py-24 bg-gray-50">
             <div className="container mx-auto px-4">
@@ -415,6 +417,10 @@ const Index = () => {
                 </p>
               </div>
 
+              <div className="max-w-3xl mx-auto mb-12 md:mb-16">
+                <FenceFrontDoor />
+              </div>
+
               <CityGrid />
 
               <div className="mt-16 text-center flex justify-center">
@@ -457,7 +463,7 @@ const Index = () => {
           <PartnerProof />
 
           {/* Call to Action Section */}
-          <section className="py-16 md:py-24 bg-texas-terracotta/10" id="quote">
+          <section className="py-16 md:py-24 bg-texas-terracotta/10">
             <div className="container mx-auto px-4 md:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6">
