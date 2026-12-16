@@ -158,6 +158,9 @@ import AnnaFenceStainingPage from './pages/anna-fence-staining';
 import FateFenceRepairPage from './pages/fate-fence-repair';
 import JoshuaAutomaticGatesPage from './pages/joshua-automatic-gates';
 import RowlettFenceRepairPage from './pages/rowlett-fence-repair';
+import SpringtownAutomaticGatesPage from './pages/springtown-automatic-gates';
+import RoanokeAutomaticGatesPage from './pages/roanoke-automatic-gates';
+import DecaturFenceRepairPage from './pages/decatur-fence-repair';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -424,6 +427,9 @@ function AppRoutes() {
         <Route path={logRoute("/fate/fence-repair", "FateFenceRepairPage")} element={<FateFenceRepairPage />} />
         <Route path={logRoute("/joshua/automatic-gates", "JoshuaAutomaticGatesPage")} element={<JoshuaAutomaticGatesPage />} />
         <Route path={logRoute("/rowlett/fence-repair", "RowlettFenceRepairPage")} element={<RowlettFenceRepairPage />} />
+        <Route path={logRoute("/springtown/automatic-gates", "SpringtownAutomaticGatesPage")} element={<SpringtownAutomaticGatesPage />} />
+        <Route path={logRoute("/roanoke/automatic-gates", "RoanokeAutomaticGatesPage")} element={<RoanokeAutomaticGatesPage />} />
+        <Route path={logRoute("/decatur/fence-repair", "DecaturFenceRepairPage")} element={<DecaturFenceRepairPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
