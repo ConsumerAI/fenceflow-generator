@@ -41,7 +41,7 @@ const GUIDE_ROUTES = ['/guides/fence-repair-cost', '/guides/vinyl-fence-cost', '
 // product: the repair city pages from the SEO queue (batch 2, Dec 1,
 // 2026). Each is an explicit app route; listing it here is what gets it
 // prerendered and into the sitemap.
-const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair', '/keller/fence-repair', '/allen/fence-repair', '/red-oak/fence-repair', '/princeton/fence-repair', '/saginaw/fence-repair', '/sanger/fence-repair', '/carrollton/fence-repair', '/argyle/fence-repair', '/colleyville/fence-repair', '/grand-prairie/fence-repair', '/midlothian/fence-repair', '/white-settlement/fence-repair', '/southlake/fence-repair', '/roanoke/fence-repair', '/mesquite/fence-repair', '/royse-city/fence-repair', '/sherman/fence-repair', '/bridgeport/fence-repair', '/rockwall/fence-repair', '/river-oaks/fence-repair', '/denton/fence-repair', '/cleburne/fence-repair', '/prosper/fence-repair', '/aledo/fence-repair', '/benbrook/fence-repair', '/denison/fence-repair', '/seagoville/fence-repair'];
+const EXTRA_CITY_SERVICE_ROUTES = ['/north-richland-hills/fence-repair', '/lewisville/fence-repair', '/keller/fence-repair', '/allen/fence-repair', '/red-oak/fence-repair', '/princeton/fence-repair', '/saginaw/fence-repair', '/sanger/fence-repair', '/carrollton/fence-repair', '/argyle/fence-repair', '/colleyville/fence-repair', '/grand-prairie/fence-repair', '/midlothian/fence-repair', '/white-settlement/fence-repair', '/southlake/fence-repair', '/roanoke/fence-repair', '/mesquite/fence-repair', '/royse-city/fence-repair', '/sherman/fence-repair', '/bridgeport/fence-repair', '/rockwall/fence-repair', '/river-oaks/fence-repair', '/denton/fence-repair', '/cleburne/fence-repair', '/prosper/fence-repair', '/aledo/fence-repair', '/benbrook/fence-repair', '/denison/fence-repair', '/seagoville/fence-repair', '/white-settlement/fence-staining', '/everman/fence-staining'];
 
 // Per city fence permit pages (Dec 1, 2026): one page per city on the
 // permit guide hub, served by the single parameterized route
@@ -62,8 +62,6 @@ export function getSitemapRoutes() {
     { path: '/tools/repair-or-replace', changefreq: 'monthly', priority: '0.7' },
     { path: '/tools/pool-compliance', changefreq: 'monthly', priority: '0.7' },
     { path: '/tools/stain-schedule', changefreq: 'monthly', priority: '0.7' },
-  "https://fencestexas.com/white-settlement/fence-staining",
-  "https://fencestexas.com/everman/fence-staining",
   ];
   for (const guide of GUIDE_ROUTES) {
     routes.push({ path: guide, changefreq: 'monthly', priority: '0.8' });
