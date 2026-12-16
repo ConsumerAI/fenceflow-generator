@@ -146,6 +146,9 @@ import FriscoAccessControlPage from './pages/frisco-access-control';
 import BurlesonAutomaticGatesPage from './pages/burleson-automatic-gates';
 import SpringtownCommercialFencingPage from './pages/springtown-commercial-fencing';
 import DallasAccessControlPage from './pages/dallas-access-control';
+import DecaturCommercialFencingPage from './pages/decatur-commercial-fencing';
+import FortWorthAccessControlPage from './pages/fort-worth-access-control';
+import GranburyAutomaticGatesPage from './pages/granbury-automatic-gates';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -400,6 +403,9 @@ function AppRoutes() {
         <Route path={logRoute("/burleson/automatic-gates", "BurlesonAutomaticGatesPage")} element={<BurlesonAutomaticGatesPage />} />
         <Route path={logRoute("/springtown/commercial-fencing", "SpringtownCommercialFencingPage")} element={<SpringtownCommercialFencingPage />} />
         <Route path={logRoute("/dallas/access-control", "DallasAccessControlPage")} element={<DallasAccessControlPage />} />
+        <Route path={logRoute("/decatur/commercial-fencing", "DecaturCommercialFencingPage")} element={<DecaturCommercialFencingPage />} />
+        <Route path={logRoute("/fort-worth/access-control", "FortWorthAccessControlPage")} element={<FortWorthAccessControlPage />} />
+        <Route path={logRoute("/granbury/automatic-gates", "GranburyAutomaticGatesPage")} element={<GranburyAutomaticGatesPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
