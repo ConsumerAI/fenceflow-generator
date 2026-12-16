@@ -14,7 +14,7 @@
 // daily cap, outage), the panel quietly swaps back to the static
 // answers and the visitor never sees an error.
 
-export const PICKET_CHAT_LIVE = false;
+export const PICKET_CHAT_LIVE = true;
 
 export const PICKET_CHAT_URL =
   "https://yybkjsuqcihqzlbnjjtk.supabase.co/functions/v1/picket-chat";
