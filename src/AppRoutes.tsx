@@ -90,6 +90,9 @@ import SaginawAccessControlPage from './pages/saginaw-access-control';
 import SeagovilleFenceRepairPage from './pages/seagoville-fence-repair';
 import ForestHillAutomaticGatesPage from './pages/forest-hill-automatic-gates';
 import KellerAutomaticGatesPage from './pages/keller-automatic-gates';
+import PlanoAutomaticGatesPage from './pages/plano-automatic-gates';
+import WhiteSettlementAutomaticGatesPage from './pages/white-settlement-automatic-gates';
+import EulessAutomaticGatesPage from './pages/euless-automatic-gates';
 import BenbrookCommercialFencingPage from './pages/benbrook-commercial-fencing';
 import GrandPrairieCommercialFencingPage from './pages/grand-prairie-commercial-fencing';
 import RepairOrReplaceFenceGuidePage from './pages/repair-or-replace-fence-guide';
@@ -308,6 +311,9 @@ function AppRoutes() {
         <Route path={logRoute("/seagoville/fence-repair", "SeagovilleFenceRepairPage")} element={<SeagovilleFenceRepairPage />} />
         <Route path={logRoute("/forest-hill/automatic-gates", "ForestHillAutomaticGatesPage")} element={<ForestHillAutomaticGatesPage />} />
         <Route path={logRoute("/keller/automatic-gates", "KellerAutomaticGatesPage")} element={<KellerAutomaticGatesPage />} />
+        <Route path={logRoute("/plano/automatic-gates", "PlanoAutomaticGatesPage")} element={<PlanoAutomaticGatesPage />} />
+        <Route path={logRoute("/white-settlement/automatic-gates", "WhiteSettlementAutomaticGatesPage")} element={<WhiteSettlementAutomaticGatesPage />} />
+        <Route path={logRoute("/euless/automatic-gates", "EulessAutomaticGatesPage")} element={<EulessAutomaticGatesPage />} />
         <Route path={logRoute("/benbrook/commercial-fencing", "BenbrookCommercialFencingPage")} element={<BenbrookCommercialFencingPage />} />
         <Route path={logRoute("/grand-prairie/commercial-fencing", "GrandPrairieCommercialFencingPage")} element={<GrandPrairieCommercialFencingPage />} />
         <Route path={logRoute("/guides/repair-or-replace-fence", "RepairOrReplaceFenceGuidePage")} element={<RepairOrReplaceFenceGuidePage />} />
