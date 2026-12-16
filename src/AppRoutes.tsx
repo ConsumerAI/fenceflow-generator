@@ -121,6 +121,9 @@ import EmbedsDirectoryPage from './pages/embeds';
 import LpEstimatePage from './pages/lp-estimate';
 import LpEstimateBPage from './pages/lp-estimate-b';
 import FenceCalculatorPage from './pages/fence-calculator';
+import WhiteSettlementFenceStainingPage from './pages/white-settlement-fence-staining';
+import EvermanFenceStainingPage from './pages/everman-fence-staining';
+import ArlingtonAutomaticGatesPage from './pages/arlington-automatic-gates';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -342,6 +345,9 @@ function AppRoutes() {
 
         {/* City-specific Service Pages using dynamic routing pattern */}
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
+        <Route path={logRoute("/white-settlement/fence-staining", "WhiteSettlementFenceStainingPage")} element={<WhiteSettlementFenceStainingPage />} />
+        <Route path={logRoute("/everman/fence-staining", "EvermanFenceStainingPage")} element={<EvermanFenceStainingPage />} />
+        <Route path={logRoute("/arlington/automatic-gates", "ArlingtonAutomaticGatesPage")} element={<ArlingtonAutomaticGatesPage />} />
 
         {/* 404 Not Found - Must be last */}
         <Route path="*" element={<NotFound />} />
