@@ -182,6 +182,9 @@ import AzleFenceRepairPage from './pages/azle-fence-repair';
 import EulessFenceRepairPage from './pages/euless-fence-repair';
 import BurlesonFenceRepairPage from './pages/burleson-fence-repair';
 import CrowleyFenceRepairPage from './pages/crowley-fence-repair';
+import RichardsonAutomaticGatesPage from './pages/richardson-automatic-gates';
+import CrowleyFenceStainingPage from './pages/crowley-fence-staining';
+import SeagovilleFenceStainingPage from './pages/seagoville-fence-staining';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -472,6 +475,9 @@ function AppRoutes() {
         <Route path={logRoute("/euless/fence-repair", "EulessFenceRepairPage")} element={<EulessFenceRepairPage />} />
         <Route path={logRoute("/burleson/fence-repair", "BurlesonFenceRepairPage")} element={<BurlesonFenceRepairPage />} />
         <Route path={logRoute("/crowley/fence-repair", "CrowleyFenceRepairPage")} element={<CrowleyFenceRepairPage />} />
+        <Route path={logRoute("/richardson/automatic-gates", "RichardsonAutomaticGatesPage")} element={<RichardsonAutomaticGatesPage />} />
+        <Route path={logRoute("/crowley/fence-staining", "CrowleyFenceStainingPage")} element={<CrowleyFenceStainingPage />} />
+        <Route path={logRoute("/seagoville/fence-staining", "SeagovilleFenceStainingPage")} element={<SeagovilleFenceStainingPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
