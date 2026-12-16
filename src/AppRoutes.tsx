@@ -149,6 +149,9 @@ import DallasAccessControlPage from './pages/dallas-access-control';
 import DecaturCommercialFencingPage from './pages/decatur-commercial-fencing';
 import FortWorthAccessControlPage from './pages/fort-worth-access-control';
 import GranburyAutomaticGatesPage from './pages/granbury-automatic-gates';
+import BedfordFenceRepairPage from './pages/bedford-fence-repair';
+import RockwallCommercialFencingPage from './pages/rockwall-commercial-fencing';
+import AnnaFenceRepairPage from './pages/anna-fence-repair';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -406,6 +409,9 @@ function AppRoutes() {
         <Route path={logRoute("/decatur/commercial-fencing", "DecaturCommercialFencingPage")} element={<DecaturCommercialFencingPage />} />
         <Route path={logRoute("/fort-worth/access-control", "FortWorthAccessControlPage")} element={<FortWorthAccessControlPage />} />
         <Route path={logRoute("/granbury/automatic-gates", "GranburyAutomaticGatesPage")} element={<GranburyAutomaticGatesPage />} />
+        <Route path={logRoute("/bedford/fence-repair", "BedfordFenceRepairPage")} element={<BedfordFenceRepairPage />} />
+        <Route path={logRoute("/rockwall/commercial-fencing", "RockwallCommercialFencingPage")} element={<RockwallCommercialFencingPage />} />
+        <Route path={logRoute("/anna/fence-repair", "AnnaFenceRepairPage")} element={<AnnaFenceRepairPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
