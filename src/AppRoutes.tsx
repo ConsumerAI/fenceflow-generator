@@ -131,6 +131,9 @@ import McKinneyFenceRepairPage from './pages/mckinney-fence-repair';
 import FarmersBranchFenceRepairPage from './pages/farmers-branch-fence-repair';
 import WaxahachieFenceRepairPage from './pages/waxahachie-fence-repair';
 import ForneyFenceRepairPage from './pages/forney-fence-repair';
+import DecaturAutomaticGatesPage from './pages/decatur-automatic-gates';
+import RoyseCityCommercialFencingPage from './pages/royse-city-commercial-fencing';
+import RiverOaksCommercialFencingPage from './pages/river-oaks-commercial-fencing';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -370,6 +373,9 @@ function AppRoutes() {
         <Route path={logRoute("/farmers-branch/fence-repair", "FarmersBranchFenceRepairPage")} element={<FarmersBranchFenceRepairPage />} />
         <Route path={logRoute("/waxahachie/fence-repair", "WaxahachieFenceRepairPage")} element={<WaxahachieFenceRepairPage />} />
         <Route path={logRoute("/forney/fence-repair", "ForneyFenceRepairPage")} element={<ForneyFenceRepairPage />} />
+        <Route path={logRoute("/decatur/automatic-gates", "DecaturAutomaticGatesPage")} element={<DecaturAutomaticGatesPage />} />
+        <Route path={logRoute("/royse-city/commercial-fencing", "RoyseCityCommercialFencingPage")} element={<RoyseCityCommercialFencingPage />} />
+        <Route path={logRoute("/river-oaks/commercial-fencing", "RiverOaksCommercialFencingPage")} element={<RiverOaksCommercialFencingPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
