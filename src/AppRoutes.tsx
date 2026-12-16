@@ -164,6 +164,9 @@ import DecaturFenceRepairPage from './pages/decatur-fence-repair';
 import CleburneAutomaticGatesPage from './pages/cleburne-automatic-gates';
 import MckinneyAutomaticGatesPage from './pages/mckinney-automatic-gates';
 import RiverOaksAutomaticGatesPage from './pages/river-oaks-automatic-gates';
+import GrapevineFenceRepairPage from './pages/grapevine-fence-repair';
+import HurstFenceRepairPage from './pages/hurst-fence-repair';
+import IrvingFenceRepairPage from './pages/irving-fence-repair';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -436,6 +439,9 @@ function AppRoutes() {
         <Route path={logRoute("/cleburne/automatic-gates", "CleburneAutomaticGatesPage")} element={<CleburneAutomaticGatesPage />} />
         <Route path={logRoute("/mckinney/automatic-gates", "MckinneyAutomaticGatesPage")} element={<MckinneyAutomaticGatesPage />} />
         <Route path={logRoute("/river-oaks/automatic-gates", "RiverOaksAutomaticGatesPage")} element={<RiverOaksAutomaticGatesPage />} />
+        <Route path={logRoute("/grapevine/fence-repair", "GrapevineFenceRepairPage")} element={<GrapevineFenceRepairPage />} />
+        <Route path={logRoute("/hurst/fence-repair", "HurstFenceRepairPage")} element={<HurstFenceRepairPage />} />
+        <Route path={logRoute("/irving/fence-repair", "IrvingFenceRepairPage")} element={<IrvingFenceRepairPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
