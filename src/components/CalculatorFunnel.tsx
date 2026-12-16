@@ -95,6 +95,15 @@ interface CalculatorFunnelProps {
   // Full source URL override for lead attribution, same convention as
   // the legacy form.
   sourcePage?: string;
+  // Entry pitch opt-out (Dec 16, 2026): the default variant normally
+  // renders the calculator entry above the form (the terracotta
+  // header block and the Design Your Fence block). On the homepage,
+  // whose hero is now the tool itself, that pitch would repeat the
+  // page above it, so the homepage's form section passes
+  // entryPitch={false} and the card renders the callback form alone.
+  // The default stays true and every existing usage renders exactly
+  // as before; this prop changes nothing unless a caller opts out.
+  entryPitch?: boolean;
 }
 
 const CalculatorFunnel = ({
@@ -104,7 +113,8 @@ const CalculatorFunnel = ({
   service_type,
   stickyBar,
   stickyLabel,
-  sourcePage
+  sourcePage,
+  entryPitch = true
 }: CalculatorFunnelProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -364,18 +374,20 @@ const CalculatorFunnel = ({
 
   return <>
       <div className={`${formClasses} scroll-mt-28`} id="quote" ref={formRef} data-lead-form="true">
-        <div className="rounded-t-xl bg-texas-terracotta text-white p-6 -mx-6 -mt-6 md:-mx-8 md:-mt-8">
-          <h2 className="text-2xl md:text-3xl font-bold mb-2">
-            {showCalculatorEntry ? 'Draw your fence. See your estimate.' : 'Request your free measurement'}
-          </h2>
-          <p className="text-white/90">
-            {showCalculatorEntry
-              ? 'Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build.'
-              : 'Tell us about the project. No obligation.'}
-          </p>
-        </div>
+        {entryPitch && (
+          <div className="rounded-t-xl bg-texas-terracotta text-white p-6 -mx-6 -mt-6 md:-mx-8 md:-mt-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-2">
+              {showCalculatorEntry ? 'Draw your fence. See your estimate.' : 'Request your free measurement'}
+            </h2>
+            <p className="text-white/90">
+              {showCalculatorEntry
+                ? 'Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build.'
+                : 'Tell us about the project. No obligation.'}
+            </p>
+          </div>
+        )}
 
-        {showCalculatorEntry && (
+        {entryPitch && showCalculatorEntry && (
           <div className="pt-6">
             <p className="text-sm text-muted-foreground leading-relaxed">
               Your drawing becomes your estimate: footage, materials, and gates, priced line by line at the rate shown. No sign up, no email, and no phone number to see it.
