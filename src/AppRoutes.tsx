@@ -125,6 +125,9 @@ import FenceCalculatorPage from './pages/fence-calculator';
 import WhiteSettlementFenceStainingPage from './pages/white-settlement-fence-staining';
 import EvermanFenceStainingPage from './pages/everman-fence-staining';
 import ArlingtonAutomaticGatesPage from './pages/arlington-automatic-gates';
+import RockwallAutomaticGatesPage from './pages/rockwall-automatic-gates';
+import TrophyClubAutomaticGatesPage from './pages/trophy-club-automatic-gates';
+import McKinneyFenceRepairPage from './pages/mckinney-fence-repair';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -358,6 +361,9 @@ function AppRoutes() {
         <Route path={logRoute("/white-settlement/fence-staining", "WhiteSettlementFenceStainingPage")} element={<WhiteSettlementFenceStainingPage />} />
         <Route path={logRoute("/everman/fence-staining", "EvermanFenceStainingPage")} element={<EvermanFenceStainingPage />} />
         <Route path={logRoute("/arlington/automatic-gates", "ArlingtonAutomaticGatesPage")} element={<ArlingtonAutomaticGatesPage />} />
+        <Route path={logRoute("/rockwall/automatic-gates", "RockwallAutomaticGatesPage")} element={<RockwallAutomaticGatesPage />} />
+        <Route path={logRoute("/trophy-club/automatic-gates", "TrophyClubAutomaticGatesPage")} element={<TrophyClubAutomaticGatesPage />} />
+        <Route path={logRoute("/mckinney/fence-repair", "McKinneyFenceRepairPage")} element={<McKinneyFenceRepairPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
