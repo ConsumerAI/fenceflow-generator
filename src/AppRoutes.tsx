@@ -137,6 +137,9 @@ import RiverOaksCommercialFencingPage from './pages/river-oaks-commercial-fencin
 import HaltomCityFenceRepairPage from './pages/haltom-city-fence-repair';
 import DallasCommercialFencingPage from './pages/dallas-commercial-fencing';
 import KennedaleAutomaticGatesPage from './pages/kennedale-automatic-gates';
+import SaginawAutomaticGatesPage from './pages/saginaw-automatic-gates';
+import RoanokeAccessControlPage from './pages/roanoke-access-control';
+import GarlandFenceRepairPage from './pages/garland-fence-repair';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -382,6 +385,9 @@ function AppRoutes() {
         <Route path={logRoute("/haltom-city/fence-repair", "HaltomCityFenceRepairPage")} element={<HaltomCityFenceRepairPage />} />
         <Route path={logRoute("/dallas/commercial-fencing", "DallasCommercialFencingPage")} element={<DallasCommercialFencingPage />} />
         <Route path={logRoute("/kennedale/automatic-gates", "KennedaleAutomaticGatesPage")} element={<KennedaleAutomaticGatesPage />} />
+        <Route path={logRoute("/saginaw/automatic-gates", "SaginawAutomaticGatesPage")} element={<SaginawAutomaticGatesPage />} />
+        <Route path={logRoute("/roanoke/access-control", "RoanokeAccessControlPage")} element={<RoanokeAccessControlPage />} />
+        <Route path={logRoute("/garland/fence-repair", "GarlandFenceRepairPage")} element={<GarlandFenceRepairPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
