@@ -62,6 +62,8 @@ export function getSitemapRoutes() {
     { path: '/tools/repair-or-replace', changefreq: 'monthly', priority: '0.7' },
     { path: '/tools/pool-compliance', changefreq: 'monthly', priority: '0.7' },
     { path: '/tools/stain-schedule', changefreq: 'monthly', priority: '0.7' },
+  "https://fencestexas.com/white-settlement/fence-staining",
+  "https://fencestexas.com/everman/fence-staining",
   ];
   for (const guide of GUIDE_ROUTES) {
     routes.push({ path: guide, changefreq: 'monthly', priority: '0.8' });
