@@ -217,6 +217,7 @@ const FenceCalculatorPage = () => {
             <div className="mx-auto max-w-6xl">
               <iframe
                 ref={toolFrameRef}
+                data-fc-tool="true"
                 src={toolSrc}
                 title="Fence calculator: draw your fence line on your yard and see your estimate"
                 className="w-full block bg-[#0b1c2c] sm:rounded-xl shadow-md"

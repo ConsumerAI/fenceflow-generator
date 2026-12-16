@@ -68,6 +68,8 @@ export default function PrivacyPolicy() {
           <p className="mt-4">Upon entering User Data and clicking on the applicable submission button on the Site, Company may pass your User Data along to one (1) or more of its Third-Party Fencing Contractors.</p>
           
           <p className="mt-4">Please be advised that Company does not itself provide fence-related products and/or services in connection with any Fence Service, and the ultimate terms and conditions of any fence-related products and/or services made available via the Contact Services, or otherwise by and through the Site Offerings, shall be determined by the applicable Third-Party Fencing Contractor.</p>
+          
+          <p className="mt-4">If you use the Ask Picket chat on the Site, we store the conversation so we can review the answers and improve them.</p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4">Use and Sharing of Personal Information</h2>
           <p>Please see our Privacy Provisions for Covered Users below for details regarding our use and sharing of personal information.</p>

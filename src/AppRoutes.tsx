@@ -1,4 +1,5 @@
-import { Routes, Route, useParams } from 'react-router-dom';
+import { Routes, Route, useParams, useLocation } from 'react-router-dom';
+import AskPicket from './components/AskPicket';
 import { Helmet } from 'react-helmet-async';
 import Index from './pages/Index';
 import CityPage from './pages/[city]';
@@ -121,9 +122,6 @@ import EmbedsDirectoryPage from './pages/embeds';
 import LpEstimatePage from './pages/lp-estimate';
 import LpEstimateBPage from './pages/lp-estimate-b';
 import FenceCalculatorPage from './pages/fence-calculator';
-import WhiteSettlementFenceStainingPage from './pages/white-settlement-fence-staining';
-import EvermanFenceStainingPage from './pages/everman-fence-staining';
-import ArlingtonAutomaticGatesPage from './pages/arlington-automatic-gates';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -152,6 +150,16 @@ const CityServicePageWrapper = () => {
  * The full route tree, shared by the browser app (App.tsx, BrowserRouter)
  * and the build-time prerenderer (entry-server.tsx, StaticRouter).
  */
+// Ask Picket rides on every regular page and never on the embed
+// routes, whose whole point is a bare tool inside someone else's
+// page. The panel itself ships behind the PICKET_CHAT_LIVE flag
+// in src/lib/picketChat.ts.
+const AskPicketMount = () => {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/embed')) return null;
+  return <AskPicket />;
+};
+
 function AppRoutes() {
   // Debug function to log route registration during development
   const logRoute = (path: string, component: string) => {
@@ -345,13 +353,11 @@ function AppRoutes() {
 
         {/* City-specific Service Pages using dynamic routing pattern */}
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
-        <Route path={logRoute("/white-settlement/fence-staining", "WhiteSettlementFenceStainingPage")} element={<WhiteSettlementFenceStainingPage />} />
-        <Route path={logRoute("/everman/fence-staining", "EvermanFenceStainingPage")} element={<EvermanFenceStainingPage />} />
-        <Route path={logRoute("/arlington/automatic-gates", "ArlingtonAutomaticGatesPage")} element={<ArlingtonAutomaticGatesPage />} />
 
         {/* 404 Not Found - Must be last */}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <AskPicketMount />
     </>
   );
 }

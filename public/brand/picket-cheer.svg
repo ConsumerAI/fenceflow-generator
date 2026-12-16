@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" role="img" aria-label="A friendly cartoon fence picket wearing a brown cowboy hat, giving two thumbs up">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c48c"/>
+      <stop offset="1" stop-color="#dda45e"/>
+    </linearGradient>
+    <clipPath id="crownClip"><path d="M64,46 L70,8 Q71,1 79,1 L127,1 Q135,1 136,8 L142,46 Q103,35 64,46 Z"/></clipPath>
+    <style>
+      .bob{animation:pkBob 2.6s ease-in-out infinite}
+      .eyes{transform-box:fill-box;transform-origin:center;animation:pkBlink 5.2s infinite}
+      @keyframes pkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+      @keyframes pkBlink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+      @media (prefers-reduced-motion: reduce){.bob,.eyes{animation:none}}
+    </style>
+  </defs>
+  <g class="bob">
+    <!-- arms: two thumbs up -->
+    <path d="M64,170 Q44,172 33,160" fill="none" stroke="#d99e57" stroke-width="7" stroke-linecap="round"/>
+    <path d="M136,170 Q156,172 167,160" fill="none" stroke="#d99e57" stroke-width="7" stroke-linecap="round"/>
+    <g>
+      <circle cx="30" cy="155" r="7.5" fill="#eec088" stroke="#c68a3e" stroke-width="1.6"/>
+      <path d="M28,148 Q26,138 32,136 Q37,135 36,144 L35,150" fill="#eec088" stroke="#c68a3e" stroke-width="1.6"/>
+    </g>
+    <g>
+      <circle cx="170" cy="155" r="7.5" fill="#eec088" stroke="#c68a3e" stroke-width="1.6"/>
+      <path d="M172,148 Q174,138 168,136 Q163,135 164,144 L165,150" fill="#eec088" stroke="#c68a3e" stroke-width="1.6"/>
+    </g>
+    <!-- picket body -->
+    <path d="M62,78 L94,58 L109,69 L138,63 L138,231 Q138,240 129,240 L71,240 Q62,240 62,231 Z" fill="url(#wood)" stroke="#c68a3e" stroke-width="2"/>
+    <path d="M78,96 Q74,150 79,226 M100,84 Q97,160 101,228 M122,92 Q126,160 121,224" fill="none" stroke="#c68a3e" stroke-width="1.6" opacity=".4"/>
+    <circle cx="83" cy="221" r="4.6" fill="#9aa3ab" stroke="#6e777f" stroke-width="1.2"/>
+    <path d="M80,221 L86,221" stroke="#6e777f" stroke-width="1.4"/>
+    <circle cx="117" cy="221" r="4.6" fill="#9aa3ab" stroke="#6e777f" stroke-width="1.2"/>
+    <path d="M114,221 L120,221" stroke="#6e777f" stroke-width="1.4"/>
+    <!-- brows: friendly determination -->
+    <path d="M63,90 Q83,83 101,91" fill="none" stroke="#26221f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M103,91 Q121,83 141,90" fill="none" stroke="#26221f" stroke-width="6" stroke-linecap="round"/>
+    <!-- eyes -->
+    <g class="eyes">
+      <ellipse cx="83" cy="119" rx="17" ry="19" fill="#ffffff" stroke="#e3d5c2" stroke-width="1.4"/>
+      <ellipse cx="118" cy="119" rx="17" ry="19" fill="#ffffff" stroke="#e3d5c2" stroke-width="1.4"/>
+      <circle cx="86" cy="122" r="8.6" fill="#221d1a"/>
+      <circle cx="120" cy="122" r="8.6" fill="#221d1a"/>
+      <circle cx="89" cy="118" r="2.6" fill="#ffffff"/>
+      <circle cx="123" cy="118" r="2.6" fill="#ffffff"/>
+    </g>
+    <!-- mouth: confident grin -->
+    <path d="M82,148 Q100,164 118,148 Q112,160 100,161 Q88,160 82,148 Z" fill="#7a2d1d"/>
+    <path d="M85,149 Q100,158 115,149 Q100,154 85,149 Z" fill="#ffffff"/>
+    <!-- hat -->
+    <g transform="translate(0,8) rotate(-7 103 44)">
+      <path d="M68,48 Q66,16 86,10 Q97,6 103,15 Q109,6 120,10 Q140,16 138,48 Q103,40 68,48 Z" fill="#a5713d"/>
+      <path d="M103,15 Q100,24 103,33" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M68,48 Q103,40 138,48 L138,38 Q103,31 68,38 Z" fill="#5d3a1a"/>
+      <path d="M103,34.5 l1.5,3 3.3,.5 -2.4,2.3 .6,3.3 -3,-1.6 -3,1.6 .6,-3.3 -2.4,-2.3 3.3,-.5 Z" fill="#f6f1e7"/>
+      <path d="M26,52 Q60,42 103,46 Q146,42 180,52 Q178,67 148,66 Q103,60 58,66 Q28,67 26,52 Z" fill="#7c4f24"/>
+      <path d="M26,50 Q60,40 103,44 Q146,40 180,50 Q178,63 148,62 Q103,56 58,62 Q28,63 26,50 Z" fill="#8a5a2b"/>
+    </g>
+  </g>
+</svg>
+
