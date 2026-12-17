@@ -105,6 +105,10 @@
  <div style="background:#fff;border-radius:16px;padding:28px 26px;max-width:420px;width:92%;box-shadow:0 18px 50px rgba(0,0,0,0.35);color:#1c2733;font-family:inherit">
   <div style="font-size:27px;font-weight:800;line-height:1.2">Draw your fence.<br>See your estimate.</div>
   <div style="font-size:15px;color:#4a5a68;margin-top:10px;line-height:1.5">Enter your address and we fly to your house. Trace the fence line on your actual yard, try cedar, pine, or iron, and see your estimate update as you build.</div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:14px;background:#fdf6e0;border:1px solid #f0dfae;border-radius:10px;padding:10px 12px">
+   <img src="/brand/picket-greet.svg" alt="" aria-hidden="true" style="height:52px;width:auto;flex:none">
+   <div style="font-size:13.5px;color:#1c2733;line-height:1.5"><b>Hi, I'm Picket</b>, your guide here. Type your address and we will fly to your yard together. You don't need an account and don't need to enter your email or phone number to see your estimate.</div>
+  </div>
   <div style="position:relative;margin-top:16px">
   <input id="fdAddr" type="text" autocomplete="off" value="" placeholder="Your home address" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #c8d2da;border-radius:9px;font-size:15px">
   <div id="fdAc" style="display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid #c8d2da;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.22);overflow:hidden;z-index:5"></div>
@@ -3520,6 +3524,53 @@ window.FC = (function(){
       }
     }).catch(function(){ log("resume-miss", { reason: "fetch-failed" }); });
   })();
+})();
+// Address handoff (Fence Companies USA build, Dec 16, 2026). The
+// standalone front door component (src/components/FenceFrontDoor.tsx
+// in the site repo) hands an entered address into this tool two ways:
+// an ?address= query param present when the frame loads, or a
+// postMessage {type: "fc-address", address} from the parent page.
+// Either way the tool drives its own front door exactly as if the
+// homeowner typed the address and picked the first suggestion, so
+// every downstream step (fly to the yard, draw, estimate, Save,
+// Send) is the tested path. Nothing is stored until the homeowner
+// acts inside the tool, exactly like a direct visit.
+(function(){
+  function driveFrontDoor(text){
+    var addr = document.getElementById("fdAddr");
+    var box = document.getElementById("fdAc");
+    var fd = document.getElementById("frontDoor");
+    if (!addr || !box || !fd || fd.style.display === "none") return;
+    try { addr.focus(); } catch(e) {}
+    addr.value = text;
+    addr.dispatchEvent(new Event("input", { bubbles: true }));
+    addr.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true, key: "a" }));
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      if (box.children.length > 0 && box.style.display !== "none") {
+        clearInterval(iv);
+        box.children[0].dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+        setTimeout(function(){
+          var go = document.getElementById("fdGo");
+          if (go) go.click();
+        }, 1200);
+      } else if (tries > 100) {
+        clearInterval(iv);
+      }
+    }, 200);
+  }
+  try {
+    var q = new URLSearchParams(window.location.search).get("address") || "";
+    if (q) setTimeout(function(){ driveFrontDoor(q); }, 600);
+  } catch(e) {}
+  window.addEventListener("message", function(ev){
+    if (ev.source !== window.parent) return;
+    var d = ev.data || {};
+    if (d.type === "fc-address" && typeof d.address === "string" && d.address.trim()) {
+      driveFrontDoor(d.address.trim());
+    }
+  });
 })();
 </script>
 </body></html>
