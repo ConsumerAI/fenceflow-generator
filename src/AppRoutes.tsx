@@ -221,6 +221,9 @@ import LucasCommercialFencingPage from './pages/lucas-commercial-fencing';
 import WylieAutomaticGatesPage from './pages/wylie-automatic-gates';
 import ArlingtonCommercialFencingPage from './pages/arlington-commercial-fencing';
 import GainesvilleAutomaticGatesPage from './pages/gainesville-automatic-gates';
+import WylieCommercialFencingPage from './pages/wylie-commercial-fencing';
+import ColleyvilleCommercialFencingPage from './pages/colleyville-commercial-fencing';
+import SaginawFenceStainingPage from './pages/saginaw-fence-staining';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -550,6 +553,9 @@ function AppRoutes() {
         <Route path={logRoute("/wylie/automatic-gates", "WylieAutomaticGatesPage")} element={<WylieAutomaticGatesPage />} />
         <Route path={logRoute("/arlington/commercial-fencing", "ArlingtonCommercialFencingPage")} element={<ArlingtonCommercialFencingPage />} />
         <Route path={logRoute("/gainesville/automatic-gates", "GainesvilleAutomaticGatesPage")} element={<GainesvilleAutomaticGatesPage />} />
+        <Route path={logRoute("/wylie/commercial-fencing", "WylieCommercialFencingPage")} element={<WylieCommercialFencingPage />} />
+        <Route path={logRoute("/colleyville/commercial-fencing", "ColleyvilleCommercialFencingPage")} element={<ColleyvilleCommercialFencingPage />} />
+        <Route path={logRoute("/saginaw/fence-staining", "SaginawFenceStainingPage")} element={<SaginawFenceStainingPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
