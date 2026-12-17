@@ -212,6 +212,9 @@ import ProsperCommercialFencingPage from './pages/prosper-commercial-fencing';
 import DentonCommercialFencingPage from './pages/denton-commercial-fencing';
 import MckinneyAccessControlPage from './pages/mckinney-access-control';
 import HurstFenceStainingPage from './pages/hurst-fence-staining';
+import ArlingtonFenceRepairPage from './pages/arlington-fence-repair';
+import MurphyFenceRepairPage from './pages/murphy-fence-repair';
+import RichardsonFenceRepairPage from './pages/richardson-fence-repair';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -532,6 +535,9 @@ function AppRoutes() {
         <Route path={logRoute("/denton/commercial-fencing", "DentonCommercialFencingPage")} element={<DentonCommercialFencingPage />} />
         <Route path={logRoute("/mckinney/access-control", "MckinneyAccessControlPage")} element={<MckinneyAccessControlPage />} />
         <Route path={logRoute("/hurst/fence-staining", "HurstFenceStainingPage")} element={<HurstFenceStainingPage />} />
+        <Route path={logRoute("/arlington/fence-repair", "ArlingtonFenceRepairPage")} element={<ArlingtonFenceRepairPage />} />
+        <Route path={logRoute("/murphy/fence-repair", "MurphyFenceRepairPage")} element={<MurphyFenceRepairPage />} />
+        <Route path={logRoute("/richardson/fence-repair", "RichardsonFenceRepairPage")} element={<RichardsonFenceRepairPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
