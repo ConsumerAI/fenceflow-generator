@@ -197,6 +197,9 @@ import AllenCommercialFencingPage from './pages/allen-commercial-fencing';
 import MesquiteAutomaticGatesPage from './pages/mesquite-automatic-gates';
 import SunnyvaleAutomaticGatesPage from './pages/sunnyvale-automatic-gates';
 import WaxahachieAutomaticGatesPage from './pages/waxahachie-automatic-gates';
+import BedfordAutomaticGatesPage from './pages/bedford-automatic-gates';
+import CelinaFenceStainingPage from './pages/celina-fence-staining';
+import DentonAutomaticGatesPage from './pages/denton-automatic-gates';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -502,6 +505,9 @@ function AppRoutes() {
         <Route path={logRoute("/mesquite/automatic-gates", "MesquiteAutomaticGatesPage")} element={<MesquiteAutomaticGatesPage />} />
         <Route path={logRoute("/sunnyvale/automatic-gates", "SunnyvaleAutomaticGatesPage")} element={<SunnyvaleAutomaticGatesPage />} />
         <Route path={logRoute("/waxahachie/automatic-gates", "WaxahachieAutomaticGatesPage")} element={<WaxahachieAutomaticGatesPage />} />
+        <Route path={logRoute("/bedford/automatic-gates", "BedfordAutomaticGatesPage")} element={<BedfordAutomaticGatesPage />} />
+        <Route path={logRoute("/celina/fence-staining", "CelinaFenceStainingPage")} element={<CelinaFenceStainingPage />} />
+        <Route path={logRoute("/denton/automatic-gates", "DentonAutomaticGatesPage")} element={<DentonAutomaticGatesPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
