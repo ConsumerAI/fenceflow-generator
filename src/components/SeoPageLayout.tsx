@@ -24,7 +24,10 @@ import {
   GUIDE_INDEX,
   REPAIR_EXTRA_LINKS,
   REPAIR_FALLBACK_NEIGHBORS,
+  STAINING_EXTRA_LINKS,
+  STAINING_FALLBACK_NEIGHBORS,
   repairCitySet,
+  stainingCitySet,
   sanitizeHref,
   toolLinkForPage,
 } from '@/lib/linkTargets';
@@ -317,6 +320,47 @@ function RepairNeighbors({ page }: { page: SeoPage }) {
  * Dec 11, 2026 audit. Every guide now carries the full guide index, so a
  * new guide is linked from the whole family the day it ships.
  */
+/**
+ * Automatic neighbor block for the dedicated fence staining city pages,
+ * mirroring RepairNeighbors. Added Dec 16, 2026 at the completion
+ * program's final link graph audit: the staining family had no entry in
+ * the link target inventory at all, so the guard dropped every staining
+ * link group entry and all 17 staining pages sat at zero inbound content
+ * links. This block is computed from the geographic neighbor data
+ * filtered to the cities that actually have a staining page.
+ */
+function StainingNeighbors({ page }: { page: SeoPage }) {
+  const [city] = page.slug.split('/');
+  if (!page.slug.endsWith('/fence-staining') || !stainingCitySet.has(city)) return null;
+  const filtered = (cityNeighbors[city] ?? []).filter((slug) => stainingCitySet.has(slug));
+  const base = filtered.length > 0 ? filtered : (STAINING_FALLBACK_NEIGHBORS[city] ?? []);
+  const slugs = [...new Set([...base, ...(STAINING_EXTRA_LINKS[city] ?? [])])].filter(
+    (slug) => slug !== city && stainingCitySet.has(slug),
+  );
+  if (slugs.length === 0) return null;
+  return (
+    <section className="py-12 bg-white border-t border-secondary">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-bold mb-4">Fence staining near {page.leadCity}</h2>
+          <ul className="space-y-2">
+            {slugs.map((slug) => (
+              <li key={slug}>
+                <Link
+                  to={`/${slug}/fence-staining`}
+                  className="text-texas-terracotta hover:text-texas-earth transition-colors"
+                >
+                  Fence staining in {formatSlug(slug)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function GuideIndex({ page }: { page: SeoPage }) {
   if (!page.slug.startsWith('guides/')) return null;
   const others = GUIDE_INDEX.filter((guide) => guide.slug !== page.slug);
@@ -424,6 +468,7 @@ export function SeoPageLayout({ page }: { page: SeoPage }) {
           ))}
           <LinkGroups page={page} />
           <RepairNeighbors page={page} />
+          <StainingNeighbors page={page} />
           <GuideIndex page={page} />
           <ToolCard page={page} />
           {page.showPartnerProof && <PartnerProof />}
