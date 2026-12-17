@@ -65,6 +65,7 @@ export const STAINING_FALLBACK_NEIGHBORS: Record<string, string[]> = {
 /** Extra one way staining links for geographic isolates, mirroring REPAIR_EXTRA_LINKS. */
 export const STAINING_EXTRA_LINKS: Record<string, string[]> = {
   'euless': ['seagoville'],
+  'watauga': ['saginaw'],
 };
 
 
