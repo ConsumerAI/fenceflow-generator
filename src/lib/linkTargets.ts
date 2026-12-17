@@ -34,14 +34,39 @@ export const HUB_SERVICE_LABELS: Record<string, string> = {
 
 /** Cities that have a dedicated /{city}/fence-repair page (routes.mjs EXTRA_CITY_SERVICE_ROUTES). */
 export const REPAIR_CITIES: string[] = [
-  'aledo', 'allen', 'argyle', 'benbrook', 'bridgeport', 'carrollton',
-  'cleburne', 'colleyville', 'denison', 'denton', 'grand-prairie', 'keller',
-  'lewisville', 'mesquite', 'midlothian', 'north-richland-hills', 'princeton',
-  'prosper', 'red-oak', 'river-oaks', 'roanoke', 'rockwall', 'royse-city',
-  'saginaw', 'sanger', 'sherman', 'southlake', 'white-settlement',
+  'aledo', 'allen', 'anna', 'argyle', 'arlington', 'azle',
+  'bedford', 'benbrook', 'bridgeport', 'burleson', 'carrollton', 'cleburne',
+  'colleyville', 'crowley', 'decatur', 'denison', 'denton', 'euless',
+  'farmers-branch', 'fate', 'forney', 'frisco', 'garland', 'glenn-heights',
+  'granbury', 'grand-prairie', 'grapevine', 'greenville', 'haltom-city', 'hurst',
+  'irving', 'joshua', 'keller', 'lewisville', 'mansfield', 'mckinney',
+  'mesquite', 'midlothian', 'murphy', 'north-richland-hills', 'plano', 'princeton',
+  'prosper', 'red-oak', 'richardson', 'river-oaks', 'roanoke', 'rockwall',
+  'rowlett', 'royse-city', 'saginaw', 'sanger', 'seagoville', 'sherman',
+  'southlake', 'waxahachie', 'white-settlement', 'wylie',
 ];
 
 export const repairCitySet: Set<string> = new Set(REPAIR_CITIES);
+
+/** Cities that have a dedicated /{city}/fence-staining page (routes.mjs EXTRA_CITY_SERVICE_ROUTES). Completed with the repair list on Dec 16, 2026 at the SEO completion program's final link graph audit: the staining family was missing from this inventory entirely, so the guard dropped every staining link group entry and every staining page sat at zero inbound content links. */
+export const STAINING_CITIES: string[] = [
+  'aledo', 'anna', 'benbrook', 'celina', 'crowley', 'euless',
+  'everman', 'haltom-city', 'hurst', 'kennedale', 'melissa', 'north-richland-hills',
+  'river-oaks', 'saginaw', 'seagoville', 'watauga', 'white-settlement',
+];
+
+export const stainingCitySet: Set<string> = new Set(STAINING_CITIES);
+
+/** Staining cities whose geographic neighbors include no other staining city. Seagoville is the standing case: no staining page exists in or near southeast Dallas County, so its block falls back to the nearest staining cities. */
+export const STAINING_FALLBACK_NEIGHBORS: Record<string, string[]> = {
+  'seagoville': ['everman', 'euless'],
+};
+
+/** Extra one way staining links for geographic isolates, mirroring REPAIR_EXTRA_LINKS. */
+export const STAINING_EXTRA_LINKS: Record<string, string[]> = {
+  'euless': ['seagoville'],
+};
+
 
 /** Cities that have a /{city}/fence-permits page (routes.mjs CITY_PERMIT_ROUTES). */
 export const PERMIT_CITIES: string[] = [
@@ -222,6 +247,7 @@ export function sanitizeHref(href: string): string | null {
     const [city, second] = parts;
     if (!citySlugSet.has(city)) return null;
     if (second === 'fence-repair') return repairCitySet.has(city) ? href : null;
+    if (second === 'fence-staining') return stainingCitySet.has(city) ? href : null;
     if (second === 'fence-permits') return permitCitySet.has(city) ? href : null;
     if (second in HUB_SERVICE_LABELS) return href;
     return null;
