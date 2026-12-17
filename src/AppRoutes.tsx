@@ -224,6 +224,7 @@ import GainesvilleAutomaticGatesPage from './pages/gainesville-automatic-gates';
 import WylieCommercialFencingPage from './pages/wylie-commercial-fencing';
 import ColleyvilleCommercialFencingPage from './pages/colleyville-commercial-fencing';
 import SaginawFenceStainingPage from './pages/saginaw-fence-staining';
+import FriscoAutomaticGatesPage from './pages/frisco-automatic-gates';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -556,6 +557,7 @@ function AppRoutes() {
         <Route path={logRoute("/wylie/commercial-fencing", "WylieCommercialFencingPage")} element={<WylieCommercialFencingPage />} />
         <Route path={logRoute("/colleyville/commercial-fencing", "ColleyvilleCommercialFencingPage")} element={<ColleyvilleCommercialFencingPage />} />
         <Route path={logRoute("/saginaw/fence-staining", "SaginawFenceStainingPage")} element={<SaginawFenceStainingPage />} />
+        <Route path={logRoute("/frisco/automatic-gates", "FriscoAutomaticGatesPage")} element={<FriscoAutomaticGatesPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
