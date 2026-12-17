@@ -194,6 +194,9 @@ import MidlothianAutomaticGatesPage from './pages/midlothian-automatic-gates';
 import MurphyAutomaticGatesPage from './pages/murphy-automatic-gates';
 import NorthRichlandHillsFenceStainingPage from './pages/north-richland-hills-fence-staining';
 import AllenCommercialFencingPage from './pages/allen-commercial-fencing';
+import MesquiteAutomaticGatesPage from './pages/mesquite-automatic-gates';
+import SunnyvaleAutomaticGatesPage from './pages/sunnyvale-automatic-gates';
+import WaxahachieAutomaticGatesPage from './pages/waxahachie-automatic-gates';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -496,6 +499,9 @@ function AppRoutes() {
         <Route path={logRoute("/murphy/automatic-gates", "MurphyAutomaticGatesPage")} element={<MurphyAutomaticGatesPage />} />
         <Route path={logRoute("/north-richland-hills/fence-staining", "NorthRichlandHillsFenceStainingPage")} element={<NorthRichlandHillsFenceStainingPage />} />
         <Route path={logRoute("/allen/commercial-fencing", "AllenCommercialFencingPage")} element={<AllenCommercialFencingPage />} />
+        <Route path={logRoute("/mesquite/automatic-gates", "MesquiteAutomaticGatesPage")} element={<MesquiteAutomaticGatesPage />} />
+        <Route path={logRoute("/sunnyvale/automatic-gates", "SunnyvaleAutomaticGatesPage")} element={<SunnyvaleAutomaticGatesPage />} />
+        <Route path={logRoute("/waxahachie/automatic-gates", "WaxahachieAutomaticGatesPage")} element={<WaxahachieAutomaticGatesPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}
