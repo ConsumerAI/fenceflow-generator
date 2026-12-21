@@ -76,6 +76,8 @@ export default function PrivacyPolicy() {
           
           <p className="mt-4">By submitting your personal information by and through the Site Offerings, you agree that we may share, sell, rent, lease or otherwise provide that personal information to any third party for any purpose permitted by law, and we may work with other businesses to bring selected retail opportunities to our Users. These businesses and third parties may include, but are not limited to: (a) providers of direct marketing services and applications, including lookup and reference, data enhancement, suppression and validation; (b) online, e-mail and mobile marketers; (c) telemarketers (where permitted by applicable law); and (d) direct marketers. We will also use your personal information to send you promotional messages regarding various Company products and/or services, as well as third party products and/or services, that we think may be of interest to you.</p>
 
+          <p className="mt-4">Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. All of the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
+
           <h2 className="text-2xl font-bold mt-8 mb-4">Non-Personally Identifiable Information Collection and Use</h2>
           <p>Please see our Privacy Provisions for Covered Users below for more details regarding the categories and types of non-personal information collected.</p>
 
