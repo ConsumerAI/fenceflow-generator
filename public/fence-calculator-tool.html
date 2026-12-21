@@ -217,6 +217,22 @@
   <button type="button" id="smFootSave" style="flex:1;background:#fff;color:#1c2733;border:1.5px solid #1c2733;border-radius:9px;padding:12px 6px;font-weight:700;font-size:14.5px;cursor:pointer">Save estimate</button>
  </div>
 </div>
+<!-- Send confirmation step (Dec 21, 2026): shown after "Get my fence
+     built" and before anything is sent. It restates the project, the
+     address, and the estimate, and says the details go to the one
+     installation partner, who calls within one business day. The Send
+     fires only from this panel's "Yes, send my project" button. -->
+<div id="sendConfirm" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px">
+ <div style="background:#fff;border-radius:16px;padding:24px;max-width:450px;width:94%;color:#1c2733;box-shadow:0 18px 50px rgba(0,0,0,0.35)">
+  <div style="font-size:20px;font-weight:800">One last check before we send it</div>
+  <div id="scSummary" style="margin-top:12px;background:#f4f6f7;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55"></div>
+  <p style="font-size:14.5px;line-height:1.55;margin:14px 0 0">We send your drawing, your measurements, and your contact details to our one installation partner in your area. They are the only company that ever receives them, and your information is never sold.</p>
+  <p style="font-size:14.5px;line-height:1.55;margin:10px 0 0">They will call <span id="scPhone" style="font-weight:700"></span> within one business day to schedule your measurement.</p>
+  <button id="scConfirmBtn" type="button" style="width:100%;margin-top:16px;background:#f5b301;color:#1c2733;border:0;border-radius:9px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Yes, send my project</button>
+  <div style="text-align:center;margin-top:14px"><a href="#" id="scBack" style="color:#1c2733;font-size:14px;font-weight:600">Not yet, back to my estimate</a></div>
+  <div style="font-size:12.5px;color:#7c8b98;margin-top:6px;text-align:center">Nothing has been sent anywhere. Your estimate stays exactly as you left it.</div>
+ </div>
+</div>
 <div id="hud" style="opacity:0;transition:opacity 0.6s"><b id="addrTitle">Your yard</b><br><span id="hudHelp">Drag to orbit. Scroll or pinch to zoom. Right-drag to pan.</span>
 <div id="changeAddrRow" style="margin-top:2px"><a href="#" id="changeAddr" style="color:#ffd75e;font-size:12px;text-decoration:underline">Not your house? Change address</a></div>
 <div id="hudBtns"><button id="drawBtn">Draw my fence line</button><button id="undoBtn" class="secondary">Undo last point</button><button id="clearBtn" class="secondary">Clear</button></div>
@@ -2216,7 +2232,42 @@ document.getElementById("smSendBtn").addEventListener("click",function(){
  if(!nm || ph.replace(/\D/g,"").length<10){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your name and a mobile number so the contractor can reach you."; return; }
  if(em.indexOf("@")<1){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Add your email so we can send your copy of the estimate."; return; }
  if(!window.__timeline){ done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="One more tap: tell us when you want this built, so your contractor can plan."; return; }
- var btn=this; btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
+ openSendConfirm(nm,ph,em);
+});
+
+// Send confirmation step (Dec 21, 2026): "Get my fence built" no
+// longer fires the Send directly. It opens a confirmation panel that
+// restates the project, the address, and the estimate, and says the
+// details go to the one installation partner, who calls within one
+// business day. The Send fires only from the panel's "Yes, send my
+// project" button, through the same window.FC.sendLead path as
+// before. "Not yet" closes the panel and changes nothing; any Save
+// stays exactly as it was.
+var pendingSend=null;
+function openSendConfirm(nm,ph,em){
+ pendingSend={nm:nm,ph:ph,em:em};
+ var s=(window.FC && window.FC.frozenSnapshot && window.FC.frozenSnapshot()) || buildSummary();
+ document.getElementById("scSummary").innerHTML=
+  "<div style='font-weight:700'>"+s.ft+" ft of "+specText()+", "+gates.length+" gate"+(gates.length===1?"":"s")+"</div>"+
+  "<div>"+document.getElementById("addrTitle").textContent+"</div>"+
+  "<div style='font-weight:700;margin-top:4px'>Your estimate: $"+s.price.toLocaleString()+"</div>"+
+  "<div style='font-size:12.5px;color:#7c8b98'>Estimate "+estimateNumber()+" &middot; "+estimateDateText()+"</div>";
+ document.getElementById("scPhone").textContent=ph;
+ document.getElementById("sendConfirm").style.display="flex";
+}
+document.getElementById("scBack").addEventListener("click",function(ev){
+ ev.preventDefault();
+ pendingSend=null;
+ document.getElementById("sendConfirm").style.display="none";
+});
+document.getElementById("scConfirmBtn").addEventListener("click",function(){
+ if(!pendingSend){ return; }
+ var nm=pendingSend.nm, ph=pendingSend.ph, em=pendingSend.em;
+ pendingSend=null;
+ document.getElementById("sendConfirm").style.display="none";
+ var done=document.getElementById("smSendDone");
+ var btn=document.getElementById("smSendBtn");
+ btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
  window.FC.sendLead(nm,ph,em,window.__timeline).then(function(ok){
   if(!ok){ btn.disabled=false; done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
   var s=(window.FC && window.FC.frozenSnapshot && window.FC.frozenSnapshot()) || buildSummary();
