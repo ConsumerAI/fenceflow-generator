@@ -17,6 +17,14 @@ const TWILIO_AUTH_TOKEN = Deno.env.get('TWILIO_AUTH_TOKEN')
 const SB_URL = Deno.env.get('SUPABASE_URL')
 const SB_SERVICE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
 
+// Twilio signs the exact public URL configured on the number, so
+// validation uses that canonical URL, not req.url (the edge runtime
+// rewrites the request URL on the way in, which would never match
+// the signature). TWILIO_WEBHOOK_URL can override it if the webhook
+// is ever pointed somewhere else.
+const WEBHOOK_URL = Deno.env.get('TWILIO_WEBHOOK_URL') ??
+  'https://yybkjsuqcihqzlbnjjtk.supabase.co/functions/v1/twilio-sms-inbound'
+
 const OPT_OUT = new Set(['STOP', 'STOPALL', 'UNSUBSCRIBE', 'CANCEL', 'END', 'QUIT'])
 
 function twiml() {
@@ -68,7 +76,7 @@ serve(async (req) => {
 
     const raw = await req.text()
     const params = new URLSearchParams(raw)
-    const ok = await signatureOk(req.url, params, req.headers.get('X-Twilio-Signature'))
+    const ok = await signatureOk(WEBHOOK_URL, params, req.headers.get('X-Twilio-Signature'))
     if (!ok) {
       console.error('inbound webhook: bad signature')
       return new Response('invalid signature', { status: 403 })
