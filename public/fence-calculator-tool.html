@@ -221,13 +221,28 @@
      built" and before anything is sent. It restates the project, the
      address, and the estimate, and says the details go to the one
      installation partner, who calls within one business day. The Send
-     fires only from this panel's "Yes, send my project" button. -->
+     fires only from this panel's "Yes, send my project" button.
+     Phone code step added Dec 22, 2026: the panel texts a 6 digit
+     code (Twilio Verify, via the verify-phone Edge Function) and the
+     Send stays blocked until the code checks out. The consent line
+     under the code block promises only the code for now; the clause
+     promising a confirmation text after the Send was trimmed until
+     the confirmation text itself ships (tonight's launch run). -->
 <div id="sendConfirm" style="display:none;position:fixed;inset:0;z-index:80;background:rgba(10,14,18,0.55);align-items:flex-start;justify-content:center;overflow:auto;padding:26px 10px">
  <div style="background:#fff;border-radius:16px;padding:24px;max-width:450px;width:94%;color:#1c2733;box-shadow:0 18px 50px rgba(0,0,0,0.35)">
   <div style="font-size:20px;font-weight:800">One last check before we send it</div>
   <div id="scSummary" style="margin-top:12px;background:#f4f6f7;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.55"></div>
   <p style="font-size:14.5px;line-height:1.55;margin:14px 0 0">We send your drawing, your measurements, and your contact details to our one installation partner in your area. They are the only company that ever receives them, and your information is never sold.</p>
   <p style="font-size:14.5px;line-height:1.55;margin:10px 0 0">They will call <span id="scPhone" style="font-weight:700"></span> within one business day to schedule your measurement.</p>
+  <div id="scVerify" style="margin-top:16px;background:#f4f6f7;border-radius:10px;padding:12px 14px">
+   <p style="font-size:14.5px;line-height:1.55;margin:0">So we know this number is really yours, we will text a 6 digit code to <span id="scVerifyPhone" style="font-weight:700"></span>. Enter it below and your project is sent.</p>
+   <button id="scSendCodeBtn" type="button" style="width:100%;margin-top:10px;background:#1c2733;color:#fff;border:0;border-radius:9px;padding:11px;font-weight:700;font-size:14.5px;cursor:pointer">Text me the code</button>
+   <div id="scCodeRow" style="display:none;margin-top:10px">
+    <input id="scCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digit code" style="width:100%;box-sizing:border-box;border:1px solid #c3ced6;border-radius:9px;padding:11px;font-size:16px;letter-spacing:3px;text-align:center">
+   </div>
+   <div id="scVerifyMsg" style="display:none;font-size:13.5px;line-height:1.5;margin-top:8px"></div>
+  </div>
+  <div style="font-size:12px;color:#7c8b98;margin-top:10px;text-align:center">We will text this number one code now. Reply STOP anytime to stop texts. Standard message rates may apply.</div>
   <button id="scConfirmBtn" type="button" style="width:100%;margin-top:16px;background:#f5b301;color:#1c2733;border:0;border-radius:9px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">Yes, send my project</button>
   <div style="text-align:center;margin-top:14px"><a href="#" id="scBack" style="color:#1c2733;font-size:14px;font-weight:600">Not yet, back to my estimate</a></div>
   <div style="font-size:12.5px;color:#7c8b98;margin-top:6px;text-align:center">Nothing has been sent anywhere. Your estimate stays exactly as you left it.</div>
@@ -2244,6 +2259,12 @@ document.getElementById("smSendBtn").addEventListener("click",function(){
 // before. "Not yet" closes the panel and changes nothing; any Save
 // stays exactly as it was.
 var pendingSend=null;
+function scMsg(text,isErr){
+ var m=document.getElementById("scVerifyMsg");
+ if(!m){ return; }
+ if(!text){ m.style.display="none"; m.textContent=""; return; }
+ m.style.display="block"; m.style.color=isErr?"#b3261e":"#1e7d32"; m.textContent=text;
+}
 function openSendConfirm(nm,ph,em){
  pendingSend={nm:nm,ph:ph,em:em};
  var s=(window.FC && window.FC.frozenSnapshot && window.FC.frozenSnapshot()) || buildSummary();
@@ -2253,23 +2274,57 @@ function openSendConfirm(nm,ph,em){
   "<div style='font-weight:700;margin-top:4px'>Your estimate: $"+s.price.toLocaleString()+"</div>"+
   "<div style='font-size:12.5px;color:#7c8b98'>Estimate "+estimateNumber()+" &middot; "+estimateDateText()+"</div>";
  document.getElementById("scPhone").textContent=ph;
- document.getElementById("sendConfirm").style.display="flex";
+ // Code step starts fresh on every open: no code requested yet, no
+ // leftover entry or message from a previous open.
+ document.getElementById("scVerifyPhone").textContent=ph;
+ var scb=document.getElementById("scSendCodeBtn");
+ scb.disabled=false; scb.textContent="Text me the code";
+ document.getElementById("scCodeRow").style.display="none";
+ var sci=document.getElementById("scCode"); if(sci){ sci.value=""; }
+ scMsg(null,false);
+ var scp=document.getElementById("sendConfirm");
+ scp.style.display="flex";
+ scp.scrollTop=0;
 }
 document.getElementById("scBack").addEventListener("click",function(ev){
  ev.preventDefault();
  pendingSend=null;
  document.getElementById("sendConfirm").style.display="none";
 });
+document.getElementById("scSendCodeBtn").addEventListener("click",function(){
+ if(!pendingSend){ return; }
+ var btn=this;
+ btn.disabled=true; btn.textContent="Texting your code...";
+ window.FC.startPhoneVerify(pendingSend.ph).then(function(res){
+  btn.disabled=false; btn.textContent="Text me a new code";
+  if(res && res.ok){
+   document.getElementById("scCodeRow").style.display="block";
+   scMsg("Code sent. It can take a minute to arrive, and it expires after 10 minutes.",false);
+   var ci=document.getElementById("scCode"); if(ci){ ci.value=""; ci.focus(); }
+  } else {
+   scMsg("We could not text a code to that number. Check the number and try again.",true);
+  }
+ });
+});
 document.getElementById("scConfirmBtn").addEventListener("click",function(){
  if(!pendingSend){ return; }
  var nm=pendingSend.nm, ph=pendingSend.ph, em=pendingSend.em;
- pendingSend=null;
- document.getElementById("sendConfirm").style.display="none";
- var done=document.getElementById("smSendDone");
- var btn=document.getElementById("smSendBtn");
- btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
+ var cbtn=this; cbtn.disabled=true;
  window.FC.sendLead(nm,ph,em,window.__timeline).then(function(ok){
-  if(!ok){ btn.disabled=false; done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
+  cbtn.disabled=false;
+  if(!ok && window.__fcVerifyBlocked){
+   // The phone code did not check out, so sendLead stopped before
+   // anything was sent. The panel stays open with the reason shown
+   // in the code block, and the homeowner can fix the code and tap
+   // send again. pendingSend is kept on purpose.
+   return;
+  }
+  pendingSend=null;
+  document.getElementById("sendConfirm").style.display="none";
+  var done=document.getElementById("smSendDone");
+  var btn=document.getElementById("smSendBtn");
+  if(!ok){ btn.disabled=false; done.style.display="block"; done.style.color="#b3261e"; done.innerHTML="Something went wrong sending your project. Check your connection and try again."; return; }
+  btn.disabled=true; done.style.display="block"; done.style.color="#4a5a68"; done.innerHTML="Sending...";
   var s=(window.FC && window.FC.frozenSnapshot && window.FC.frozenSnapshot()) || buildSummary();
   // Success copy is identical for every sender (Chase ruling,
   // Dec 14, 2026): location-based copy variants are abolished.
@@ -2796,6 +2851,97 @@ window.FC = (function(){
    });
  }
 
+ // Phone verification for the Send (Twilio Verify, Dec 22, 2026).
+ // The confirmation panel texts the homeowner a 6 digit code at the
+ // mobile they entered; the verify-phone Supabase Edge Function starts
+ // and checks the code against Twilio Verify, so no Twilio credential
+ // ever reaches the browser. fcVerify joins the submit chain inside
+ // sendLead right after fcRecaptcha: no approved check, no insert.
+ // Enforcement follows the same production-domain rule as reCAPTCHA
+ // (RC_ENFORCE): off fencestexas.com the gate records itself as
+ // skipped, which keeps previews and probes working without weakening
+ // production. A number already approved in this session is not
+ // checked twice. The Save path never calls any of this: verification
+ // is Send-only. When the check blocks a Send, sendLead reports the
+ // block through window.__fcVerifyBlocked and the confirmation panel
+ // stays open with the reason shown in the code block.
+ var verifyState = null;
+ window.__fcVerifyGate = "idle";
+ window.__fcVerifyBlocked = false;
+ function e164Of(raw){
+   var d = String(raw || "").replace(/\D/g, "");
+   if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+   return d.length === 10 ? "+1" + d : null;
+ }
+ function verifyCall(body){
+   return fetch(SB_URL + "/functions/v1/verify-phone", {
+     method: "POST",
+     headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" },
+     body: JSON.stringify(body)
+   }).then(function(r){
+     return r.json().catch(function(){ return null; }).then(function(j){ return { status: r.status, body: j }; });
+   }).catch(function(){ return { status: 0, body: null }; });
+ }
+ function scVerifyMsg(text, isErr){
+   var m = document.getElementById("scVerifyMsg");
+   if (!m) return;
+   if (!text) { m.style.display = "none"; m.textContent = ""; return; }
+   m.style.display = "block";
+   m.style.color = isErr ? "#b3261e" : "#1e7d32";
+   m.textContent = text;
+ }
+ function fcVerifyStart(ph){
+   var e164 = e164Of(ph);
+   if (!e164) return Promise.resolve({ ok: false, phone: null, error: "invalid-phone" });
+   if (!RC_ENFORCE) return Promise.resolve({ ok: true, skipped: true, phone: e164 });
+   return verifyCall({ action: "start", phone: e164 }).then(function(res){
+     if (res.body && res.body.ok) return { ok: true, phone: e164, status: res.body.status || "pending" };
+     return { ok: false, phone: e164, error: (res.body && res.body.error) || "start-failed" };
+   }).catch(function(){ return { ok: false, phone: e164, error: "network" }; });
+ }
+ function fcVerify(ph){
+   window.__fcVerifyGate = "called";
+   window.__fcVerifyBlocked = false;
+   var e164 = e164Of(ph);
+   function finish(out){
+     window.__fcVerifyGate = out.ok ? (out.skipped ? "skipped-nonprod" : "verified") : "blocked";
+     window.__fcVerifyBlocked = !out.ok;
+     return out;
+   }
+   if (verifyState && e164 && verifyState.phone === e164) {
+     return Promise.resolve(finish({ ok: true, phone: e164, verifiedAt: verifyState.verifiedAt, skipped: false }));
+   }
+   if (!RC_ENFORCE) {
+     return Promise.resolve(finish({ ok: true, phone: e164, verifiedAt: null, skipped: true }));
+   }
+   var codeEl = document.getElementById("scCode");
+   var code = codeEl ? String(codeEl.value || "").replace(/\D/g, "") : "";
+   if (!e164) {
+     scVerifyMsg("That mobile number does not look complete. Tap \"Not yet\" to go back and check the number, then try again.", true);
+     return Promise.resolve(finish({ ok: false, phone: null, verifiedAt: null, skipped: false }));
+   }
+   if (code.length < 6) {
+     scVerifyMsg("Enter the 6 digit code we texted you. If it has not arrived yet, tap \"Text me the code\" first.", true);
+     return Promise.resolve(finish({ ok: false, phone: e164, verifiedAt: null, skipped: false }));
+   }
+   return verifyCall({ action: "check", phone: e164, code: code }).then(function(res){
+     if (res.body && res.body.approved) {
+       verifyState = { phone: e164, verifiedAt: new Date().toISOString() };
+       scVerifyMsg("Number confirmed. Sending your project now.", false);
+       return finish({ ok: true, phone: e164, verifiedAt: verifyState.verifiedAt, skipped: false });
+     }
+     if (!res.body) {
+       scVerifyMsg("We could not check that code just now. Check your connection and try again.", true);
+     } else {
+       scVerifyMsg("That code did not check out. Codes expire after 10 minutes. Check the code and try again, or tap \"Text me a new code\" for a fresh one.", true);
+     }
+     return finish({ ok: false, phone: e164, verifiedAt: null, skipped: false });
+   }).catch(function(){
+     scVerifyMsg("We could not check that code just now. Check your connection and try again.", true);
+     return finish({ ok: false, phone: e164, verifiedAt: null, skipped: false });
+   });
+ }
+
  function addrText(){ var el = document.getElementById("addrTitle"); return el ? String(el.textContent || "").trim() : ""; }
  function parseCityZip(addr){
    var parts = addr.split(",").map(function(s){ return s.trim(); });
@@ -3271,6 +3417,16 @@ window.FC = (function(){
    // lead. In-area rows carry no flag and are exactly the rows they
    // always were.
    if (stage === "S7" && !dfwEligible(cz.zip)) dd.service_area = "out_of_area_waitlist";
+   // Phone proof (Dec 22, 2026): when this Send's number passed the
+   // Twilio Verify code check earlier in this session, the proof
+   // rides on the S7 row's design_details. public.leads has no
+   // phone_verified column, and the flag is stamped only for the
+   // exact number that was verified, never inferred from the number
+   // sitting in the form.
+   if (stage === "S7" && verifyState && contact.phone && e164Of(contact.phone) === verifyState.phone) {
+     dd.phone_verified = true;
+     dd.phone_verified_at = verifyState.verifiedAt;
+   }
    var estNo = (typeof estimateNumber === "function") ? estimateNumber() : "";
    var estDate = (typeof estimateDateText === "function") ? estimateDateText() : "";
    var msgLines = [
@@ -3383,6 +3539,7 @@ window.FC = (function(){
  function sendLead(nm, ph, em, tl){
    if (em) savedEmail = em;
    lastTimeline = tl || null;
+   window.__fcVerifyBlocked = false;
    var key = submitKey("");
    if (sendDoneKey === key) { window.__fcLastSend = "ok"; return Promise.resolve(true); }
    if (sendFlight) return sendFlight;
@@ -3392,6 +3549,8 @@ window.FC = (function(){
    sendFlight = fcRecaptcha().then(function(rc){
      rcResult = rc;
      if (!rc.ok) { window.__fcLastSend = "error"; return false; }
+     return fcVerify(ph).then(function(vr){
+     if (!vr.ok) { window.__fcLastSend = "error"; return false; }
      return terrainReady(6000).then(function(){ return snapshotReady(6000); }).then(function(){
        if (area === "waitlist") {
          // Out-of-area Send: the row storage is unchanged (the
@@ -3437,6 +3596,7 @@ window.FC = (function(){
      }
      return ok;
      });
+     });
    }).then(function(ok){ sendFlight = null; return ok; }, function(){ sendFlight = null; return false; });
    return sendFlight;
  }
@@ -3464,6 +3624,7 @@ window.FC = (function(){
  }, 900);
 
  return { saveLead: saveLead, sendLead: sendLead, fireStage: fireStage, verifyRecaptcha: fcRecaptcha,
+         startPhoneVerify: fcVerifyStart, verifyPhone: fcVerify,
          adoptSession: function(id){
            // Resume link (Dec 11, 2026): a returning homeowner reopens
            // their saved estimate under its ORIGINAL session id, so a
