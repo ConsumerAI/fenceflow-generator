@@ -10,6 +10,10 @@ import { corsHeaders } from '../_shared/cors.ts'
 // its sender pool), and stamps the Twilio message SID and the send
 // time onto the row's design_details. Idempotent: a row that already
 // carries confirmation_sms_sid is never texted a second time.
+// Reply gate dropped (Chase's ruling, Dec 22, 2026): confirming the
+// 6 digit code is the whole proof. This text is a courtesy and
+// invites questions only; no reply is required for the Send to
+// count, and nothing in the flow keys off a reply.
 // Credentials live only in Supabase secrets (TWILIO_ACCOUNT_SID,
 // TWILIO_AUTH_TOKEN). The message SID is the only Twilio value ever
 // logged or returned.
@@ -102,7 +106,7 @@ serve(async (req) => {
       `Fences Texas: your project is sent. Estimate ${est}: ${details}. ` +
       `Our installation partner will call this number within one business day to schedule your measurement. ` +
       `Your estimate and drawing are in your email as well. ` +
-      `Reply to this text to confirm your project. Reply STOP to opt out.`
+      `Questions? Just reply here. Reply STOP to opt out.`
 
     const auth = btoa(`${TWILIO_ACCOUNT_SID}:${TWILIO_AUTH_TOKEN}`)
     const sendRes = await fetch(
