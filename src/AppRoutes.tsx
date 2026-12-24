@@ -225,6 +225,12 @@ import WylieCommercialFencingPage from './pages/wylie-commercial-fencing';
 import ColleyvilleCommercialFencingPage from './pages/colleyville-commercial-fencing';
 import SaginawFenceStainingPage from './pages/saginaw-fence-staining';
 import FriscoAutomaticGatesPage from './pages/frisco-automatic-gates';
+import HoustonPage from './pages/houston';
+import HoustonResidentialFencingPage from './pages/houston-residential-fencing';
+import HoustonFencePermitsPage from './pages/houston-fence-permits';
+import HoustonCommercialFencingPage from './pages/houston-commercial-fencing';
+import HoustonAutomaticGatesPage from './pages/houston-automatic-gates';
+import HoustonAccessControlPage from './pages/houston-access-control';
 import { serviceRouteMap } from './lib/routes';
 import { isCityValid } from './lib/cities';
 import { ServiceType } from './lib/types';
@@ -558,6 +564,12 @@ function AppRoutes() {
         <Route path={logRoute("/colleyville/commercial-fencing", "ColleyvilleCommercialFencingPage")} element={<ColleyvilleCommercialFencingPage />} />
         <Route path={logRoute("/saginaw/fence-staining", "SaginawFenceStainingPage")} element={<SaginawFenceStainingPage />} />
         <Route path={logRoute("/frisco/automatic-gates", "FriscoAutomaticGatesPage")} element={<FriscoAutomaticGatesPage />} />
+        <Route path={logRoute("/houston", "HoustonPage")} element={<HoustonPage />} />
+        <Route path={logRoute("/houston/residential-fencing", "HoustonResidentialFencingPage")} element={<HoustonResidentialFencingPage />} />
+        <Route path={logRoute("/houston/fence-permits", "HoustonFencePermitsPage")} element={<HoustonFencePermitsPage />} />
+        <Route path={logRoute("/houston/commercial-fencing", "HoustonCommercialFencingPage")} element={<HoustonCommercialFencingPage />} />
+        <Route path={logRoute("/houston/automatic-gates", "HoustonAutomaticGatesPage")} element={<HoustonAutomaticGatesPage />} />
+        <Route path={logRoute("/houston/access-control", "HoustonAccessControlPage")} element={<HoustonAccessControlPage />} />
         <Route path={logRoute("/:city/:service", "CityServicePageWrapper")} element={<CityServicePageWrapper />} />
 
         {/* 404 Not Found - Must be last */}

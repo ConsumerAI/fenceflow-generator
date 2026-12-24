@@ -76,7 +76,7 @@ export const PERMIT_CITIES: string[] = [
   'coppell', 'crowley', 'dallas', 'decatur', 'denton', 'desoto', 'duncanville',
   'ennis', 'euless', 'everman', 'fairview', 'farmers-branch', 'flower-mound',
   'forest-hill', 'forney', 'frisco', 'garland', 'glenn-heights', 'granbury',
-  'grand-prairie', 'grapevine', 'greenville', 'haltom-city', 'heath', 'hurst',
+  'grand-prairie', 'grapevine', 'greenville', 'haltom-city', 'heath', 'houston', 'hurst',
   'hutchins', 'irving', 'joshua', 'justin', 'kaufman', 'keller', 'lake-dallas',
   'lake-worth', 'lancaster', 'lavon', 'lewisville', 'mansfield', 'mesquite',
   'midlothian', 'murphy', 'north-richland-hills', 'pilot-point', 'plano',
