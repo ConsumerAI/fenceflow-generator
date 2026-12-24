@@ -18,7 +18,7 @@ export const cities = [
   "River Oaks", "Glenn Heights", "Hutchins", "Sunnyvale", "Lake Worth", 
   "Argyle", "Pilot Point", "Keene", "Lucas", "Everman", 
   "Gainesville", "Springtown", "Rhome", "Lavon", "Alvarado", 
-  "Venus", "Decatur", "Bridgeport", "Ponder", "Aledo"
+  "Venus", "Decatur", "Bridgeport", "Ponder", "Aledo", "Houston"
 ];
 
 export function getCityUrl(city: string): string {
